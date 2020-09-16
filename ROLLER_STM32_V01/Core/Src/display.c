@@ -1,0 +1,452 @@
+/*
+ * display.c
+ *
+ *  Created on: 22.04.2020
+ *      Author: SZdanuk
+ */
+
+#include "main.h"
+#include "display.h"
+
+
+/*
+//Funkcja wyœwietlaj¹ca godzinê na wyœwietlaczu
+void put_time_on_display()
+{
+
+	// W przypadku tego projektu (Roller STM32 cyfra zalacza jest wysokim)
+	// Trzeba te delaye ogarnac
+
+		  display(d_trig, 0, RtcTime.Hours/10);
+		  HAL_Delay(5);	// Trzeba te delaye ogarnac
+		  display(d_trig, 1, RtcTime.Hours%10);
+		  HAL_Delay(5);
+		  display(d_trig, 2, RtcTime.Seconds/10);
+		  HAL_Delay(10);
+		  display(d_trig, 3, RtcTime.Seconds%10);
+		  HAL_Delay(10);
+
+
+}
+*/
+
+//Wyœwietl
+void put_on_display(disp_level_type_t trigger, uint8_t disp_0, uint8_t disp_1, uint8_t disp_2, uint8_t disp_3)
+{
+
+	//Funkcje by trzeba wrzucic w przerwania
+	display(trigger, 0, disp_0);
+	HAL_Delay(5);
+	display(trigger, 0, ' ');  //clear
+	display(trigger, 1, disp_1);
+	HAL_Delay(5);
+	display(trigger, 0, ' ');  //clear
+	display(trigger, 2, disp_2);
+	HAL_Delay(5);
+	display(trigger, 0, ' ');  //clear
+	display(trigger, 3, disp_3);
+	HAL_Delay(5);
+	display(trigger, 0, ' ');  //clear
+
+}
+
+
+
+//Funkcje obs³ugi cyfr
+
+void digit_num_type(uint8_t digit, bool type)	//Ktora cyfra na wyswietlaczu 0-3, typ (zalaczana niskim czy wysokim)
+{
+  if(type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_RESET);	// Najpierw clear wszystkich, a potem zalaczyc wlasciwa
+  else	  HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_SET);
+  if(type)HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_SET);
+  if(type)HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_SET);
+  if(type)HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_SET);
+
+  if(digit == 0 && type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_SET);
+  else if(digit == 0 && !type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_RESET);
+
+  if(digit == 1 && type)HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_SET);
+  else if(digit == 1 && !type)HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_RESET);
+
+  if(digit == 2 && type)HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_SET);
+  else if(digit == 2 && !type)HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_RESET);
+
+  if(digit == 3 && type)HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_SET);
+  else if(digit == 3 && !type)HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_RESET);
+
+}
+
+//Trzeba pomyslec nad wlasnym typedef
+//Glowna funkcja wyswietlajaca dana cyfre stan zalaczenia cyfry (0, 1; LOW, HIGH)disp_digit(pozycja (0-3), wyswietlana wartosc,
+
+void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczanie cyfry i wartosci (LOW, HIGH) Wyswietl pozycja + wartosc,
+{
+
+	digit_num_type(digit, trig.digit);
+
+    switch(value){
+      case 0:
+      zero(trig.value);
+      break;
+      case 1:
+      jeden(trig.value);
+      break;
+      case 2:
+      dwa(trig.value);
+      break;
+      case 3:
+      trzy(trig.value);
+      break;
+      case 4:
+      cztery(trig.value);
+      break;
+      case 5:
+      piec(trig.value);
+      break;
+      case 6:
+      szesc(trig.value);
+      break;
+      case 7:
+      siedem(trig.value);
+      break;
+      case 8:
+      osiem(trig.value);
+      break;
+      case 9:
+      dziewiec(trig.value);
+      break;
+      case 't':
+      litera_t(trig.value);
+      break;
+      case 'O':
+      litera_O(trig.value);
+      break;
+      case 'F':
+      litera_F(trig.value);
+      break;
+      case ' ':
+      clear(trig.value);
+      break;
+      case 'P':
+      litera_P(trig.value);
+      break;
+      case 'n':
+      litera_n(trig.value);
+      break;
+    }
+}
+
+
+
+
+
+
+
+
+void zero(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void jeden(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void dwa(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void trzy(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void cztery(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void piec(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void szesc(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void siedem(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void osiem(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void dziewiec(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void litera_t(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void litera_O(bool type)
+{
+	zero(type);
+}
+
+void litera_F(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void litera_P(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void litera_n(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void clear(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}

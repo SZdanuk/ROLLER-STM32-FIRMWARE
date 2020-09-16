@@ -1,0 +1,58 @@
+#ifndef DISPLAY_H_
+#define DISPLAY_H_
+
+
+
+#include <stdbool.h>
+
+
+/*
+//Zmienne do obslugi RTC
+RTC_TimeTypeDef RtcTime;
+RTC_DateTypeDef RtcDate;
+*/
+
+
+//Typ danych opisujacy jakim poziomem logicznym sterujemy wyswietlacz
+typedef struct disp_level_type{
+	  bool digit;
+	  bool value;
+}disp_level_type_t;
+
+
+
+#define HIGH 1
+#define LOW 0
+ // Tutaj definiujemy jakim poziomem logicznym sterujemy wyswietlacz -> Najpierw ktora cyfra, a pozniej segmenty wyswietlacza
+//disp_level_type_t d_trig = {HIGH, LOW};
+
+
+
+//Prototypy funkcji
+//void put_time_on_display();
+void put_on_display(disp_level_type_t , uint8_t , uint8_t , uint8_t , uint8_t);
+void digit_num_type(uint8_t, bool);
+void display(disp_level_type_t, uint8_t, uint8_t);
+
+void zero(bool);
+void jeden(bool);
+void dwa(bool);
+void trzy(bool);
+void cztery(bool);
+void piec(bool);
+void szesc(bool);
+void siedem(bool);
+void osiem(bool);
+void dziewiec(bool);
+void litera_t(bool);
+void litera_O(bool);
+void litera_F(bool);
+void litera_P(bool);
+void litera_n(bool);
+void clear(bool);
+
+
+
+
+
+#endif /* DISPLAY_H_ */
