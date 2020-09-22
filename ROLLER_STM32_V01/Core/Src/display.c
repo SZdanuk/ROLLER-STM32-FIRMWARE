@@ -9,6 +9,7 @@
 #include "display.h"
 
 
+
 /*
 //Funkcja wyœwietlaj¹ca godzinê na wyœwietlaczu
 void put_time_on_display()
@@ -31,10 +32,16 @@ void put_time_on_display()
 */
 
 //Wyœwietl
-void put_on_display(disp_level_type_t trigger, uint8_t disp_0, uint8_t disp_1, uint8_t disp_2, uint8_t disp_3)
+void put_on_display(uint8_t one, uint8_t two, uint8_t three, uint8_t four)
 {
 
-	//Funkcje by trzeba wrzucic w przerwania
+	disp_0 = one;
+	disp_1 = two;
+	disp_2 = three;
+	disp_3 = four;
+
+
+/*	//Funkcje by trzeba wrzucic w przerwania
 	display(trigger, 0, disp_0);
 	HAL_Delay(5);
 	display(trigger, 0, ' ');  //clear
@@ -47,23 +54,15 @@ void put_on_display(disp_level_type_t trigger, uint8_t disp_0, uint8_t disp_1, u
 	display(trigger, 3, disp_3);
 	HAL_Delay(5);
 	display(trigger, 0, ' ');  //clear
-
+*/
 }
 
 
 
 //Funkcje obs³ugi cyfr
 
-void digit_num_type(uint8_t digit, bool type)	//Ktora cyfra na wyswietlaczu 0-3, typ (zalaczana niskim czy wysokim)
+void digit_select(uint8_t digit, bool type)	//Ktora cyfra na wyswietlaczu 0-3, typ (zalaczana niskim czy wysokim)
 {
-  if(type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_RESET);	// Najpierw clear wszystkich, a potem zalaczyc wlasciwa
-  else	  HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_SET);
-  if(type)HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_RESET);
-  else	  HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_SET);
-  if(type)HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_RESET);
-  else	  HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_SET);
-  if(type)HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_RESET);
-  else	  HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_SET);
 
   if(digit == 0 && type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_SET);
   else if(digit == 0 && !type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_RESET);
@@ -79,13 +78,26 @@ void digit_num_type(uint8_t digit, bool type)	//Ktora cyfra na wyswietlaczu 0-3,
 
 }
 
+void digit_select_clear(bool type)
+{
+
+  if(type)HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, GPIO_PIN_SET);
+  if(type)HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, GPIO_PIN_SET);
+  if(type)HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, GPIO_PIN_SET);
+  if(type)HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_RESET);
+  else	  HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, GPIO_PIN_SET);
+
+}
+
 //Trzeba pomyslec nad wlasnym typedef
 //Glowna funkcja wyswietlajaca dana cyfre stan zalaczenia cyfry (0, 1; LOW, HIGH)disp_digit(pozycja (0-3), wyswietlana wartosc,
 
 void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczanie cyfry i wartosci (LOW, HIGH) Wyswietl pozycja + wartosc,
 {
-
-	digit_num_type(digit, trig.digit);
+	digit_select_clear(trig.digit);
 
     switch(value){
       case 0:
@@ -137,6 +149,9 @@ void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczani
       litera_n(trig.value);
       break;
     }
+
+
+	digit_select(digit, trig.digit);
 }
 
 

@@ -21,6 +21,8 @@ typedef struct disp_level_type{
 
 
 
+
+
 #define HIGH 1
 #define LOW 0
  // Tutaj definiujemy jakim poziomem logicznym sterujemy wyswietlacz -> Najpierw ktora cyfra, a pozniej segmenty wyswietlacza
@@ -30,8 +32,9 @@ typedef struct disp_level_type{
 
 //Prototypy funkcji
 //void put_time_on_display();
-void put_on_display(disp_level_type_t , uint8_t , uint8_t , uint8_t , uint8_t);
-void digit_num_type(uint8_t, bool);
+void put_on_display(uint8_t , uint8_t , uint8_t , uint8_t);
+void digit_select(uint8_t, bool);
+void digit_select_clear(bool);
 void display(disp_level_type_t, uint8_t, uint8_t);
 
 void zero(bool);

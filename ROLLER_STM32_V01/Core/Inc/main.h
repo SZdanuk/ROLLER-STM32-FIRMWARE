@@ -65,6 +65,26 @@ void Error_Handler(void);
 #define SEG_C_GPIO_Port GPIOA
 #define SEG_DOT_Pin GPIO_PIN_1
 #define SEG_DOT_GPIO_Port GPIOA
+#define LED3_Pin GPIO_PIN_3
+#define LED3_GPIO_Port GPIOA
+#define LED2_Pin GPIO_PIN_4
+#define LED2_GPIO_Port GPIOA
+#define LED1_Pin GPIO_PIN_5
+#define LED1_GPIO_Port GPIOA
+#define BUTTON_COLLAGEN_Pin GPIO_PIN_6
+#define BUTTON_COLLAGEN_GPIO_Port GPIOA
+#define BUTTON_INFRA_Pin GPIO_PIN_7
+#define BUTTON_INFRA_GPIO_Port GPIOA
+#define BUTTON_MINUS_Pin GPIO_PIN_0
+#define BUTTON_MINUS_GPIO_Port GPIOB
+#define BUTTON_UP_Pin GPIO_PIN_1
+#define BUTTON_UP_GPIO_Port GPIOB
+#define BUTTON_PLUS_Pin GPIO_PIN_2
+#define BUTTON_PLUS_GPIO_Port GPIOB
+#define BUTTON_DOWN_Pin GPIO_PIN_10
+#define BUTTON_DOWN_GPIO_Port GPIOB
+#define BUTTON_ON_OFF_Pin GPIO_PIN_11
+#define BUTTON_ON_OFF_GPIO_Port GPIOB
 #define CY_3_Pin GPIO_PIN_15
 #define CY_3_GPIO_Port GPIOB
 #define SEG_B_Pin GPIO_PIN_7
@@ -86,6 +106,12 @@ void Error_Handler(void);
 #define SEG_G_Pin GPIO_PIN_9
 #define SEG_G_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
+
+//Global vars to handle display
+uint8_t disp_0;
+uint8_t disp_1;
+uint8_t disp_2;
+uint8_t disp_3;
 
 /* USER CODE END Private defines */
 
