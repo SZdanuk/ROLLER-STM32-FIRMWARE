@@ -27,6 +27,7 @@
 
 #include "buttons.h"
 #include "display.h"
+//#include "led.h"
 
 /* USER CODE END Includes */
 
@@ -108,9 +109,16 @@ int main(void)
   //Uruchomienie przerwañ timera
   HAL_TIM_Base_Start_IT(&htim17);
 
-
   //dev
   uint8_t liczba = 0;
+  uint8_t i = 1;
+  uint8_t power_value = 0;
+  uint8_t collagen_value = 0;
+
+
+
+
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -121,50 +129,79 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-	//put_on_display(7, 9, 0, 4);
-	  /*
-	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, 0);
-	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, 0);
-	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, 0);
-	HAL_Delay(500);
-	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, 1);
-	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, 1);
-	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, 1);
-	HAL_Delay(500);
-	*/
+//dev
+	  for(;;){
+		  HAL_Delay(1000);
+	  led_infra_state(0);
+	  HAL_Delay(1000);
+	  led_infra_state(1);
+  HAL_Delay(1000);
+  led_infra_state(2);}
 
-	put_on_display(' ', ' ', ' ', liczba);
-/*
-	if(!button_delay && (BUTTON_CHECK_ON_OFF == false))
+	put_on_display(1, 8, 3, 2);	//Tu ustawimy godzine
+
+	//G³ówny program
+	if(on_off_button_state() == true)
 	{
 
-		if(on_off_button_state())liczba++;
+			while(1)
+			{
 
-		if(liczba > 9)liczba = 0;
+					if((up_button_state() == true) && (i < 3))i++;
+					if((down_button_state() == true)	&&	(i > 1))i--;
 
-		button_delay=50000;
+					put_on_display('P', 'r', ' ', i);
+
+
+					//PR 1
+					if(i == 1	&&	on_off_button_state() == true)
+					{
+
+							while(1)
+							{
+
+									put_on_display(' ', power_value, ' ', ' ');
+
+									//if((plus_button_state() == true) && (power_value < 10))power_value++;
+									//if((minus_button_state() == true)	&&	(power_value > 1))power_value--;
+
+									led_infra_state(BLINK);
+									//global_blink = 1;
+									//Zrobic funkcje do ktorej odwoluje sie funkcja w przerwaniu?
+
+
+							}
+
+					}
+
+
+					//PR 2
+					if(i == 2	&&	on_off_button_state() == true)
+					{
+
+
+
+					}
+
+					//PR 3
+					if(i == 3	&&	on_off_button_state() == true)
+					{
+
+
+
+					}
+
+			}
 
 	}
-	else if(button_delay && BUTTON_CHECK_ON_OFF == true)button_delay++;
-
-*/
-
-	if(plus_button_state() == true)liczba++;
-	if(minus_button_state() == true)liczba--;
-	if(liczba > 9) liczba = 9;
+	
+	
+	
 
 
 
 
-/*
-	 HAL_GPIO_WritePin(CY_1_GPIO_Port, CY_1_Pin, 1);
-	 HAL_GPIO_WritePin(CY_2_GPIO_Port, CY_2_Pin, 0);
-	 HAL_GPIO_WritePin(CY_3_GPIO_Port, CY_3_Pin, 0);
-	 HAL_GPIO_WritePin(CY_4_GPIO_Port, CY_4_Pin, 0);
-	 HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, 1);
-	 HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, 1);
 
-*/
   }
   /* USER CODE END 3 */
 }

@@ -2,19 +2,6 @@
 #include "main.h"
 
 
-
-/*
-
- if( !key_lock && !(PINC & KEY1 ) ) {
-   key_lock = 50000;
-
-   // reakcja na PRESS (wciniêcie przycisku)
-   //PORTC ^= LED;
-
-  } else if( key_lock && (PINC & KEY1 ) ) key_lock++;
-
-*/
-
 bool on_off_button_state()
 {
 

@@ -34,7 +34,8 @@ extern "C" {
 /* USER CODE BEGIN Includes */
 
 #include "display.h"
-
+#include <stdbool.h>
+#include "led.h"
 
 /* USER CODE END Includes */
 
@@ -107,11 +108,17 @@ void Error_Handler(void);
 #define SEG_G_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
+//volatile wszêdzie dodac
+
 //Global vars to handle display
 uint8_t disp_0;
 uint8_t disp_1;
 uint8_t disp_2;
 uint8_t disp_3;
+
+uint8_t infra_blink;
+
+
 
 /* USER CODE END Private defines */
 

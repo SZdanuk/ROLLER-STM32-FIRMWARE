@@ -23,22 +23,20 @@
 /* USER CODE BEGIN 0 */
 #include "main.h"
 #include "display.h"
+#include "led.h"
 
 
 //Przerwania z Timer'a
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
+
+	//Display handler
+
 	disp_level_type_t disp_trig_values;
-	static int i = 0;
+	static uint8_t i = 0;
 	disp_trig_values.digit = 0;
 	disp_trig_values.value = 1;
 
-	//Display handler
-	/*
-	if(i == 0)	display(disp_trig_values, i, ' ');  //clear
-	if(i == 1)	display(disp_trig_values, i, ' ');  //clear
-	if(i == 2)	display(disp_trig_values, i, ' ');  //clear
-	if(i == 3)	display(disp_trig_values, i, ' ');  //clear*/
 
 	if(i == 0)	display(disp_trig_values, 0, disp_0);
 	if(i == 1)	display(disp_trig_values, 1, disp_1);
@@ -48,23 +46,27 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	i++;
 
 	if(i > 3) i = 0;
+
 	//End display handler
 
+	//LED handler
+
+	static uint8_t i_led = 0;
+
+	if(infra_blink == true)
+	{
+
+		if(i_led>50)
+		{
+			LED_INFRA_BLINK;
+			i_led = 0;
+		}
+		i_led++;
+	}
 
 
-/*
-	display(disp_trig_values, 1, disp_1);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
+	//End LED handler
 
-	display(trigger, 2, disp_2);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
-
-	display(trigger, 3, disp_3);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
-*/
 }
 /* USER CODE END 0 */
 
@@ -77,7 +79,7 @@ void MX_TIM17_Init(void)
   htim17.Instance = TIM17;
   htim17.Init.Prescaler = 16;
   htim17.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim17.Init.Period = 1000;
+  htim17.Init.Period = 5000;
   htim17.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim17.Init.RepetitionCounter = 0;
   htim17.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
