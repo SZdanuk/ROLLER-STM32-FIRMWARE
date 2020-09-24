@@ -151,6 +151,9 @@ void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczani
       case 'r':
       litera_r(trig.value);
       break;
+      case 'S':
+      litera_S(trig.value);
+      break;
     }
 
 
@@ -467,6 +470,11 @@ void litera_r(bool type)
 			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
 	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
 			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void litera_S(bool type)
+{
+	piec(type);
 }
 
 void clear(bool type)

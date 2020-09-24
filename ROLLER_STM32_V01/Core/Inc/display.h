@@ -53,6 +53,7 @@ void litera_F(bool);
 void litera_P(bool);
 void litera_n(bool);
 void litera_r(bool);
+void litera_S(bool);
 void clear(bool);
 
 

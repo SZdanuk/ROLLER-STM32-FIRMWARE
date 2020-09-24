@@ -162,8 +162,63 @@ int main(void)
 									put_on_display(' ', power_value, ' ', ' ');
 									led_infra_state(BLINK);
 
-									//if((plus_button_state() == true) && (power_value < 10))power_value++;
-									//if((minus_button_state() == true)	&&	(power_value > 1))power_value--;
+									//Moc infry
+									if((plus_button_state() == true) && (power_value < 10))power_value++;
+									if((minus_button_state() == true)	&&	(power_value > 1))power_value--;
+
+									//Wchodzimy dalej
+									if(on_off_button_state() == true)
+									{
+
+											//Ustawienia infra led
+											if(power_value == 0)led_infra_state(0);
+											else led_infra_state(1);
+
+											while(1)
+											{
+
+													//Ustawiamy kolagen
+													put_on_display(' ', collagen_value, ' ', ' ');
+													led_collagen_state(BLINK);
+
+													//Moc kolagenu
+													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
+													if((minus_button_state() == true)	&&	(collagen_value > 1))collagen_value--;
+
+													//Wchodzimy dalej
+													if(on_off_button_state() == true)
+													{
+
+															//Ustawienia collagen led
+															if(collagen_value == 0)led_collagen_state(0);
+															else led_collagen_state(1);
+
+															while(1)
+															{
+
+																	put_on_display('S', ' ', ' ', ' ');
+
+																	//Wybór numeru partii masazu
+																	//if((up_button_state() == true) && (collagen_value < 10))collagen_value++;
+																	//if((down_button_state() == true)	&&	(collagen_value > 1))collagen_value--;
+
+
+
+
+																	//Start masazu
+																	if(on_off_button_state() == true)
+																	{
+
+																	}
+
+															}
+
+
+													}
+
+											}
+
+									}
 
 
 
