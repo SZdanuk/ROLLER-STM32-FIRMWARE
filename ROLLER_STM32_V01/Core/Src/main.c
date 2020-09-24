@@ -87,6 +87,8 @@ int main(void)
   // display
   //char button_delay_var = 0;
 
+  //Turn off leds
+
 
 
 
@@ -116,7 +118,9 @@ int main(void)
   uint8_t collagen_value = 0;
 
 
-
+  led_infra_state(0);
+  led_on_off_state(0);
+  led_collagen_state(0);
 
 
   /* USER CODE END 2 */
@@ -130,13 +134,8 @@ int main(void)
     /* USER CODE BEGIN 3 */
 
 //dev
-	  for(;;){
-		  HAL_Delay(1000);
-	  led_infra_state(0);
-	  HAL_Delay(1000);
-	  led_infra_state(1);
-  HAL_Delay(1000);
-  led_infra_state(2);}
+
+
 
 	put_on_display(1, 8, 3, 2);	//Tu ustawimy godzine
 
@@ -159,15 +158,16 @@ int main(void)
 
 							while(1)
 							{
-
+									//Ustawiamy infrê
 									put_on_display(' ', power_value, ' ', ' ');
+									led_infra_state(BLINK);
 
 									//if((plus_button_state() == true) && (power_value < 10))power_value++;
 									//if((minus_button_state() == true)	&&	(power_value > 1))power_value--;
 
-									led_infra_state(BLINK);
-									//global_blink = 1;
-									//Zrobic funkcje do ktorej odwoluje sie funkcja w przerwaniu?
+
+
+
 
 
 							}

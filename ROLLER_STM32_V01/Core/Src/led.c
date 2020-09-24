@@ -5,7 +5,7 @@
 
 
 
-uint8_t led_infra_state(int state)
+uint8_t led_infra_state(uint8_t state)
 {
 
 	switch(state)
@@ -33,19 +33,7 @@ uint8_t led_infra_state(int state)
 
 		default:
 		{
-			/*
-			if(global_blink == 1)
-			{
 
-				if(i>50)
-				{
-					LED_INFRA_BLINK;
-					i = 0;
-				}
-
-			}
-			i++;
-			*/
 		}
 		break;
 
@@ -53,19 +41,77 @@ uint8_t led_infra_state(int state)
 
 return infra_blink;
 }
-/*
-void led_infra_blink(bool state)
-{
-	static uint8_t i = 0;
 
-	if(state == true)
+uint8_t led_collagen_state(uint8_t state)
+{
+
+	switch(state)
 	{
-		if(i > 50)
+
+		case 0:
 		{
-			LED_INFRA_BLINK;
-			i = 0;
+			LED_COLLAGEN_OFF;
+			collagen_blink = 0;
 		}
-	i++;
+		break;
+
+		case 1:
+		{
+			LED_COLLAGEN_ON;
+			collagen_blink = 0;
+		}
+		break;
+
+		case 2:
+		{
+			collagen_blink = 1;
+		}
+		break;
+
+		default:
+		{
+
+		}
+		break;
+
 	}
+
+return collagen_blink;
 }
-*/
+
+uint8_t led_on_off_state(uint8_t state)
+{
+
+	switch(state)
+	{
+
+		case 0:
+		{
+			LED_ON_OFF_OFF;
+			on_off_blink = 0;
+		}
+		break;
+
+		case 1:
+		{
+			LED_ON_OFF_ON;
+			on_off_blink = 0;
+		}
+		break;
+
+		case 2:
+		{
+			on_off_blink = 1;
+		}
+		break;
+
+		default:
+		{
+
+		}
+		break;
+
+	}
+
+return on_off_blink;
+}

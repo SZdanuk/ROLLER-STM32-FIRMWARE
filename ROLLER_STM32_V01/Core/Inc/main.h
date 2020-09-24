@@ -117,8 +117,8 @@ uint8_t disp_2;
 uint8_t disp_3;
 
 uint8_t infra_blink;
-
-
+uint8_t collagen_blink;
+uint8_t on_off_blink;
 
 /* USER CODE END Private defines */
 

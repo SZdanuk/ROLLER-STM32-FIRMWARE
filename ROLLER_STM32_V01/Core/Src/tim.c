@@ -51,17 +51,45 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 	//LED handler
 
-	static uint8_t i_led = 0;
+#define	LED_INTERRUPT_ITERATIONS 50
+
+	static uint8_t i_led_1 = 0;
 
 	if(infra_blink == true)
 	{
 
-		if(i_led>50)
+		if(i_led_1 > LED_INTERRUPT_ITERATIONS)
 		{
 			LED_INFRA_BLINK;
-			i_led = 0;
+			i_led_1 = 0;
 		}
-		i_led++;
+		i_led_1++;
+	}
+
+	static uint8_t i_led_2 = 0;
+
+	if(collagen_blink == true)
+	{
+
+		if(i_led_2 > LED_INTERRUPT_ITERATIONS)
+		{
+			LED_COLLAGEN_BLINK;
+			i_led_2 = 0;
+		}
+		i_led_2++;
+	}
+
+	static uint8_t i_led_3 = 0;
+
+	if(on_off_blink == true)
+	{
+
+		if(i_led_3 > LED_INTERRUPT_ITERATIONS)
+		{
+			LED_ON_OFF_BLINK;
+			i_led_3 = 0;
+		}
+		i_led_3++;
 	}
 
 
