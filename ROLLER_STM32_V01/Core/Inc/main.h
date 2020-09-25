@@ -116,6 +116,8 @@ uint8_t disp_1;
 uint8_t disp_2;
 uint8_t disp_3;
 
+uint16_t display_timer;
+
 uint8_t infra_blink;
 uint8_t collagen_blink;
 uint8_t on_off_blink;

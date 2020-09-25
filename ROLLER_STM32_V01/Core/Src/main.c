@@ -28,6 +28,7 @@
 #include "buttons.h"
 #include "display.h"
 //#include "led.h"
+#include "massage.h"
 
 /* USER CODE END Includes */
 
@@ -112,10 +113,11 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim17);
 
   //dev
-  uint8_t liczba = 0;
+  //uint8_t liczba = 0;
   uint8_t i = 1;
   uint8_t power_value = 0;
   uint8_t collagen_value = 0;
+  uint8_t massage_program_number = 0;
 
 
   led_infra_state(0);
@@ -196,18 +198,48 @@ int main(void)
 															while(1)
 															{
 
-																	put_on_display('S', ' ', ' ', ' ');
-
-																	//Wybór numeru partii masazu
-																	//if((up_button_state() == true) && (collagen_value < 10))collagen_value++;
-																	//if((down_button_state() == true)	&&	(collagen_value > 1))collagen_value--;
+																	if(display_timer == 0)	put_on_display('S', ' ', (massage_program_number+1)/10, (massage_program_number+1)%10);
+																	else	put_on_display('t', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/100, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/10, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%10);
 
 
+																	//Wybór numeru programu masazu
+																	if((up_button_state() == true) && (massage_program_number < NUMBER_OF_MASSAGES_PR1-1))massage_program_number++;
+																	if((down_button_state() == true)	&&	(massage_program_number > 0))massage_program_number--;
+
+
+																	//Wybór czasu programu masazu
+																	if((plus_button_state() == true) && ( massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] < MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1 ))
+																	{
+
+																			massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] += 15;
+
+																			display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ	:DDDD GENIALNE ROZWI¥ZANIE
+
+																	}
+
+
+																	if((minus_button_state() == true)	&&	( massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] > 0))
+																	{
+
+																			massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] -= 15;
+
+																			display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ	:DDDD GENIALNE ROZWI¥ZANIE
+
+																	}
 
 
 																	//Start masazu
 																	if(on_off_button_state() == true)
 																	{
+
+																			while(1)
+																			{
+
+																					//Wstêpnie ustawic stoper
+																					// kazdy program osobny czas? zobaczymy :)
+
+
+																			}
 
 																	}
 

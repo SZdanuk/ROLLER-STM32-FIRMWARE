@@ -95,6 +95,28 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 	//End LED handler
 
+
+	//Display Timer handler
+
+
+	if(display_timer > 0)
+	{
+
+		display_timer--;
+
+	}
+
+
+	//End Display Timer handler
+
+
+	//Buzzer handler
+
+
+	//if(buzz == 1) itd.
+
+	//End of buzzer handler
+
 }
 /* USER CODE END 0 */
 
