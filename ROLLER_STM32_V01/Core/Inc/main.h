@@ -118,6 +118,8 @@ uint8_t disp_3;
 
 uint16_t display_timer;
 
+uint16_t stoper;	//masaz stoper
+
 uint8_t infra_blink;
 uint8_t collagen_blink;
 uint8_t on_off_blink;

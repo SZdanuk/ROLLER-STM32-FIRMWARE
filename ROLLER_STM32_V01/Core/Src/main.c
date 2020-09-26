@@ -29,6 +29,7 @@
 #include "display.h"
 //#include "led.h"
 #include "massage.h"
+#include "machine_driver.h"
 
 /* USER CODE END Includes */
 
@@ -106,6 +107,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_TIM17_Init();
+  MX_TIM16_Init();
   /* USER CODE BEGIN 2 */
 
 
@@ -117,8 +119,10 @@ int main(void)
   uint8_t i = 1;
   uint8_t power_value = 0;
   uint8_t collagen_value = 0;
+  uint8_t turns_value = 0;
   uint8_t massage_program_number = 0;
 
+  bool go_to_main_loop = false;
 
   led_infra_state(0);
   led_on_off_state(0);
@@ -134,8 +138,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+	go_to_main_loop = false;	//Wskaznik powrotu do TEJ pêtli. Wymagany do powrotu przez zagnie¿d¿one pêtle.
 
-//dev
 
 
 
@@ -232,22 +236,114 @@ int main(void)
 																	if(on_off_button_state() == true)
 																	{
 
+																		massage_program_number = 0;	//Startujemy od poczatku
+
+																		//Start przerwañ u¿ywanych w stoperze
+																		HAL_TIM_Base_Start_IT(&htim16);
+
+																		//Wstêpnie ustawic stoper
+																		stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+
+
+
 																			while(1)
 																			{
 
-																					//Wstêpnie ustawic stoper
+
+
 																					// kazdy program osobny czas? zobaczymy :)
+																					// Display time left
+																					//
+																					led_on_off_state(1);																		//Zapalamy leda
+																					roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
+
+
+
+																					//Regulacja obrotow w czasie masazu
+																					if((plus_button_state() == true) && ( turns_value < OBROTY_MAX ))
+																					{
+
+																						turns_value++;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if((minus_button_state() == true)	&&	( turns_value > OBROTY_MIN ))
+																					{
+
+																						turns_value--;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
+																					//Wyswietlanie czasu poszczegolnych masazów (z przerwa na obroty)
+
+																					//if(display_timer == 0)	put_on_display(' ', stoper/100, stoper/10, stoper%10);	// Wyswietlanie w sekundach
+																					if(display_timer == 0)	put_on_display((stoper/600), ((stoper/60)%10), ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
+																					else	put_on_display(' ', turns_value/10, turns_value%10, 0);
+
+
+																					//Obsluga stopera
+
+																					if(stoper == 0)
+																					{
+
+																						massage_program_number++;
+																						stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+
+																					}
+
+
+																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1)
+																					{
+																						go_to_main_loop = true;
+																						break;
+																					}
+
+
+
+
+
 
 
 																			}
+																			//Wylaczenie
+																			led_on_off_state(0);
+																			roller_driver(0, 0, 0, 'L', 0);
+
+																			HAL_TIM_Base_Stop_IT(&htim16);
+
+																			//Przywracanie domyslnych wartosci czasow i parametrow
+
+																			power_value = 0;
+																			collagen_value = 0;
+																			turns_value = 0;
+
+																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			{
+
+																					massage_pr1[iterator][POSITION_OF_MASSAGE_TIME_PR1] = massage_template_pr1[iterator][POSITION_OF_MASSAGE_TIME_PR1];
+
+																			}
+
+
+
 
 																	}
 
+															if(go_to_main_loop == true)break;
 															}
 
 
 													}
 
+											if(go_to_main_loop == true)break;
 											}
 
 									}
@@ -256,7 +352,7 @@ int main(void)
 
 
 
-
+							if(go_to_main_loop == true)break;
 							}
 
 					}
@@ -278,6 +374,9 @@ int main(void)
 
 					}
 
+
+
+			if(go_to_main_loop == true)break;
 			}
 
 	}
