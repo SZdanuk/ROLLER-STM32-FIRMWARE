@@ -77,6 +77,8 @@ int main(void)
 {
   /* USER CODE BEGIN 1 */
 
+
+
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -90,7 +92,8 @@ int main(void)
   //char button_delay_var = 0;
 
   //Turn off leds
-
+	//Dodatkowy delay po resecie
+	HAL_Delay(50);
 
 
 
@@ -129,6 +132,7 @@ int main(void)
   led_collagen_state(0);
 
 
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -143,7 +147,8 @@ int main(void)
 
 
 
-	put_on_display(1, 8, 3, 2);	//Tu ustawimy godzine
+	put_on_display(1, 8, ':', 3, 2);	//Tu ustawimy godzine
+
 
 	//G³ówny program
 	if(on_off_button_state() == true)
@@ -155,7 +160,7 @@ int main(void)
 					if((up_button_state() == true) && (i < 3))i++;
 					if((down_button_state() == true)	&&	(i > 1))i--;
 
-					put_on_display('P', 'r', ' ', i);
+					put_on_display('P', 'r', 0, ' ', i);
 
 
 					//PR 1
@@ -165,7 +170,7 @@ int main(void)
 							while(1)
 							{
 									//Ustawiamy infrê
-									put_on_display(' ', power_value, ' ', ' ');
+									put_on_display(' ', power_value/10, 0,  power_value%10, 0);
 									led_infra_state(BLINK);
 
 									//Moc infry
@@ -184,7 +189,7 @@ int main(void)
 											{
 
 													//Ustawiamy kolagen
-													put_on_display(' ', collagen_value, ' ', ' ');
+												put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
 													led_collagen_state(BLINK);
 
 													//Moc kolagenu
@@ -202,8 +207,8 @@ int main(void)
 															while(1)
 															{
 
-																	if(display_timer == 0)	put_on_display('S', ' ', (massage_program_number+1)/10, (massage_program_number+1)%10);
-																	else	put_on_display('t', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/100, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/10, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%10);
+																	if(display_timer == 0)	put_on_display('S', ' ', 0, (massage_program_number+1)/10, (massage_program_number+1)%10);
+																	else	put_on_display('t', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/100, 0, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/10, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%10);
 
 
 																	//Wybór numeru programu masazu
@@ -285,8 +290,8 @@ int main(void)
 																					//Wyswietlanie czasu poszczegolnych masazów (z przerwa na obroty)
 
 																					//if(display_timer == 0)	put_on_display(' ', stoper/100, stoper/10, stoper%10);	// Wyswietlanie w sekundach
-																					if(display_timer == 0)	put_on_display((stoper/600), ((stoper/60)%10), ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
-																					else	put_on_display(' ', turns_value/10, turns_value%10, 0);
+																					if(display_timer == 0)	put_on_display((stoper/600), ((stoper/60)%10), 1, ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
+																					else	put_on_display(' ', turns_value/10, 0, turns_value%10, 0);
 
 
 																					//Obsluga stopera
@@ -300,7 +305,7 @@ int main(void)
 																					}
 
 
-																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1)
+																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1)
 																					{
 																						go_to_main_loop = true;
 																						break;
@@ -331,6 +336,7 @@ int main(void)
 																					massage_pr1[iterator][POSITION_OF_MASSAGE_TIME_PR1] = massage_template_pr1[iterator][POSITION_OF_MASSAGE_TIME_PR1];
 
 																			}
+																			massage_program_number = 0;
 
 
 

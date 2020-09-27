@@ -32,29 +32,15 @@ void put_time_on_display()
 */
 
 //Wyœwietl
-void put_on_display(uint8_t one, uint8_t two, uint8_t three, uint8_t four)
+void put_on_display(uint8_t one, uint8_t two, bool colon, uint8_t three, uint8_t four)
 {
 
 	disp_0 = one;
 	disp_1 = two;
 	disp_2 = three;
 	disp_3 = four;
+	colon_var = colon;
 
-
-/*	//Funkcje by trzeba wrzucic w przerwania
-	display(trigger, 0, disp_0);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
-	display(trigger, 1, disp_1);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
-	display(trigger, 2, disp_2);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
-	display(trigger, 3, disp_3);
-	HAL_Delay(5);
-	display(trigger, 0, ' ');  //clear
-*/
 }
 
 
@@ -476,6 +462,11 @@ void litera_S(bool type)
 {
 	piec(type);
 }
+
+//void colon()
+//{
+//	//Za³acza
+//}
 
 void clear(bool type)
 {

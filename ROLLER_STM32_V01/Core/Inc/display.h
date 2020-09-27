@@ -2,8 +2,12 @@
 #define DISPLAY_H_
 
 
-
+#include "main.h"
 #include <stdbool.h>
+
+
+#define COLON_ON	HAL_GPIO_WritePin(COLON_GPIO_Port, COLON_Pin, 1)
+#define COLON_OFF	HAL_GPIO_WritePin(COLON_GPIO_Port, COLON_Pin, 0)
 
 
 /*
@@ -32,7 +36,7 @@ typedef struct disp_level_type{
 
 //Prototypy funkcji
 //void put_time_on_display();
-void put_on_display(uint8_t , uint8_t , uint8_t , uint8_t);
+void put_on_display(uint8_t , uint8_t , bool, uint8_t , uint8_t);
 void digit_select(uint8_t, bool);
 void digit_select_clear(bool);
 void display(disp_level_type_t, uint8_t, uint8_t);
@@ -54,6 +58,7 @@ void litera_P(bool);
 void litera_n(bool);
 void litera_r(bool);
 void litera_S(bool);
+//void colon(bool type);
 void clear(bool);
 
 

@@ -62,6 +62,8 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define CY_3_Pin GPIO_PIN_13
+#define CY_3_GPIO_Port GPIOC
 #define SEG_C_Pin GPIO_PIN_0
 #define SEG_C_GPIO_Port GPIOA
 #define SEG_DOT_Pin GPIO_PIN_1
@@ -86,8 +88,8 @@ void Error_Handler(void);
 #define BUTTON_DOWN_GPIO_Port GPIOB
 #define BUTTON_ON_OFF_Pin GPIO_PIN_11
 #define BUTTON_ON_OFF_GPIO_Port GPIOB
-#define CY_3_Pin GPIO_PIN_15
-#define CY_3_GPIO_Port GPIOB
+#define COLON_Pin GPIO_PIN_6
+#define COLON_GPIO_Port GPIOF
 #define SEG_B_Pin GPIO_PIN_7
 #define SEG_B_GPIO_Port GPIOF
 #define CY_2_Pin GPIO_PIN_15
@@ -115,6 +117,7 @@ uint8_t disp_0;
 uint8_t disp_1;
 uint8_t disp_2;
 uint8_t disp_3;
+bool colon_var;
 
 uint16_t display_timer;
 
