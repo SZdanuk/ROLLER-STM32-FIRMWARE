@@ -175,7 +175,7 @@ int main(void)
 
 									//Moc infry
 									if((plus_button_state() == true) && (power_value < 10))power_value++;
-									if((minus_button_state() == true)	&&	(power_value > 1))power_value--;
+									if((minus_button_state() == true)	&&	(power_value > 0))power_value--;
 
 									//Wchodzimy dalej
 									if(on_off_button_state() == true)
@@ -194,7 +194,7 @@ int main(void)
 
 													//Moc kolagenu
 													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
-													if((minus_button_state() == true)	&&	(collagen_value > 1))collagen_value--;
+													if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
 
 													//Wchodzimy dalej
 													if(on_off_button_state() == true)
@@ -320,6 +320,8 @@ int main(void)
 																			}
 																			//Wylaczenie
 																			led_on_off_state(0);
+																			led_collagen_state(0);
+																			led_infra_state(0);
 																			roller_driver(0, 0, 0, 'L', 0);
 
 																			HAL_TIM_Base_Stop_IT(&htim16);
