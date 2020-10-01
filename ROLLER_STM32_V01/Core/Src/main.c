@@ -217,20 +217,20 @@ int main(void)
 
 
 																	//Wybór czasu programu masazu
-																	if((plus_button_state() == true) && ( massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] < MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1 ))
+																	if((plus_button_state() == true))
 																	{
 
-																			massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] += 15;
+																			if( ( massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] < MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1 ) )massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] += 15;
 
 																			display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ	:DDDD GENIALNE ROZWI¥ZANIE
 
 																	}
 
 
-																	if((minus_button_state() == true)	&&	( massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] > 0))
+																	if((minus_button_state() == true))
 																	{
 
-																			massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] -= 15;
+																			if( massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] > 0)massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] -= 15;
 
 																			display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ	:DDDD GENIALNE ROZWI¥ZANIE
 
