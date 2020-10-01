@@ -189,7 +189,7 @@ int main(void)
 											{
 
 													//Ustawiamy kolagen
-												put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
+													put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
 													led_collagen_state(BLINK);
 
 													//Moc kolagenu
@@ -208,7 +208,7 @@ int main(void)
 															{
 
 																	if(display_timer == 0)	put_on_display('S', ' ', 0, (massage_program_number+1)/10, (massage_program_number+1)%10);
-																	else	put_on_display('t', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/100, 0, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/10, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%10);
+																	else	put_on_display(       (   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   ?   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   :   't'   )        , (   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60)   ?   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/60%10)   :   ' '   )    ,        ( (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60 ) ? 1 : 0 )         , massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60/10, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60%10);
 
 
 																	//Wybór numeru programu masazu
