@@ -131,7 +131,8 @@ int main(void)
   led_on_off_state(0);
   led_collagen_state(0);
 
-
+  //Obsluga przez display handler, define w main.h
+  BUZZER_100ms;
 
   /* USER CODE END 2 */
 
@@ -207,7 +208,12 @@ int main(void)
 															while(1)
 															{
 
-																	if(display_timer == 0)	put_on_display('S', ' ', 0, (massage_program_number+1)/10, (massage_program_number+1)%10);
+																	if(display_timer == 0)
+																	{
+
+																		put_on_display('S', ' ', 0, (massage_program_number+1)/10, (massage_program_number+1)%10);
+
+																	}
 																	else	put_on_display(       (   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   ?   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   :   't'   )        , (   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60)   ?   (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/60%10)   :   ' '   )    ,        ( (massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60 ) ? 1 : 0 )         , massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60/10, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60%10);
 
 
@@ -301,6 +307,8 @@ int main(void)
 
 																						massage_program_number++;
 																						stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+
+																						BUZZER_100ms_x3;
 
 																					}
 

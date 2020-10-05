@@ -10,6 +10,8 @@ bool on_off_button_state()
 		if(!button_delay && (BUTTON_CHECK_ON_OFF == PRESSED))
 		{
 
+			BUZZER_100ms;
+
 			button_delay = DEBOUNCE_DELAY;
 
 			return 1;
@@ -27,6 +29,8 @@ bool infra_button_state()
 
 		if(!button_delay && (BUTTON_CHECK_INFRA == PRESSED))
 		{
+
+			BUZZER_100ms;
 
 			button_delay = DEBOUNCE_DELAY;
 
@@ -46,6 +50,8 @@ bool collagen_button_state()
 		if(!button_delay && (BUTTON_CHECK_COLLAGEN == PRESSED))
 		{
 
+			BUZZER_100ms;
+
 			button_delay = DEBOUNCE_DELAY;
 
 			return 1;
@@ -63,6 +69,8 @@ bool plus_button_state()
 
 		if(!button_delay && (BUTTON_CHECK_PLUS == PRESSED))
 		{
+
+			BUZZER_100ms;
 
 			button_delay = DEBOUNCE_DELAY;
 
@@ -82,6 +90,8 @@ bool minus_button_state()
 		if(!button_delay && (BUTTON_CHECK_MINUS == PRESSED))
 		{
 
+			BUZZER_100ms;
+
 			button_delay = DEBOUNCE_DELAY;
 
 			return 1;
@@ -100,6 +110,8 @@ bool up_button_state()
 		if(!button_delay && (BUTTON_CHECK_UP == PRESSED))
 		{
 
+			BUZZER_100ms;
+
 			button_delay = DEBOUNCE_DELAY;
 
 			return 1;
@@ -117,6 +129,8 @@ bool down_button_state()
 
 		if(!button_delay && (BUTTON_CHECK_DOWN == PRESSED))
 		{
+
+			BUZZER_100ms;
 
 			button_delay = DEBOUNCE_DELAY;
 

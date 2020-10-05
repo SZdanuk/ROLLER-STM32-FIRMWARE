@@ -68,6 +68,8 @@ void Error_Handler(void);
 #define SEG_C_GPIO_Port GPIOA
 #define SEG_DOT_Pin GPIO_PIN_1
 #define SEG_DOT_GPIO_Port GPIOA
+#define BUZZ_Pin GPIO_PIN_2
+#define BUZZ_GPIO_Port GPIOA
 #define LED3_Pin GPIO_PIN_3
 #define LED3_GPIO_Port GPIOA
 #define LED2_Pin GPIO_PIN_4
@@ -110,6 +112,16 @@ void Error_Handler(void);
 #define SEG_G_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
+
+//Obsluga przez display handler
+#define BUZZ_ON		HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 1);
+#define BUZZ_OFF 	HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 0);
+
+#define BUZZER_100ms	buzzer_timer = (100/5)	// 100ms buzzera podzielone przez 5ms przerwañ timera
+#define	BUZZER_100ms_x2	buzzer_timer = (300/5)	//2x buzz
+#define	BUZZER_100ms_x3	buzzer_timer = (500/5)	//3x buzz
+
+
 //volatile wszêdzie dodac
 
 //Global vars to handle display
@@ -120,6 +132,7 @@ uint8_t disp_3;
 bool colon_var;
 
 uint16_t display_timer;
+uint16_t buzzer_timer;
 
 uint16_t stoper;	//masaz stoper
 

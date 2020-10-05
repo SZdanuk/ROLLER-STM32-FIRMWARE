@@ -119,6 +119,11 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 				display_timer--;
 
 			}
+			if(display_timer == 1)
+			{
+				BUZZER_100ms;	//testowo, tu¿ przed wyzeorowanie display timera odpalamy buzzera
+			}
+
 
 
 			//End Display Timer handler
@@ -127,7 +132,32 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			//Buzzer handler
 
 
-			//if(buzz == 1) itd.
+			if(buzzer_timer > 0)
+			{
+
+					if( ( (buzzer_timer * 5)/100 % 2 ) == 0)	// Pomno¿one przez 5 bo co tyle ms wystêpuje przerwanie
+					{
+
+							BUZZ_ON;	//Po podzieleniu uzyskujemy dzia³anie buzzera co 100ms z 100ms przerwy :)
+
+					}
+					else
+					{
+
+							BUZZ_OFF;
+
+					}
+
+
+					buzzer_timer--;
+
+			}
+			else
+			{
+
+					BUZZ_OFF;
+
+			}
 
 			//End of buzzer handler
 	}
