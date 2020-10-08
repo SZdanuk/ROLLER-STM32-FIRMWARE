@@ -15,7 +15,7 @@
 #define PRESSED 		0
 #define NOT_PRESSED 	1
 
-#define DEBOUNCE_DELAY  64536 //counts from 64536 to 65536
+#define DEBOUNCE_DELAY  63536 //counts from 64536 to 65536
 
 bool on_off_button_state();
 bool infra_button_state();

@@ -93,8 +93,7 @@ int main(void)
   //char button_delay_var = 0;
 
   //Turn off leds
-	//Dodatkowy delay po resecie
-	HAL_Delay(500);
+
 
 
 
@@ -136,8 +135,8 @@ int main(void)
   uint8_t turns_value = 0;
   uint8_t massage_program_number = 0;
 
-  bool demo = false;
-
+  bool direction_choosing = false;
+  uint8_t pr3_direction	= 'L';
   bool go_to_main_loop = false;
 
   led_infra_state(0);
@@ -146,6 +145,10 @@ int main(void)
 
   //Obsluga przez display handler, define w main.h
   BUZZER_100ms;
+
+
+	//Dodatkowy delay po resecie przed petla glowna
+	HAL_Delay(500);
 
   /* USER CODE END 2 */
 
@@ -157,6 +160,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	go_to_main_loop = false;	//Wskaznik powrotu do TEJ pêtli. Wymagany do powrotu przez zagnie¿d¿one pêtle.
+	direction_choosing = false;	// Wybieranie kierunku obrotow
 
 
 
@@ -285,6 +289,30 @@ int main(void)
 
 
 
+																					//Regulacja infry w trakcie masa¿u
+
+																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(plus_button_state() == true) && ( power_value < INFRA_MAX ))
+																					{
+
+																						power_value++;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(minus_button_state() == true)	&&	( power_value > INFRA_MIN ))
+																					{
+
+																						power_value--;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
 																					//Regulacja obrotow w czasie masazu
 																					if((plus_button_state() == true) && ( turns_value < OBROTY_MAX ))
 																					{
@@ -312,7 +340,23 @@ int main(void)
 
 																					//if(display_timer == 0)	put_on_display(' ', stoper/100, stoper/10, stoper%10);	// Wyswietlanie w sekundach
 																					if(display_timer == 0)	put_on_display((stoper/600), ((stoper/60)%10), 1, ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
-																					else	put_on_display(' ', turns_value/10, 0, turns_value%10, 0);
+
+																					else if	(display_timer != 0	&&	(BUTTON_CHECK_INFRA	==	PRESSED))
+																					{
+
+																							put_on_display(' ', power_value/10, 0, power_value%10, 0);
+
+																					}
+
+																					else if	(display_timer != 0)
+																					{
+
+																							put_on_display(' ', turns_value/10, 0, turns_value%10, 0);
+
+																					}
+
+
+
 
 
 																					//Obsluga stopera
@@ -393,7 +437,288 @@ int main(void)
 					if(i == 2	&&	on_off_button_state() == true)
 					{
 
+							while(1)
+							{
+									//Ustawiamy infrê
+									put_on_display(' ', power_value/10, 0,  power_value%10, 0);
+									led_infra_state(BLINK);
 
+									//Moc infry
+									if((plus_button_state() == true) && (power_value < 10))power_value++;
+									if((minus_button_state() == true)	&&	(power_value > 0))power_value--;
+
+									//Wchodzimy dalej
+									if(on_off_button_state() == true)
+									{
+
+											//Ustawienia infra led
+											if(power_value == 0)led_infra_state(0);
+											else led_infra_state(1);
+
+											while(1)
+											{
+
+													//Ustawiamy kolagen
+													put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
+													led_collagen_state(BLINK);
+
+													//Moc kolagenu
+													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
+													if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+
+													//Wchodzimy dalej
+													if(on_off_button_state() == true)
+													{
+
+															//Ustawienia collagen led
+															if(collagen_value == 0)led_collagen_state(0);
+															else led_collagen_state(1);
+
+
+															//Ustawiamy czasy masazy, potwierdzane on/off
+															while(1)
+															{
+
+																	if(display_timer == 0)
+																	{
+
+																		put_on_display('S', ' ', 0, (massage_program_number+1)/10, (massage_program_number+1)%10);
+																		direction_choosing = false;
+
+																	}
+																	else
+																	{
+
+																		if(direction_choosing == false)	put_on_display(       (   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   ?   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   :   't'   )        , (   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60)   ?   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/60%10)   :   ' '   )    ,        ( (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60 ) ? 1 : 0 )         , massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60/10, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60%10);
+																		else put_on_display(' ', ' ', 0, ' ', massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1]);
+
+
+
+																	}
+
+																	//Wybór kierunku obrotów w danym masazu
+																	if(up_button_state() == true)
+																	{
+
+																			massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1]	=	'L';
+																			display_timer = (3000/5);
+																			direction_choosing = true;
+
+																	}
+
+
+
+																	if(down_button_state() == true)
+																	{
+
+																			massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1]	=	'P';
+																			display_timer = (3000/5);
+																			direction_choosing = true;
+
+																	}
+
+
+																	//Wybór czasu programu masazu
+																	if((plus_button_state() == true))
+																	{
+
+																			if( ( massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] < MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1 ) )massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] += 60;
+
+																			display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ	:DDDD GENIALNE ROZWI¥ZANIE
+
+																	}
+
+
+																	if((minus_button_state() == true))
+																	{
+
+																			if( massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] > 0)massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] -= 60;
+
+																			display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ	:DDDD GENIALNE ROZWI¥ZANIE
+
+																	}
+
+																	if((on_off_button_state() == true))
+																	{
+
+																			massage_program_number++;
+
+																	}
+
+
+																	//Start masazu
+																	if((massage_program_number == NUMBER_OF_MASSAGES_PR1))
+																	{
+
+																		massage_program_number = 0;	//Startujemy od poczatku
+
+																		//Start przerwañ u¿ywanych w stoperze
+																		HAL_TIM_Base_Start_IT(&htim16);
+
+																		//Wstêpnie ustawic stoper
+																		stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+
+
+
+																			while(1)
+																			{
+
+
+
+																					// kazdy program osobny czas? zobaczymy :)
+																					// Display time left
+																					//
+																					led_on_off_state(1);																		//Zapalamy leda
+																					roller_driver(1, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
+
+
+
+
+
+																					//Regulacja infry w trakcie masa¿u
+
+																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(plus_button_state() == true) && ( power_value < INFRA_MAX ))
+																					{
+
+																						power_value++;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(minus_button_state() == true)	&&	( power_value > INFRA_MIN ))
+																					{
+
+																						power_value--;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
+
+
+																					//Regulacja obrotow w czasie masazu
+																					if((plus_button_state() == true) && ( turns_value < OBROTY_MAX ))
+																					{
+
+																						turns_value++;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if((minus_button_state() == true)	&&	( turns_value > OBROTY_MIN ))
+																					{
+
+																						turns_value--;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
+																					//Wyswietlanie czasu poszczegolnych masazów (z przerwa na obroty)
+
+																					if(display_timer == 0)	put_on_display((stoper/600), ((stoper/60)%10), 1, ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
+
+																					else if	(display_timer != 0	&&	(BUTTON_CHECK_INFRA	==	PRESSED))
+																					{
+
+																							put_on_display(' ', power_value/10, 0, power_value%10, 0);
+
+																					}
+
+																					else if	(display_timer != 0)
+																					{
+
+																							put_on_display(' ', turns_value/10, 0, turns_value%10, 0);
+
+																					}
+
+																					//Obsluga stopera
+
+																					if(stoper == 0)
+																					{
+
+																						massage_program_number++;
+																						stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+
+																						BUZZER_100ms_x3;
+
+																					}
+
+
+																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1)
+																					{
+																						go_to_main_loop = true;
+																						break;
+																					}
+
+
+
+
+
+
+
+																			}
+																			//Wylaczenie
+																			led_on_off_state(0);
+																			led_collagen_state(0);
+																			led_infra_state(0);
+																			roller_driver(0, 0, 0, 'L', 0);
+
+																			HAL_TIM_Base_Stop_IT(&htim16);
+
+																			//Przywracanie domyslnych wartosci czasow i parametrow
+
+																			power_value = 0;
+																			collagen_value = 0;
+																			turns_value = 0;
+
+																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			{
+
+																					massage_pr2[iterator][POSITION_OF_MASSAGE_TIME_PR1] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TIME_PR1];
+
+																			}
+
+																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			{
+
+																					massage_pr2[iterator][POSITION_OF_MASSAGE_TURNS_PR1] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TURNS_PR1];
+
+																			}
+																			massage_program_number = 0;
+
+
+
+
+																	}
+
+															if(go_to_main_loop == true)break;
+															}
+
+
+													}
+
+											if(go_to_main_loop == true)break;
+											}
+
+									}
+
+
+
+
+
+							if(go_to_main_loop == true)break;
+							}
 
 					}
 
@@ -401,7 +726,255 @@ int main(void)
 					if(i == 3	&&	on_off_button_state() == true)
 					{
 
+							while(1)
+							{
+									//Ustawiamy infrê
+									put_on_display(' ', power_value/10, 0,  power_value%10, 0);
+									led_infra_state(BLINK);
 
+									//Moc infry
+									if((plus_button_state() == true) && (power_value < 10))power_value++;
+									if((minus_button_state() == true)	&&	(power_value > 0))power_value--;
+
+									//Wchodzimy dalej
+									if(on_off_button_state() == true)
+									{
+
+											//Ustawienia infra led
+											if(power_value == 0)led_infra_state(0);
+											else led_infra_state(1);
+
+											while(1)
+											{
+
+													//Ustawiamy kolagen
+													put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
+													led_collagen_state(BLINK);
+
+													//Moc kolagenu
+													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
+													if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+
+													//Wchodzimy dalej
+													if(on_off_button_state() == true)
+													{
+
+															//Ustawienia collagen led
+															if(collagen_value == 0)led_collagen_state(0);
+															else led_collagen_state(1);
+
+
+
+
+
+																	//Start masazu
+																	//if(on_off_button_state() == true)
+																	if(true)
+																	{
+
+																		//massage_program_number = 0;	//Startujemy od poczatku
+
+																		//Start przerwañ u¿ywanych w stoperze
+																		HAL_TIM_Base_Start_IT(&htim16);
+
+																		//Wstêpnie ustawic stoper
+																		stoper = 30*60;	//30 minut
+
+
+
+																			while(1)
+																			{
+
+																					led_on_off_state(1);																		//Zapalamy leda
+																					roller_driver(1, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
+
+
+
+
+
+																					//Regulacja infry w trakcie masa¿u
+
+																					//Jakis pomysl zeby dodatkowa zmienna uruchamialo, infra migala i dalo sie ustawic :)
+
+																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(plus_button_state() == true) && ( power_value < INFRA_MAX ))
+																					//if((BUTTON_CHECK_INFRA == PRESSED)	&&	(BUTTON_CHECK_PLUS == PRESSED) && ( power_value < INFRA_MAX ))
+
+																					{
+
+
+																							power_value++;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+
+																					}
+
+
+
+																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(minus_button_state() == true)	&&	( power_value > INFRA_MIN ))
+																					{
+
+																							power_value--;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
+
+																					if(up_button_state() == true)
+																					{
+
+																							pr3_direction = 'L';
+																							direction_choosing = true;
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if(down_button_state() == true)
+																					{
+
+																							pr3_direction = 'P';
+																							direction_choosing = true;
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
+
+
+																					//Regulacja obrotow w czasie masazu
+																					if((plus_button_state() == true) && ( turns_value < OBROTY_MAX ))
+																					{
+
+																						turns_value++;
+
+																						display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if((minus_button_state() == true)	&&	( turns_value > OBROTY_MIN ))
+																					{
+
+																						turns_value--;
+
+																						display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
+
+
+
+
+
+
+																					if(display_timer == 0)
+																					{
+
+																							put_on_display((stoper/600), ((stoper/60)%10), 1, ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
+																							direction_choosing = false;
+
+																					}
+
+																					//Wysw. wartosci infry
+
+																					else if	(display_timer != 0	&&	(BUTTON_CHECK_INFRA	==	PRESSED)	&&	direction_choosing == false)
+																					{
+
+																							put_on_display(' ', power_value/10, 0, power_value%10, 0);
+
+																					}
+
+																					else if	(display_timer != 0	&&	direction_choosing == true)
+																					{
+
+																							put_on_display(' ', ' ', 0, ' ', pr3_direction);
+
+																					}
+/*
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+																					//Obsluga stopera
+
+																					if(stoper == 0)
+																					{
+
+																						break;
+
+																					}
+
+
+																			}
+																			//Wylaczenie
+																			led_on_off_state(0);
+																			led_collagen_state(0);
+																			led_infra_state(0);
+																			roller_driver(0, 0, 0, 'L', 0);
+
+																			HAL_TIM_Base_Stop_IT(&htim16);
+
+																			//Przywracanie domyslnych wartosci czasow i parametrow
+
+																			power_value = 0;
+																			collagen_value = 0;
+																			turns_value = 0;
+
+																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			{
+
+																					massage_pr2[iterator][POSITION_OF_MASSAGE_TIME_PR1] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TIME_PR1];
+
+																			}
+
+																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			{
+
+																					massage_pr2[iterator][POSITION_OF_MASSAGE_TURNS_PR1] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TURNS_PR1];
+
+																			}
+																			massage_program_number = 0;
+
+
+
+
+																	}
+
+															//if(go_to_main_loop == true)break;
+															//}
+
+
+													}
+
+											if(go_to_main_loop == true)break;
+											}
+
+									}
+
+
+
+
+
+							if(go_to_main_loop == true)break;
+							}
 
 					}
 

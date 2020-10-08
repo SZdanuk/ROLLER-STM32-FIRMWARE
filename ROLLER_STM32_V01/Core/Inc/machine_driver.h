@@ -15,6 +15,8 @@
 #define OBROTY_P 	0
 #define OBROTY_MAX	10
 #define OBROTY_MIN	0
+#define INFRA_MAX	10
+#define INFRA_MIN	0
 /*
  * Funkcja wysterowuj¹ca roller
  *
