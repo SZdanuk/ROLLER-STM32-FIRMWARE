@@ -160,6 +160,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			}
 
 			//End of buzzer handler
+
+			//Demo handler
+
+			static uint8_t demo_iterator = 100;
+
+			demo_iterator--;
+			if( demo_iterator == 0 )
+			{
+				demo();
+				demo_iterator = 100;
+			}
+
+			//End of demo handler
 	}
 
 

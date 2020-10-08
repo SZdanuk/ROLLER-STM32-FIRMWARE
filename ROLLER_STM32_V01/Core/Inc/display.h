@@ -58,10 +58,13 @@ void litera_P(bool);
 void litera_n(bool);
 void litera_r(bool);
 void litera_S(bool);
+void litera_b(bool type);
+void litera_L(bool type);
+void myslnik(bool type);
 //void colon(bool type);
 void clear(bool);
 
-
+void demo();
 
 
 

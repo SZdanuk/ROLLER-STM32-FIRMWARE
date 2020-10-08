@@ -121,6 +121,10 @@ void Error_Handler(void);
 #define	BUZZER_100ms_x2	buzzer_timer = (300/5)	//2x buzz
 #define	BUZZER_100ms_x3	buzzer_timer = (500/5)	//3x buzz
 
+//DEMO
+
+#define DEMO_TAB_MAX 16
+
 
 //volatile wszêdzie dodac
 
@@ -130,6 +134,7 @@ uint8_t disp_1;
 uint8_t disp_2;
 uint8_t disp_3;
 bool colon_var;
+bool global_demo;
 
 uint16_t display_timer;
 uint16_t buzzer_timer;
