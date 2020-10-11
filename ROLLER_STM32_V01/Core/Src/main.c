@@ -136,6 +136,7 @@ int main(void)
   uint8_t massage_program_number = 0;
 
   bool direction_choosing = false;
+  bool infra_choosing = false;
   uint8_t pr3_direction	= 'L';
   bool go_to_main_loop = false;
 
@@ -161,6 +162,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 	go_to_main_loop = false;	//Wskaznik powrotu do TEJ pêtli. Wymagany do powrotu przez zagnie¿d¿one pêtle.
 	direction_choosing = false;	// Wybieranie kierunku obrotow
+	infra_choosing = false;		// Wybieranie wart. infry w czasie masazu
 
 
 
@@ -785,70 +787,13 @@ int main(void)
 																			while(1)
 																			{
 
-																					led_on_off_state(1);																		//Zapalamy leda
-																					roller_driver(1, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
-
-
-
-
-
-																					//Regulacja infry w trakcie masa¿u
-
-																					//Jakis pomysl zeby dodatkowa zmienna uruchamialo, infra migala i dalo sie ustawic :)
-
-																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(plus_button_state() == true) && ( power_value < INFRA_MAX ))
-																					//if((BUTTON_CHECK_INFRA == PRESSED)	&&	(BUTTON_CHECK_PLUS == PRESSED) && ( power_value < INFRA_MAX ))
-
-																					{
-
-
-																							power_value++;
-
-																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
-
-
-																					}
-
-
-
-																					if((BUTTON_CHECK_INFRA == PRESSED)	&&	(minus_button_state() == true)	&&	( power_value > INFRA_MIN ))
-																					{
-
-																							power_value--;
-
-																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
-
-																					}
-
-
-
-
-
-																					if(up_button_state() == true)
-																					{
-
-																							pr3_direction = 'L';
-																							direction_choosing = true;
-																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
-
-																					}
-
-
-																					if(down_button_state() == true)
-																					{
-
-																							pr3_direction = 'P';
-																							direction_choosing = true;
-																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
-
-																					}
-
-
-
+																					led_on_off_state(1);															//Zapalamy leda
+																					roller_driver(1, power_value, collagen_value, pr3_direction, turns_value);		//Ustawiamy parametry falownika etc.
 
 
 
 																					//Regulacja obrotow w czasie masazu
+
 																					if((plus_button_state() == true) && ( turns_value < OBROTY_MAX ))
 																					{
 
@@ -873,27 +818,77 @@ int main(void)
 
 
 
+
+
+
+																					//Jakis pomysl zeby dodatkowa zmienna uruchamialo, infra migala i dalo sie ustawic :)
+
+																					//Regulacja infry w trakcie masa¿u	-	ON
+
+																					if(infra_button_state() == true)
+																					{
+
+																							led_infra_state(BLINK);
+																							infra_choosing = true;
+																							direction_choosing = false;
+																							display_timer = (3000/5);
+
+																					}
+
+
+
+
+																					//Regulacja infry w czasie masazu
+																					if(plus_button_state() == true)
+																					{
+
+																							if(infra_choosing	&&	( power_value < INFRA_MAX ))
+																							{
+																							power_value++;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+																							}
+
+																					}
+
+
+																					if(minus_button_state() == true)
+																					{
+
+																							if(infra_choosing	&&	( power_value > INFRA_MIN ))
+																							{
+
+																							power_value--;
+
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+																							}
+
+																					}
+
+
+
 																					if(display_timer == 0)
 																					{
 
 																							put_on_display((stoper/600), ((stoper/60)%10), 1, ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
 																							direction_choosing = false;
+																							infra_choosing = false;
+
+																							if(power_value > 0)led_infra_state(1);
+																							else led_infra_state(0);
 
 																					}
-
-																					//Wysw. wartosci infry
-
-																					else if	(display_timer != 0	&&	(BUTTON_CHECK_INFRA	==	PRESSED)	&&	direction_choosing == false)
-																					{
-
-																							put_on_display(' ', power_value/10, 0, power_value%10, 0);
-
-																					}
-
-																					else if	(display_timer != 0	&&	direction_choosing == true)
+																					else if	((display_timer > 0)	&&	direction_choosing == true)
 																					{
 
 																							put_on_display(' ', ' ', 0, ' ', pr3_direction);
+
+																					}
+
+																					else if	((display_timer > 0)	&&	infra_choosing == true)
+																					{
+
+																							put_on_display(' ', power_value/10, 0, power_value%10, 0);
 
 																					}
 /*
@@ -902,7 +897,28 @@ int main(void)
 
 
 
+																					//Wybieranie kierunku obrotow
 
+																					if(up_button_state() == true)
+																					{
+
+																							pr3_direction = 'L';
+																							direction_choosing = true;
+																							infra_choosing = false;
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
+																					}
+
+
+																					if(down_button_state() == true)
+																					{
+
+																							pr3_direction = 'P';
+																							direction_choosing = true;
+																							infra_choosing = false;
+																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+
+																					}
 
 
 
