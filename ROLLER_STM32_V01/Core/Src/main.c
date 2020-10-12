@@ -137,6 +137,7 @@ int main(void)
 
   bool direction_choosing = false;
   bool infra_choosing = false;
+  bool turns_choosing = false;
   uint8_t pr3_direction	= 'L';
   bool go_to_main_loop = false;
 
@@ -792,62 +793,30 @@ int main(void)
 
 
 
-																					//Regulacja obrotow w czasie masazu
-
-																					if((plus_button_state() == true) && ( turns_value < OBROTY_MAX ))
-																					{
-
-																						turns_value++;
-
-																						display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
-
-																					}
-
-
-																					if((minus_button_state() == true)	&&	( turns_value > OBROTY_MIN ))
-																					{
-
-																						turns_value--;
-
-																						display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
-
-																					}
 
 
 
+																					//Regulacja infry oraz obrotów w czasie masazu
 
-
-
-
-
-
-																					//Jakis pomysl zeby dodatkowa zmienna uruchamialo, infra migala i dalo sie ustawic :)
-
-																					//Regulacja infry w trakcie masa¿u	-	ON
-
-																					if(infra_button_state() == true)
-																					{
-
-																							led_infra_state(BLINK);
-																							infra_choosing = true;
-																							direction_choosing = false;
-																							display_timer = (3000/5);
-
-																					}
-
-
-
-
-																					//Regulacja infry w czasie masazu
 																					if(plus_button_state() == true)
 																					{
 
 																							if(infra_choosing	&&	( power_value < INFRA_MAX ))
 																							{
-																							power_value++;
 
-																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+																								power_value++;
+																								display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
+
 																							}
+																							else if(turns_value < OBROTY_MAX )
+																							{
+
+																								turns_value++;
+																								display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+																								turns_choosing = true;
+
+																							}
+
 
 																					}
 
@@ -858,12 +827,43 @@ int main(void)
 																							if(infra_choosing	&&	( power_value > INFRA_MIN ))
 																							{
 
-																							power_value--;
+																								power_value--;
+																								display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
 
-																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
+																							}
+																							else if( turns_value > OBROTY_MIN )
+																							{
+
+																								turns_value--;
+																								display_timer = (3000/5);
+																								turns_choosing = true;
+
 																							}
 
 																					}
+
+
+
+
+
+
+																					//Regulacja infry w trakcie masa¿u	-	Za³¹czanie
+
+																					if(infra_button_state() == true)
+																					{
+
+																							led_infra_state(BLINK);
+																							infra_choosing = true;
+																							direction_choosing = false;
+																							turns_choosing = false;
+																							display_timer = (3000/5);
+
+																					}
+
+
+
+
+
 
 
 
@@ -873,6 +873,7 @@ int main(void)
 																							put_on_display((stoper/600), ((stoper/60)%10), 1, ((stoper%60)/10), ((stoper%60)%10) );		//Wyswietlanie w minutach
 																							direction_choosing = false;
 																							infra_choosing = false;
+																							turns_choosing = false;
 
 																							if(power_value > 0)led_infra_state(1);
 																							else led_infra_state(0);
@@ -891,6 +892,13 @@ int main(void)
 																							put_on_display(' ', power_value/10, 0, power_value%10, 0);
 
 																					}
+
+																					else if	((display_timer > 0)	&&	turns_choosing == true)
+																					{
+
+																							put_on_display(' ', turns_value/10, 0, turns_value%10, 0);
+
+																					}
 /*
 */
 
@@ -899,23 +907,25 @@ int main(void)
 
 																					//Wybieranie kierunku obrotow
 
-																					if(up_button_state() == true)
+																					if(up_button_state() == true	&&	(infra_choosing == false)	&&	(turns_choosing == false))
 																					{
 
 																							pr3_direction = 'L';
 																							direction_choosing = true;
 																							infra_choosing = false;
+																							turns_choosing = false;
 																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwañ
 
 																					}
 
 
-																					if(down_button_state() == true)
+																					if(down_button_state() == true	&&	(infra_choosing == false)	&&	(turns_choosing == false))
 																					{
 
 																							pr3_direction = 'P';
 																							direction_choosing = true;
 																							infra_choosing = false;
+																							turns_choosing = false;
 																							display_timer = (3000/5);	//	3000 ms czasu / 5ms przerwan
 
 																					}
