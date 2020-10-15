@@ -1004,7 +1004,8 @@ int main(void)
 
 																					if(stoper == 0)
 																					{
-
+																						BUZZER_100ms_x3;
+																						go_to_main_loop = true;
 																						break;
 
 																					}
@@ -1025,6 +1026,8 @@ int main(void)
 																			collagen_value = 0;
 																			turns_value = 0;
 
+																			//Ta czesc jest niepotrzebna w PR3
+																			/*
 																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
 																			{
 
@@ -1039,7 +1042,7 @@ int main(void)
 
 																			}
 																			massage_program_number = 0;
-
+																			*/
 
 
 
