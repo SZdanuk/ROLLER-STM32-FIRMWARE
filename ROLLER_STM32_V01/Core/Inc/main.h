@@ -139,7 +139,8 @@ bool global_demo;
 uint16_t display_timer;
 uint16_t buzzer_timer;
 
-uint16_t stoper;	//masaz stoper
+uint16_t stoper;		//masaz stoper
+uint16_t on_off_timer;	//timer
 
 uint8_t infra_blink;
 uint8_t collagen_blink;
