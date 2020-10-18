@@ -17,6 +17,11 @@
 #define OBROTY_MIN	0
 #define INFRA_MAX	10
 #define INFRA_MIN	0
+
+//on_off timer define
+
+#define ON_OFF_TIMER	(3000/5)	//3s / 5ms przerwañ
+
 /*
  * Funkcja wysterowuj¹ca roller
  *
@@ -25,7 +30,7 @@
  */
 
 void roller_driver(bool, uint8_t, uint8_t, uint8_t, uint8_t);
-
+void pause_and_on_off();
 
 
 

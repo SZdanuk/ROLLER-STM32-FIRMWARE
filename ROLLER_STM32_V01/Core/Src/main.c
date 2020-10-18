@@ -85,7 +85,7 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+    HAL_Init();
 
   /* USER CODE BEGIN Init */
 
@@ -139,7 +139,8 @@ int main(void)
   bool infra_choosing = false;
   bool turns_choosing = false;
   uint8_t pr3_direction	= 'L';
-  bool go_to_main_loop = false;
+
+
 
   led_infra_state(0);
   led_on_off_state(0);
@@ -164,7 +165,7 @@ int main(void)
 	go_to_main_loop = false;	//Wskaznik powrotu do TEJ pêtli. Wymagany do powrotu przez zagnie¿d¿one pêtle.
 	direction_choosing = false;	// Wybieranie kierunku obrotow
 	infra_choosing = false;		// Wybieranie wart. infry w czasie masazu
-
+	machine_stop = false;
 
 
 	global_demo = true;
@@ -291,7 +292,8 @@ int main(void)
 																					// Display time left
 																					//
 																					led_on_off_state(1);																		//Zapalamy leda
-																					roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
+																					//Gdy wcisniety jest on.off nie aktualizujemy stanu maszyny
+																					if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
 
 
 
@@ -406,72 +408,15 @@ int main(void)
 
 																					//Warunek koñca
 
-																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1)
+																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1	||	machine_stop == true)
 																					{
 																						go_to_main_loop = true;
+																						BUZZER_100ms;
 																						break;
 																					}
 
 																					//Obs³uga pauzy i wy³¹czenia w pauzie
-																					if(on_off_button_state() == true)
-																					{
-																						on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-																						put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
-																						HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper
-																						led_on_off_state(BLINK);					//Miga ON/OFF
-																						//wylacz beben tez :)
-
-																						while(1)
-																						{
-
-
-
-																								if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)	//Je¿eli przycisk on/off nie wcisniety to ustawiamy w kó³ko by uniwersalny stoper zaczynal mierzyc od poczatku
-																								{
-
-																									on_off_timer = (3000/5);
-
-																								}
-
-																								if(on_off_timer == 0)			//Gdy przycisk wcisniety przez 3 sekundy dochodzimny do tego momentu i przerywamy masaz
-																								{
-
-																									go_to_main_loop = true;
-																									BUZZER_100ms;
-																									break;
-
-																								}
-
-
-																								if(on_off_button_state() == true)
-																								{
-																									//Tutaj mo¿na poczekac na puszczenie
-																									on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-																									put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
-
-																									while((BUTTON_CHECK_ON_OFF == PRESSED))
-																									{
-																										if(on_off_timer == 0)
-																										{
-																											go_to_main_loop = true;
-																											BUZZER_100ms;
-																											break;
-																										}
-																									}
-
-																									//HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper PR3
-																									//led_on_off_state(BLINK);					//Miga ON/OFF
-																									//wylacz beben tez :)
-
-																									/*if(go_to_main_loop == true)*/	HAL_TIM_Base_Start_IT(&htim16);			//Uruchamiamy stoper ponownie chyba, ¿e wracamy do petli glownej wtedy jest to zbedne
-																									break;																//powrót do g³ównej pêtli
-
-																								}
-
-
-																						}
-
-																					}
+																					pause_and_on_off();
 
 
 
@@ -503,6 +448,9 @@ int main(void)
 
 																			}
 																			massage_program_number = 0;
+
+																			machine_stop = false;
+																			stoper = 0;
 
 
 
@@ -668,7 +616,7 @@ int main(void)
 																					// Display time left
 																					//
 																					led_on_off_state(1);																		//Zapalamy leda
-																					roller_driver(1, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
+																					if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(1, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
 
 
 
@@ -789,75 +737,17 @@ int main(void)
 
 																					//Warunek koñca
 
-																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1)
+																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1	||	machine_stop == true)
 																					{
 																						go_to_main_loop = true;
+																						BUZZER_100ms;
 																						break;
 																					}
 
 
 
 																					//Obs³uga pauzy i wy³¹czenia w pauzie
-																					if(on_off_button_state() == true)
-																					{
-																						on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-																						put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
-																						HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper
-																						led_on_off_state(BLINK);					//Miga ON/OFF
-																						//wylacz beben tez :)
-
-																						while(1)
-																						{
-
-
-
-																								if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)	//Je¿eli przycisk on/off nie wcisniety to ustawiamy w kó³ko by uniwersalny stoper zaczynal mierzyc od poczatku
-																								{
-
-																									on_off_timer = (3000/5);
-
-																								}
-
-																								if(on_off_timer == 0)			//Gdy przycisk wcisniety przez 3 sekundy dochodzimny do tego momentu i przerywamy masaz
-																								{
-
-																									go_to_main_loop = true;
-																									BUZZER_100ms;
-																									break;
-
-																								}
-
-
-																								if(on_off_button_state() == true)
-																								{
-																									//Tutaj mo¿na poczekac na puszczenie
-																									on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-																									put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
-
-																									while((BUTTON_CHECK_ON_OFF == PRESSED))
-																									{
-																										if(on_off_timer == 0)
-																										{
-																											go_to_main_loop = true;
-																											BUZZER_100ms;
-																											break;
-																										}
-																									}
-
-																									//HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper PR3
-																									//led_on_off_state(BLINK);					//Miga ON/OFF
-																									//wylacz beben tez :)
-
-																									/*if(go_to_main_loop == true)*/	HAL_TIM_Base_Start_IT(&htim16);			//Uruchamiamy stoper ponownie chyba, ¿e wracamy do petli glownej wtedy jest to zbedne
-																									break;																//powrót do g³ównej pêtli
-
-																								}
-
-
-																						}
-
-																					}
-
+																					pause_and_on_off();
 
 
 
@@ -979,14 +869,14 @@ int main(void)
 																		stoper = 30*60;	//30 minut
 
 																		//Ustawiamy on/off timer na 3 sekundy. Wyzerowanie tego timera wylacza masaz :), coœ a'la softwarowy watchdog
-																		on_off_timer = 3000/5;
+																		//on_off_timer = 3000/5;
 
 
 																			while(1)
 																			{
 
 																					led_on_off_state(1);															//Zapalamy leda
-																					roller_driver(1, power_value, collagen_value, pr3_direction, turns_value);		//Ustawiamy parametry falownika etc.
+																					if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(1, power_value, collagen_value, pr3_direction, turns_value);		//Ustawiamy parametry falownika etc.
 
 
 
@@ -1136,11 +1026,11 @@ int main(void)
 
 
 
-																					//Obsluga stopera
+																					//Obsluga stopera, warunek koñca
 
-																					if(stoper == 0)
+																					if(stoper == 0	||	machine_stop == true)
 																					{
-																						BUZZER_100ms_x3;
+																						BUZZER_100ms;
 																						go_to_main_loop = true;
 																						break;
 
@@ -1152,65 +1042,7 @@ int main(void)
 
 
 																					//Obs³uga pauzy i wy³¹czenia w pauzie, chyba dziala?
-																					if(on_off_button_state() == true)
-																					{
-																						on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-																						put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
-																						HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper
-																						led_on_off_state(BLINK);					//Miga ON/OFF
-																						//wylacz beben tez :)
-
-																						while(1)
-																						{
-
-
-
-																								if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)	//Je¿eli przycisk on/off nie wcisniety to ustawiamy w kó³ko by uniwersalny stoper zaczynal mierzyc od poczatku
-																								{
-
-																									on_off_timer = (3000/5);
-
-																								}
-
-																								if(on_off_timer == 0)			//Gdy przycisk wcisniety przez 3 sekundy dochodzimny do tego momentu i przerywamy masaz
-																								{
-
-																									go_to_main_loop = true;
-																									BUZZER_100ms;
-																									break;
-
-																								}
-
-
-																								if(on_off_button_state() == true)
-																								{
-																									//Tutaj mo¿na poczekac na puszczenie
-																									on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-																									put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
-
-																									while((BUTTON_CHECK_ON_OFF == PRESSED))
-																									{
-																										if(on_off_timer == 0)
-																										{
-																											go_to_main_loop = true;
-																											BUZZER_100ms;
-																											break;
-																										}
-																									}
-
-																									//HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper PR3
-																									//led_on_off_state(BLINK);					//Miga ON/OFF
-																									//wylacz beben tez :)
-
-																									/*if(go_to_main_loop == true)*/	HAL_TIM_Base_Start_IT(&htim16);			//Uruchamiamy stoper ponownie chyba, ¿e wracamy do petli glownej wtedy jest to zbedne
-																									break;																//powrót do g³ównej pêtli
-
-																								}
-
-
-																						}
-
-																					}
+																					pause_and_on_off();
 
 
 

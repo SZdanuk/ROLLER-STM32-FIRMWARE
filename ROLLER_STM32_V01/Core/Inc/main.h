@@ -113,6 +113,8 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 
 
+
+
 //Obsluga przez display handler
 #define BUZZ_ON		HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 1);
 #define BUZZ_OFF 	HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 0);
@@ -145,6 +147,13 @@ uint16_t on_off_timer;	//timer
 uint8_t infra_blink;
 uint8_t collagen_blink;
 uint8_t on_off_blink;
+
+//Global vars to measure time
+
+//nothing
+
+bool go_to_main_loop;
+bool machine_stop;
 
 /* USER CODE END Private defines */
 

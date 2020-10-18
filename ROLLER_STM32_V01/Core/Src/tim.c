@@ -24,7 +24,8 @@
 #include "main.h"
 #include "display.h"
 #include "led.h"
-
+#include "buttons.h"
+#include "machine_driver.h"
 
 //TIM16 -> pomiar czasu 1s
 //Tim17 -> pomiar czasu 5ms dla wyœwietlaczy, ledów, buzzera etc.
@@ -176,13 +177,20 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 			//Universal timer handler
 
-
-			if(on_off_timer > 0)
+			if(BUTTON_CHECK_ON_OFF == PRESSED)
 			{
 
-				on_off_timer--;
+				on_off_timer++;
+
+					if(on_off_timer >= ON_OFF_TIMER)
+					{
+
+							machine_stop = true;
+
+					}
 
 			}
+			else on_off_timer = 0;
 
 
 			//End of univ. timer handler
