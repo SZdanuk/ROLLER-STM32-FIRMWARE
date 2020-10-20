@@ -85,7 +85,7 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-    HAL_Init();
+  HAL_Init();
 
   /* USER CODE BEGIN Init */
 
@@ -112,6 +112,7 @@ int main(void)
   MX_TIM17_Init();
   MX_TIM16_Init();
   MX_RTC_Init();
+  MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
 
   //Zmienne do obslugi RTC
@@ -291,11 +292,16 @@ int main(void)
 																		//Po pierwszym masazu bedzie break
 																		pause = true;
 
-																		//Gdy wcisniety jest on.off nie aktualizujemy stanu maszyny
-																		if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
+																		//Start masazu
+																		roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+
+
 
 																			while(1)
 																			{
+
+																				//Gdy wcisniety jest on.off nie aktualizujemy stanu maszyny
+																				if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(2, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc. oprocz startu
 
 
 																					led_on_off_state(1);

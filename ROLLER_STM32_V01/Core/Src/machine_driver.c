@@ -9,16 +9,20 @@
 #include "buttons.h"
 #include "main.h"
 
-void roller_driver(bool start, uint8_t infra, uint8_t collagen, uint8_t kierunek, uint8_t obroty)
+void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kierunek, uint8_t obroty)
 {
 
-		if(start == true)
+		if(start == 1)
 		{
 			//Jakieœ GPIO ustawic zeby wystartowalo 0/1
 		}
-		else
+		else if(start == 0)
 		{
 			//Na odwrót
+		}
+		else if(start > 1)
+		{
+			asm("NOP");	// ignoruj
 		}
 
 
@@ -71,6 +75,21 @@ void roller_driver(bool start, uint8_t infra, uint8_t collagen, uint8_t kierunek
 		else
 		{
 			asm("NOP");	// Nic nie rób jak z³e obroty podasz
+		}
+
+		if(obroty > 0)
+		{
+				TIM1 -> CCR3	=	obroty*100;
+				HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);	//Do obrotow byc moze bedzie potrzebny odwrocony pwm?
+
+
+		}
+		else
+		{
+
+				HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_3);
+				TIM1 -> CCR3	=	0;
+
 		}
 
 

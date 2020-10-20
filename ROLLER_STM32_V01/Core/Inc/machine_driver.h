@@ -33,7 +33,7 @@
  *
  */
 
-void roller_driver(bool, uint8_t, uint8_t, uint8_t, uint8_t);
+void roller_driver(uint8_t, uint8_t, uint8_t, uint8_t, uint8_t);
 void pause_and_on_off();
 
 
