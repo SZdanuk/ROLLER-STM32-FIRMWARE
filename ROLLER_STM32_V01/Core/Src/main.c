@@ -216,12 +216,19 @@ int main(void)
 											{
 
 													//Ustawiamy kolagen
-													put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
 													led_collagen_state(BLINK);
 
-													//Moc kolagenu
-													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
-													if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+													//Moc kolagenu, ZAKOMENTOWANE gdyby w przyszlosci trzeba bylo zrobic regulowana moc kolagenu
+													//if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
+													//if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+													//put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
+
+													//Kolagen ON/OFF
+													if(plus_button_state() == true)		collagen_value = 1;
+													if(minus_button_state() == true)	collagen_value = 0;
+
+													if((bool)collagen_value == true) put_on_display(' ', ' ', 0, 0, 'n');
+													else	put_on_display(' ', 0, 0, 'F', 'F');
 
 													//Wchodzimy dalej
 													if(on_off_button_state() == true)
@@ -281,22 +288,17 @@ int main(void)
 																		//Wstêpnie ustawic stoper
 																		stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
 
+																		//Po pierwszym masazu bedzie break
+																		pause = true;
 
+																		//Gdy wcisniety jest on.off nie aktualizujemy stanu maszyny
+																		if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
 
 																			while(1)
 																			{
 
 
-
-																					// kazdy program osobny czas? zobaczymy :)
-																					// Display time left
-																					//
-																					led_on_off_state(1);																		//Zapalamy leda
-																					//Gdy wcisniety jest on.off nie aktualizujemy stanu maszyny
-																					if(BUTTON_CHECK_ON_OFF == NOT_PRESSED)roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Ustawiamy parametry falownika etc.
-
-
-
+																					led_on_off_state(1);
 
 																					//Regulacja infry w trakcie masa¿u	-	Za³¹czanie
 
@@ -397,12 +399,23 @@ int main(void)
 
 																					if(stoper == 0)
 																					{
-
-																						massage_program_number++;
-																						stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+																						if(pause == true)
+																						{
+																							//Przerwa miedzy masazami
+																							roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																							stoper = PAUSE_BETWEEN_MASSAGES_TIME;
+																							pause = false;
+																						}
+																						else
+																						{
+																							//Odpalamy sesje
+																							roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																							massage_program_number++;
+																							stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
+																							pause = true;
+																						}
 
 																						BUZZER_100ms_x3;
-
 																					}
 
 
@@ -504,12 +517,19 @@ int main(void)
 											{
 
 													//Ustawiamy kolagen
-													put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
 													led_collagen_state(BLINK);
 
-													//Moc kolagenu
-													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
-													if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+													//Moc kolagenu, ZAKOMENTOWANE gdyby w przyszlosci trzeba bylo zrobic regulowana moc kolagenu
+													//if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
+													//if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+													//put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
+
+													//Kolagen ON/OFF
+													if(plus_button_state() == true)		collagen_value = 1;
+													if(minus_button_state() == true)	collagen_value = 0;
+
+													if((bool)collagen_value == true) put_on_display(' ', ' ', 0, 0, 'n');
+													else	put_on_display(' ', 0, 0, 'F', 'F');
 
 													//Wchodzimy dalej
 													if(on_off_button_state() == true)
@@ -836,12 +856,21 @@ int main(void)
 											{
 
 													//Ustawiamy kolagen
-													put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
 													led_collagen_state(BLINK);
 
-													//Moc kolagenu
-													if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
-													if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+													//Moc kolagenu, ZAKOMENTOWANE gdyby w przyszlosci trzeba bylo zrobic regulowana moc kolagenu
+													//if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
+													//if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
+													//put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
+
+													//Kolagen ON/OFF
+													if(plus_button_state() == true)		collagen_value = 1;
+													if(minus_button_state() == true)	collagen_value = 0;
+
+													if((bool)collagen_value == true) put_on_display(' ', ' ', 0, 0, 'n');
+													else	put_on_display(' ', 0, 0, 'F', 'F');
+
+
 
 													//Wchodzimy dalej
 													if(on_off_button_state() == true)

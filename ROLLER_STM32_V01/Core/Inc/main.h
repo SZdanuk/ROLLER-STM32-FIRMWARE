@@ -148,7 +148,9 @@ uint8_t infra_blink;
 uint8_t collagen_blink;
 uint8_t on_off_blink;
 
-//Global vars to measure time
+//pause
+
+bool pause;
 
 //nothing
 

@@ -22,6 +22,10 @@
 
 #define ON_OFF_TIMER	(3000/5)	//3s / 5ms przerwañ
 
+//Przerwa miedzy masazami
+
+#define PAUSE_BETWEEN_MASSAGES_TIME	5	//5s / 5ms przerwañ
+
 /*
  * Funkcja wysterowuj¹ca roller
  *
