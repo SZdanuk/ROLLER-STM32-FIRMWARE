@@ -19,7 +19,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "rtc.h"
 #include "tim.h"
 #include "gpio.h"
 
@@ -111,19 +110,19 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM17_Init();
   MX_TIM16_Init();
-  MX_RTC_Init();
   MX_TIM1_Init();
+  MX_TIM14_Init();
   /* USER CODE BEGIN 2 */
 
   //Zmienne do obslugi RTC
-  RTC_TimeTypeDef RtcTime;
-  RTC_DateTypeDef RtcDate;
+  //RTC_TimeTypeDef RtcTime;
+  //RTC_DateTypeDef RtcDate;
 
 
    //Gdy RTC bêdzie dzia³ac s¹ to funkcje do pobrania godziny w pêtli g³ównej. Musz¹ byc obie zeby dzia³a³o :)
    //Pobranie godziny
-   HAL_RTC_GetTime(&hrtc, &RtcTime, RTC_FORMAT_BIN);
-   HAL_RTC_GetDate(&hrtc, &RtcDate, RTC_FORMAT_BIN);
+  // HAL_RTC_GetTime(&hrtc, &RtcTime, RTC_FORMAT_BIN);
+   //HAL_RTC_GetDate(&hrtc, &RtcDate, RTC_FORMAT_BIN);
 
   //Uruchomienie przerwañ timera
   HAL_TIM_Base_Start_IT(&htim17);
@@ -131,10 +130,7 @@ int main(void)
   //dev
   //uint8_t liczba = 0;
   uint8_t i = 1;
-  uint8_t power_value = 0;
-  uint8_t collagen_value = 0;
-  uint8_t turns_value = 0;
-  uint8_t massage_program_number = 0;
+
 
   bool direction_choosing = false;
   bool infra_choosing = false;
@@ -1150,14 +1146,12 @@ void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
   */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_LSI|RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
-  RCC_OscInitStruct.LSIState = RCC_LSI_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL2;
@@ -1175,12 +1169,6 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
 
   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_RTC;
-  PeriphClkInit.RTCClockSelection = RCC_RTCCLKSOURCE_LSI;
-  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
   {
     Error_Handler();
   }

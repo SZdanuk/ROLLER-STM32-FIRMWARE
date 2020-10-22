@@ -90,6 +90,10 @@ void Error_Handler(void);
 #define BUTTON_DOWN_GPIO_Port GPIOB
 #define BUTTON_ON_OFF_Pin GPIO_PIN_11
 #define BUTTON_ON_OFF_GPIO_Port GPIOB
+#define INFRA_OUT_Pin GPIO_PIN_11
+#define INFRA_OUT_GPIO_Port GPIOA
+#define COLLAGEN_OUT_Pin GPIO_PIN_12
+#define COLLAGEN_OUT_GPIO_Port GPIOA
 #define COLON_Pin GPIO_PIN_6
 #define COLON_GPIO_Port GPIOF
 #define SEG_B_Pin GPIO_PIN_7
@@ -156,6 +160,13 @@ bool pause;
 
 bool go_to_main_loop;
 bool machine_stop;
+
+//Global vars from main.c
+
+uint8_t power_value;
+uint8_t collagen_value;
+uint8_t turns_value;
+uint8_t massage_program_number;
 
 /* USER CODE END Private defines */
 

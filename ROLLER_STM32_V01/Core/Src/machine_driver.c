@@ -28,11 +28,11 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 		if(infra > 0)
 		{
-			//Ustawic timer/przerwanie/funkcje do sterowania infra
+			HAL_TIM_Base_Start_IT(&htim14);
 		}
 		else
 		{
-			//W tamtym miejscu 0
+			HAL_TIM_Base_Stop_IT(&htim14);
 		}
 
 
