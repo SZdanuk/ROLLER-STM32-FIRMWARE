@@ -32,6 +32,7 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 		}
 		else
 		{
+			HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_RESET);
 			HAL_TIM_Base_Stop_IT(&htim14);
 		}
 

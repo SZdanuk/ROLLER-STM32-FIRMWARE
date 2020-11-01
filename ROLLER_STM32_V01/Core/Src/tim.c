@@ -244,9 +244,10 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		}
 
 
+		infra_iterator++;
 	}
 
-}
+ }
 /* USER CODE END 0 */
 
 TIM_HandleTypeDef htim1;
