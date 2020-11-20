@@ -64,6 +64,10 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define CY_3_Pin GPIO_PIN_13
 #define CY_3_GPIO_Port GPIOC
+#define RTC_SCL_Pin GPIO_PIN_14
+#define RTC_SCL_GPIO_Port GPIOC
+#define RTC_SDA_Pin GPIO_PIN_15
+#define RTC_SDA_GPIO_Port GPIOC
 #define SEG_C_Pin GPIO_PIN_0
 #define SEG_C_GPIO_Port GPIOA
 #define SEG_DOT_Pin GPIO_PIN_1
@@ -90,6 +94,18 @@ void Error_Handler(void);
 #define BUTTON_DOWN_GPIO_Port GPIOB
 #define BUTTON_ON_OFF_Pin GPIO_PIN_11
 #define BUTTON_ON_OFF_GPIO_Port GPIOB
+#define TP_PB12_Pin GPIO_PIN_12
+#define TP_PB12_GPIO_Port GPIOB
+#define TP_PB13_Pin GPIO_PIN_13
+#define TP_PB13_GPIO_Port GPIOB
+#define TP_PB14_Pin GPIO_PIN_14
+#define TP_PB14_GPIO_Port GPIOB
+#define TP_PB15_Pin GPIO_PIN_15
+#define TP_PB15_GPIO_Port GPIOB
+#define ON_OFF_OUT_Pin GPIO_PIN_8
+#define ON_OFF_OUT_GPIO_Port GPIOA
+#define KIER_OUT_Pin GPIO_PIN_9
+#define KIER_OUT_GPIO_Port GPIOA
 #define INFRA_OUT_Pin GPIO_PIN_11
 #define INFRA_OUT_GPIO_Port GPIOA
 #define COLLAGEN_OUT_Pin GPIO_PIN_12
@@ -116,8 +132,21 @@ void Error_Handler(void);
 #define SEG_G_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
+//Display type
+
+//AF-05643FS-B 14-pin
+#define AF05643FSB
+
+//...
+//define other
 
 
+
+
+
+
+
+//Display type end
 
 //Obsluga przez display handler
 #define BUZZ_ON		HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 1);

@@ -14,11 +14,11 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 		if(start == 1)
 		{
-			//Jakieœ GPIO ustawic zeby wystartowalo 0/1
+			ROLLER_START;
 		}
 		else if(start == 0)
 		{
-			//Na odwrót
+			ROLLER_STOP;
 		}
 		else if(start > 1)
 		{
@@ -32,18 +32,22 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 		}
 		else
 		{
-			HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_RESET);
 			HAL_TIM_Base_Stop_IT(&htim14);
+			HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_RESET);
 		}
 
 
-		if(collagen > 0)
+		if(collagen == 1)
 		{
-			//Ustawic timer/przerwanie/funkcje do sterowania collagenem
+			COLLAGEN_START;
 		}
-		else
+		else if(collagen == 0)
 		{
-			//W tamtym miejscu 0
+			COLLAGEN_STOP;
+		}
+		else if(collagen > 1)
+		{
+			asm("NOP");	// ignoruj
 		}
 
 
@@ -52,11 +56,11 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 				if(OBROTY_L == true)
 				{
-					//Ustawic jakies gpio
+					KIER_OFF;
 				}
 				else
 				{
-					//Odwrotnie
+					KIER_ON;
 				}
 
 		}
@@ -65,11 +69,11 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 				if(OBROTY_P == true)
 				{
-					//Ustawic jakies gpio
+					KIER_ON;
 				}
 				else
 				{
-					//Odwrotnie
+					KIER_OFF;
 				}
 
 		}
@@ -80,6 +84,7 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 		if(obroty > 0)
 		{
+
 				TIM1 -> CCR3	=	obroty*100;
 				HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);	//Do obrotow byc moze bedzie potrzebny odwrocony pwm?
 
