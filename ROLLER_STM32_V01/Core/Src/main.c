@@ -291,7 +291,8 @@ int main(void)
 																		//Start masazu
 																		roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
 
-
+																		//Resetujemy warunek wy³¹czenia
+																		machine_stop = false;
 
 																			while(1)
 																			{
@@ -608,11 +609,15 @@ int main(void)
 
 																			massage_program_number++;
 
-																			//dev
 																			display_timer = 0;	//Akceptacja przy wyborze kasuje aktualne wyœwietlanie i przechodzi do wyboru opcji nastêpnego masa¿u
 
 
 																	}
+
+
+																	//dev
+																	//Wykorzystanie zmiennej machine_stop do pominiêcia wyboru niepotrzebnych sesji i uruchomienie masazu
+																	//if(machine_stop == true)massage_program_number = NUMBER_OF_MASSAGES_PR1;
 
 
 																	//Start masazu
@@ -627,6 +632,8 @@ int main(void)
 																		//Wstêpnie ustawic stoper
 																		stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
 
+																		//Resetujemy warunek wy³¹czenia
+																		machine_stop = false;
 
 
 																			while(1)
@@ -902,6 +909,8 @@ int main(void)
 																		//Ustawiamy on/off timer na 3 sekundy. Wyzerowanie tego timera wylacza masaz :), coœ a'la softwarowy watchdog
 																		//on_off_timer = 3000/5;
 
+																		//Resetujemy warunek wy³¹czenia
+																		machine_stop = false;
 
 																			while(1)
 																			{

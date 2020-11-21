@@ -135,15 +135,10 @@ void Error_Handler(void);
 //Display type
 
 //AF-05643FS-B 14-pin
-#define AF05643FSB
+//#define AF05643FSB
 
-//...
-//define other
-
-
-
-
-
+//Lucky Light KW4-566AVB 12-pin
+#define KW4566AVB
 
 
 //Display type end

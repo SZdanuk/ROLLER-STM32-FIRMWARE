@@ -41,6 +41,8 @@ void digit_select(uint8_t, bool);
 void digit_select_clear(bool);
 void display(disp_level_type_t, uint8_t, uint8_t);
 
+void dot(bool);
+
 void zero(bool);
 void jeden(bool);
 void dwa(bool);

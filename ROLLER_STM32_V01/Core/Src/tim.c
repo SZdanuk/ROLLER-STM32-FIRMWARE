@@ -49,9 +49,32 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 
 			if(i == 0)	display(disp_trig_values, 0, disp_0);
-			if(i == 1)	display(disp_trig_values, 1, disp_1);
 			if(i == 2)	display(disp_trig_values, 2, disp_2);
 			if(i == 3)	display(disp_trig_values, 3, disp_3);
+
+			//Definicje ró¿nych wyœwietlaczy 12, 14 pin w main.h
+			//Sterowanie kompilacj¹ aby ogarn¹c ró¿ne wyœwietlanie kropki dla roznych wyswietlaczy.
+
+
+	#ifdef AF05643FSB
+			if(i == 1)	display(disp_trig_values, 1, disp_1);
+	#endif
+
+	#ifdef KW4566AVB
+
+			if(i == 1)
+			{
+
+
+					display(disp_trig_values, 1, disp_1);
+					if(colon_var == true)dot(disp_trig_values.value);
+
+			}
+
+
+
+	#endif
+
 
 			i++;
 
@@ -63,6 +86,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			{
 			COLON_OFF;
 			}
+
 
 			//End display handler
 
