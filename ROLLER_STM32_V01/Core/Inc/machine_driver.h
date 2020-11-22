@@ -5,6 +5,40 @@
  *      Author: sebas
  */
 
+
+/*
+
+Grza³ka 750W
+
+Moc srednia w wype³nieniu 0-100% i okresie 70ms
+
+10	~130W
+20	~200W
+30	~280W
+40	~360W
+50	~430W
+60	~500W
+70	~570W
+80	~645W
+90	~713W
+100	~740W
+
+Moc srednia w wype³nieniu 0-50% i okresie 70ms
+
+5	~83W
+10	~130W
+15	~160W
+20	~200W
+25	~240W
+30	~272W
+35	~320W
+40	~345W
+45	~390W
+50	~421W
+
+
+*/
+
 #ifndef INC_MACHINE_DRIVER_H_
 #define INC_MACHINE_DRIVER_H_
 
