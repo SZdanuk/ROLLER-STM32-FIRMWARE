@@ -297,12 +297,7 @@ int main(void)
 																			while(1)
 																			{
 
-																				// To jest narazie nieaktywne //Gdy wcisniety jest on.off nie aktualizujemy stanu maszyny
-
-																				//W czasie pauzy bêben stoi
-
-																				if(/*BUTTON_CHECK_ON_OFF == PRESSED && */pause == true)roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
-																				//else roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																				if(pause == true)roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
 
 																				//Aktualizacja parametrów co obrót pêtli (oprócz pracy bêbna).
 																				roller_driver(2, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
@@ -349,8 +344,6 @@ int main(void)
 																							}
 
 
-																					//Aktualizacja parametrów po zmianie.
-																					//roller_driver(2, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
 																					}
 
 
@@ -373,8 +366,6 @@ int main(void)
 
 																							}
 
-																					//Aktualizacja parametrów po zmianie.
-																					//roller_driver(2, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
 																					}
 
 
