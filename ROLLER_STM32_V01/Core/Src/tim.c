@@ -52,14 +52,11 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			if(i == 2)	display(disp_trig_values, 2, disp_2);
 			if(i == 3)	display(disp_trig_values, 3, disp_3);
 
-			//Definicje ró¿nych wyœwietlaczy 12, 14 pin w main.h
-			//Sterowanie kompilacj¹ aby ogarn¹c ró¿ne wyœwietlanie kropki dla roznych wyswietlaczy.
-
-
+	//Definicje ró¿nych wyœwietlaczy 12, 14 pin w main.h
+	//Sterowanie kompilacj¹ aby ogarn¹c ró¿ne wyœwietlanie kropki dla roznych wyswietlaczy.
 	#ifdef AF05643FSB
 			if(i == 1)	display(disp_trig_values, 1, disp_1);
 	#endif
-
 	#ifdef KW4566AVB
 
 			if(i == 1)
@@ -70,8 +67,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 					if(colon_var == true)dot(disp_trig_values.value);
 
 			}
-
-
 
 	#endif
 
@@ -241,6 +236,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		{
 
 				HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_RESET);
+				infra_iterator = 0; //reset
 
 		}
 		else
@@ -249,14 +245,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 				if(infra_iterator < power_value)
 				{
 
+						infra_iterator++;
 
 						HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_SET);
+
+
 
 
 				}
 				else
 				{
 
+
+						infra_iterator++;
 
 						HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_RESET);
 						if(infra_iterator >= INFRA_MAX)infra_iterator = 0;
@@ -268,7 +269,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		}
 
 
-		infra_iterator++;
+
 	}
 
  }
@@ -335,7 +336,7 @@ void MX_TIM14_Init(void)
   htim14.Instance = TIM14;
   htim14.Init.Prescaler = 16;
   htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim14.Init.Period = 7000;
+  htim14.Init.Period = 3500;
   htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim14) != HAL_OK)
@@ -351,7 +352,7 @@ void MX_TIM16_Init(void)
   htim16.Instance = TIM16;
   htim16.Init.Prescaler = 16000;
   htim16.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim16.Init.Period = 1000;
+  htim16.Init.Period = 10;
   htim16.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim16.Init.RepetitionCounter = 0;
   htim16.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;

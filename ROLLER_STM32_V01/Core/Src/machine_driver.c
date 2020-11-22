@@ -8,6 +8,7 @@
 #include "tim.h"
 #include "buttons.h"
 #include "main.h"
+//#include "massage.h"
 
 void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kierunek, uint8_t obroty)
 {
@@ -56,11 +57,11 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 				if(OBROTY_L == true)
 				{
-					KIER_OFF;
+					KIER_ON;
 				}
 				else
 				{
-					KIER_ON;
+					KIER_OFF;
 				}
 
 		}
@@ -170,6 +171,8 @@ void pause_and_on_off()
 
 
 						HAL_TIM_Base_Start_IT(&htim16);			//Uruchamiamy stoper ponownie chyba
+						//roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);										//Przywracamy wartosci roller_driver
+						roller_driver(1, 0, 0, 'L', 0);			//W³¹czamy silnik, reszta uruchomi sie w petli programu
 						break;									//powrót do g³ównej pêtli
 
 					}
