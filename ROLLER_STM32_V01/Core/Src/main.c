@@ -412,7 +412,7 @@ int main(void)
 																							if(massage_program_number == NUMBER_OF_MASSAGES_PR1-1)	machine_stop = true;
 
 																							//Przerwa miedzy masazami
-																							roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																							roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);	//POSITION_OF_MASSAGE_TURNS_PR1 jest "ogólne", b³¹d w nazewnictwie na pocz¹tku.
 																							stoper = PAUSE_BETWEEN_MASSAGES_TIME;
 																							pause = true;
 																						}
@@ -563,8 +563,9 @@ int main(void)
 																	}
 																	else
 																	{
-
+																		//Wysw. czas
 																		if(direction_choosing == false)	put_on_display(       (   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   ?   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/600)   :   't'   )        , (   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60)   ?   (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]/60%10)   :   ' '   )    ,        ( (massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1] >= 60 ) ? 1 : 0 )         , massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60/10, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1]%60%10);
+																		//Wysw. kierunek
 																		else put_on_display(' ', ' ', 0, ' ', massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1]);
 
 																	}
@@ -614,22 +615,39 @@ int main(void)
 																	if((on_off_button_state() == true))
 																	{
 
-																			massage_program_number++;
 
-																			display_timer = 0;	//Akceptacja przy wyborze kasuje aktualne wyœwietlanie i przechodzi do wyboru opcji nastêpnego masa¿u
+																		massage_program_number++;
+
+																		display_timer = 0;	//Akceptacja przy wyborze kasuje aktualne wyœwietlanie i przechodzi do wyboru opcji nastêpnego masa¿u
+
+
+
+
+
+																		if(BUTTON_CHECK_COLLAGEN == PRESSED)
+																		{
+
+
+																				//Wczesniejszy start przytrzymujac collagen
+																				//Zmienna pr2_massages_count sluzy do obslugi masazu w tym programie (nie jest sztywna ilosc wiec musi byc inna)
+
+																				//Byc moze w przyszlosci caly ten mechanizm trzeba inaczej rozwiazac?
+																				pr2_massages_count = massage_program_number;
+
+
+																		}
+
+
 
 
 																	}
 
 
-																	//dev
-																	//Wykorzystanie zmiennej machine_stop do pominiêcia wyboru niepotrzebnych sesji i uruchomienie masazu
-																	//if(machine_stop == true)massage_program_number = NUMBER_OF_MASSAGES_PR1;
-
-
-																	//Start masazu
-																	if(massage_program_number == NUMBER_OF_MASSAGES_PR1)
+																	//Start masazu gdy osi¹gniemy 17 sesji lub w³¹czymy start wczeœniej przytrzymuj¹c knefel infry
+																	if(massage_program_number == NUMBER_OF_MASSAGES_PR1	||	(pr2_massages_count	>	0))
 																	{
+
+																		pr2_massages_count = massage_program_number; // Przypisujemy jeszcze raz iloœc gdybysmy osiagneli 17 sesji i dopiero kasujemy do 0
 
 																		massage_program_number = 0;	//Startujemy od poczatku
 
@@ -655,10 +673,10 @@ int main(void)
 																			{
 
 
-																				if(pause == true)roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
+																				if(pause == true)roller_driver(0, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
 
 																				//Aktualizacja parametrów co obrót pêtli (oprócz pracy bêbna).
-																				roller_driver(2, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																				roller_driver(2, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
 
 																				led_on_off_state(1);
 
@@ -768,10 +786,10 @@ int main(void)
 
 
 
-
+																					//Stare:
 
 																					//Obsluga stopera
-
+																					/*
 																					if(stoper == 0)
 																					{
 
@@ -781,29 +799,26 @@ int main(void)
 																						BUZZER_100ms_x3;
 
 																					}
+																					*/
 
 																					if(stoper == 0)
 																					{
 																						if(pause == false)
 																						{
 
-																							//!!
-																							//!!
-																							//Tutaj by trzeba sprawdzic ile klient ustawil sesji zanim uruchomil PR2
-																							//Tak samo zmienic nizej w warunku konca te sama zmiane
-
 																							//Jezeli ostatnia sesja sie odbyla to wracamy do glownego menu (Nie wchodzimy do pauzy pomiêdzy masazami)
-																							if(massage_program_number == NUMBER_OF_MASSAGES_PR1-1)	machine_stop = true;
+																							if(massage_program_number == pr2_massages_count-1)	machine_stop = true;
 
 																							//Przerwa miedzy masazami
-																							roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																							roller_driver(0, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
 																							stoper = PAUSE_BETWEEN_MASSAGES_TIME;
 																							pause = true;
+
 																						}
 																						else
 																						{
 																							//Odpalamy sesje
-																							roller_driver(1, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
+																							roller_driver(1, power_value, collagen_value, massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNS_PR1], turns_value);
 																							massage_program_number++;
 																							stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME_PR1];
 																							pause = false;
@@ -815,7 +830,7 @@ int main(void)
 
 																					//Warunek koñca
 
-																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1	||	machine_stop == true)
+																					if(massage_program_number > pr2_massages_count-1	||	machine_stop == true)
 																					{
 																						go_to_main_loop = true;
 																						BUZZER_100ms;
@@ -847,6 +862,8 @@ int main(void)
 																			power_value = 0;
 																			collagen_value = 0;
 																			turns_value = 0;
+
+																			pr2_massages_count = 0;
 
 																			//Kasowanie czasow oraz kierunku (Mozna by w jednej petli ale poki dziala to zostawic
 																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
@@ -1155,7 +1172,7 @@ int main(void)
 																			collagen_value = 0;
 																			turns_value = 0;
 
-
+																			pr3_direction = 'L';
 
 																	}
 

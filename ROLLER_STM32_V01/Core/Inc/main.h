@@ -180,6 +180,10 @@ uint8_t on_off_blink;
 
 bool pause;
 
+//PR2 massages count
+
+uint8_t pr2_massages_count;
+
 //nothing
 
 bool go_to_main_loop;
