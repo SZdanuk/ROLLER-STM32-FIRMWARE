@@ -1,0 +1,180 @@
+/*
+ * user_rtc.c
+ *
+ *  Created on: 24.11.2020
+ *      Author: sebas
+ */
+
+#include "user_rtc.h"
+
+/*
+
+ * i2c delay info:
+ *
+ * Zak³adamy transmisje 100kHz
+ * 1/100kHz = 10us
+ *
+ * zak³adamy asm("NOP") jako 1 cykl zegarowy.
+ *
+ * 1 cykl zegara -> 1/16MHz = 62.5ns
+ *
+ * 10us/62.5ns = 160 "nopów"
+ *
+ * Do weryfikacji na oscyloskopie
+
+*/
+
+#define I2C_DELAY_NOPS 160 // Najlepiej byloby uzaleznic od clocka systemowego -> to do?
+
+void i2c_delay(void)
+{
+
+	for(uint16_t i = I2C_DELAY_NOPS ; i > 0 ; i--)
+	{
+		asm("NOP");
+	}
+
+}
+
+void i2c_scl_to_output(void)
+{
+
+	//Bezposrednio na rejestrze
+	//SCL to PC15	-> bity 30 i 31	MODER15
+	//SDA to PC14	-> bity 28 i 29	MODER14
+
+	//Aby ustawic jako wyjscie wpisujemy bitów 28 i 29 odpowiednio 1 i 0
+
+	RTC_SDA_GPIO_Port->MODER	|=	 0x10000000;	//1 na poz. 28
+	RTC_SDA_GPIO_Port->MODER	&=	~0x20000000;	//0 na poz. 29
+
+}
+
+void i2c_scl_to_input(void)
+{
+
+	//Aby ustawic jako wyjscie wpisujemy bitów 28 i 29 odpowiednio 0 i 0
+
+	RTC_SDA_GPIO_Port->MODER	&=	~0x10000000;	//0 na poz. 28
+	RTC_SDA_GPIO_Port->MODER	&=	~0x20000000;	//0 na poz. 29
+
+}
+
+void i2c_sda_to_output(void)
+{
+
+	//Aby ustawic jako wyjscie wpisujemy bitów 30 i 31 odpowiednio 1 i 0
+
+	RTC_SDA_GPIO_Port->MODER	&=	~0x40000000;	//0 na poz. 28
+	RTC_SDA_GPIO_Port->MODER	&=	~0x80000000;	//0 na poz. 29
+
+}
+
+void i2c_sda_to_input(void)
+{
+
+	//Aby ustawic jako wyjscie wpisujemy bitów 30 i 31 odpowiednio 0 i 0
+
+	RTC_SDA_GPIO_Port->MODER	&=	~0x40000000;	//0 na poz. 28
+	RTC_SDA_GPIO_Port->MODER	&=	~0x80000000;	//0 na poz. 29
+
+}
+
+
+void i2c_start(void)
+{
+
+
+		SCL_ON;
+		i2c_delay();
+		SDA_ON;
+		i2c_delay();
+		SDA_OFF;
+		i2c_delay();
+		SCL_OFF;
+		i2c_delay();
+
+
+}
+
+void i2c_stop(void)
+{
+
+
+		SDA_OFF;
+		i2c_delay();
+		SCL_ON;
+		i2c_delay();
+		SDA_ON;
+		i2c_delay();
+
+
+}
+
+
+
+bool i2c_tx(unsigned char data)
+{
+    /* An I2C output data is usually send out from bit 7 to 0 (MSB to LSB).
+     * Implement this by shift one bit at each time,  set level as bit's value
+     * and them make one SCL pulse.
+     * Don't forget to add extra one pulse for slave's ACK */
+
+    char x;
+    static bool b ;
+
+    // write data to slave
+    for(x=8 ; x; x --)
+    {
+        if(data & 0x80)SDA_ON;    // 0x80 = 1000 0000, read from MSB
+        else SDA_OFF;
+        SCL_ON;                    // make SCL pulse
+        data <<= 1 ;                 // make bits shift left, keep SDA high/low
+        SCL_OFF;                    // one bit send finish
+    }
+
+    // Read ACK from slave
+    SDA_ON;             // SDA need to be high, slave will pull SDA low
+    SCL_ON;             // the 9th pulse of SCL
+    i2c_delay();           // wait for slave
+    //i2c_sda_to_input();	//Zobaczymy czy bedzie potrzebne manipulowanie we/wy
+    b = SDA_READ;        // possible ACK bit, if b is 0, means successful data transport
+    SCL_OFF;             // finish the 9th pulse
+    return b;
+}
+
+unsigned char i2c_rx(char ack)
+{
+    /* An I2C input data is usually send out from bit 7 to 0 (MSB to LSB) by slave.
+     * First we need to check if we can pull high SCL,
+     *      make sure not under clock stretching.
+     * Next put SDA value in the Low bit, and then shift left one bit at each time,
+     *      and finish this pulse
+     * In the end, send an ACK if there is another byte need to read */
+
+    char x, d=0;
+    SDA_ON;                     // initialize
+
+    // Read from slave
+    for(x=0 ; x< 8; x ++) {
+        d <<= 1 ;                // move to next bit
+         do {
+            SCL_ON;            // master's SCL needs to always pull high?
+         }
+        while(SCL_READ == 0);       // wait for any SCL clock stretching
+        i2c_delay();             // slave ready, SCL_IN back to high
+        if(SDA_READ ) d |= 1 ;    // get data, and put into d
+        SCL_OFF;                // finish this bit
+    }
+
+    // Send ACK back to slave
+    if(ack) SDA_OFF;            // ACK value is 0
+    else SDA_ON;
+    SCL_ON;
+    i2c_delay();                   // master need to send (N)ACK bit
+
+    SCL_OFF;                     // SCL and SDA get initialize
+    SDA_ON;
+    return d ;
+}
+
