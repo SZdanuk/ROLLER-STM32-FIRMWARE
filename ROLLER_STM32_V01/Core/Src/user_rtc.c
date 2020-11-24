@@ -143,7 +143,7 @@ bool i2c_tx(unsigned char data)
     return b;
 }
 
-unsigned char i2c_rx(char ack)
+uint8_t i2c_rx(char ack)
 {
     /* An I2C input data is usually send out from bit 7 to 0 (MSB to LSB) by slave.
      * First we need to check if we can pull high SCL,
@@ -178,3 +178,56 @@ unsigned char i2c_rx(char ack)
     return d ;
 }
 
+
+
+uint8_t rtc_read()
+{
+
+	struct rtc_time
+	{
+
+		uint8_t hours;
+		uint8_t minutes;
+
+	};
+
+	/*
+
+    i2c_start();                 // send start sequence
+
+                                 // Write message about where is light sensor's address
+    i2c_tx(0xE0 );               // SRF08 I2C address with R/W bit clear(write)
+    i2c_tx(0x01 );               // SRF08 light sensor register address
+
+                                 // Read message
+    i2c_start();                 // send a restart sequence
+    i2c_tx(0xE1 );               // SRF08 I2C address with R/W bit set(read)
+    lightsensor = i2c_rx (1);     // get light sensor and send acknowledge. Internal register address will increment automatically.
+    rangehigh = i2c_rx (1);      // get the high byte of the range and send acknowledge.
+    rangelow = i2c_rx (0);       // get low byte of the range - note we don't acknowledge the last byte.
+    i2c_stop();                 // send stop sequence
+}
+
+*/
+#define RTC_I2C_ADDRESS	0x68
+
+	i2c_start();                 // send start sequence
+
+	                                 // Write message about where is light sensor's address
+	i2c_tx((RTC_I2C_ADDRESS<<1) & ~(0x01));               // SRF08 I2C address with R/W bit clear(write)
+	i2c_tx(0x01);               // adres -> 1 zawiera minuty, 2 zawiera godziny
+
+	                                 // Read message
+	i2c_start();                 // send a restart sequence
+	i2c_tx((RTC_I2C_ADDRESS<<1) | (0x01));               // SRF08 I2C address with R/W bit set(read)
+	rtc_time.minutes = i2c_rx (1);     // get light sensor and send acknowledge. Internal register address will increment automatically.
+	// = i2c_rx (0);      // get the high byte of the range and send acknowledge.
+	rtc_time.hours = i2c_rx (0);       // get low byte of the range - note we don't acknowledge the last byte.
+	i2c_stop();
+
+	rtc_time.hours		&= 0x0F;	//Kasujemy 4 górne zbêdne bity
+	rtc_time.minutes	&= 0x0F;	//Kasujemy 4 górne zbêdne bity
+
+	return rtc_time;
+
+}
