@@ -5,7 +5,7 @@
  *      Author: SZdanuk
  */
 
-#include "main.h"
+//#include "main.h"
 #include "display.h"
 
 
@@ -580,6 +580,14 @@ void demo()
 		i++;
 		if(i >= DEMO_TAB_MAX-3)i=0;
 	}
+
+
+}
+
+void clock()
+{
+
+	//Trzeba by przekazac strukture do funkcji ale nie mam czasu teraz kombinowac :)
 
 
 }

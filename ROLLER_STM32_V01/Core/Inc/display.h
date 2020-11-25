@@ -67,7 +67,7 @@ void myslnik(bool type);
 void clear(bool);
 
 void demo();
-
+void clock();
 
 
 #endif /* DISPLAY_H_ */

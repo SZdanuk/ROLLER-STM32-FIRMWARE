@@ -30,6 +30,7 @@
 //#include "led.h"
 #include "massage.h"
 #include "machine_driver.h"
+#include "user_rtc.h"
 
 /* USER CODE END Includes */
 
@@ -137,7 +138,10 @@ int main(void)
   bool turns_choosing = false;
   uint8_t pr3_direction	= 'L';
 
-
+#ifdef CLOCK
+  //Zmienna przechowujaca czas
+  rtc_time_t	time;
+#endif
 
   led_infra_state(0);
   led_on_off_state(0);
@@ -165,10 +169,34 @@ int main(void)
 	machine_stop = false;
 
 
-	global_demo = true;
-	//put_on_display(' ', ' ', ':', (uint8_t)RtcTime.Seconds/10, (uint8_t)RtcTime.Seconds%10);	//Tu ustawimy godzine
-	//put_on_display(2, 1, ':', 3, 7);	//Tu ustawimy godzine
+#ifndef CLOCK
 
+	global_demo = true;
+
+#endif
+#ifdef CLOCK
+
+	//Kasowanie demo zamiast zegara
+	global_demo = false;
+
+	//Wyswietlanie
+
+	time = rtc_read();
+	put_on_display(time.hours/10, time.hours%10, 1, time.minutes/10, time.minutes%10);
+
+	//Ustawianie
+
+	if(BUTTON_CHECK_DOWN == PRESSED	&&	BUTTON_CHECK_UP == PRESSED)
+	{
+
+
+
+
+
+	}
+
+
+#endif
 
 	//Powrot do glownej petli potrzebuje tak z sekunde delaya
 	//HAL_Delay(1000); chyba nie w tym miejscu

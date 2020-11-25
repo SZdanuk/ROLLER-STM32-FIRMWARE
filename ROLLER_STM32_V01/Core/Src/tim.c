@@ -183,6 +183,10 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 			//End of buzzer handler
 
+			//Je¿eli CLOCK jest zdefiniowany to w glownym menu bedzie obslugiwany zegar
+
+#ifndef CLOCK
+
 			//Demo handler
 
 			static uint8_t demo_iterator = 100;
@@ -196,6 +200,16 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 			//End of demo handler
 
+#endif
+#ifdef CLOCK
+
+			//Clock handler
+
+			clock();
+
+			//End of clock handler
+
+#endif
 			//Universal timer handler
 
 			if(BUTTON_CHECK_ON_OFF == PRESSED)

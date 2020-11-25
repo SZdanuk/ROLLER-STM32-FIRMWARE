@@ -143,6 +143,14 @@ void Error_Handler(void);
 
 //Display type end
 
+//Clock
+
+//Je¿eli zdefiniujemy zegar to rollmasaz bedzie wyswietlal godzine z zewnetrznego rtc, w przeciwnym wypadku bedzie sie swiecic demo
+
+#define CLOCK
+
+//Clock end
+
 //Obsluga przez display handler
 #define BUZZ_ON		HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 1);
 #define BUZZ_OFF 	HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 0);
@@ -195,6 +203,16 @@ uint8_t power_value;
 uint8_t collagen_value;
 uint8_t turns_value;
 uint8_t massage_program_number;
+
+//RTC
+
+typedef struct rtc_time_struct
+{
+
+	uint8_t hours;
+	uint8_t minutes;
+
+}rtc_time_t;
 
 /* USER CODE END Private defines */
 

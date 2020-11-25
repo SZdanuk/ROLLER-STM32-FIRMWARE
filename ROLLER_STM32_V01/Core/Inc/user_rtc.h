@@ -28,6 +28,7 @@ void i2c_start(void);
 void i2c_stop(void);
 bool i2c_tx(unsigned char data);
 
-
+rtc_time_t rtc_read();
+bool rtc_set(rtc_time_t);
 
 #endif /* INC_USER_RTC_H_ */

@@ -180,16 +180,15 @@ uint8_t i2c_rx(char ack)
 
 
 
-uint8_t rtc_read()
+rtc_time_t rtc_read()
 {
 
-	struct rtc_time
-	{
 
-		uint8_t hours;
-		uint8_t minutes;
 
-	};
+	rtc_time_t rtc_time;
+	uint8_t temp;
+
+	//Z biblioteki
 
 	/*
 
@@ -225,9 +224,58 @@ uint8_t rtc_read()
 	rtc_time.hours = i2c_rx (0);       // get low byte of the range - note we don't acknowledge the last byte.
 	i2c_stop();
 
-	rtc_time.hours		&= 0x0F;	//Kasujemy 4 górne zbêdne bity
-	rtc_time.minutes	&= 0x0F;	//Kasujemy 4 górne zbêdne bity
+	//BCD w rtc_time nale¿y zmienic na czysty integer
+
+
+	//Godzina
+
+	temp = rtc_time.hours;
+
+	rtc_time.hours	= (rtc_time.hours>>4);		//Przesuniecie o 4 bity w prawo (BCD dziesiêtne czêœci znajduj¹ siê na pozycjach D4 i D5 (datasheet).
+	rtc_time.hours	&= 0x03;					//Kasujemy 6 górnych zbednych bitow
+	rtc_time.hours	*=	10;						//Mno¿ymy razy 10 i otrzymujemy wartoœci dziesiêtne
+	temp			&= 0x0F;					//Kasujemy w zmiennej temp 4 górne zbêdne bity i otrzymujemy wartoœci jednosci
+	rtc_time.hours	+=	temp;					//Dodajemy jednosc do dziesiêtnych i otrzymujemy wynik
+
+	//Minuty
+
+	//Analogicznie jw.
+
+	temp = rtc_time.minutes;
+
+	rtc_time.minutes	= (rtc_time.minutes>>4);
+	rtc_time.minutes	&= 0x07;	//5 bitów
+	rtc_time.minutes	*=	10;
+	temp				&= 0x0F;
+	rtc_time.minutes	+=	temp;
 
 	return rtc_time;
 
+}
+
+bool rtc_set(rtc_time_t time)
+{
+
+	uint8_t temp;
+
+	//BIN -> BCD
+
+	temp = time.hours;
+	time.hours = 	((time.hours/10)<<4);
+	time.hours += 	time.hours%10;
+
+	temp = time.minutes;
+	time.minutes = 	((time.minutes/10)<<4);
+	time.minutes += time.minutes%10;
+
+
+
+	i2c_start();
+	i2c_tx((RTC_I2C_ADDRESS<<1) & ~(0x01));
+	i2c_tx(0x01);
+	i2c_tx(time.minutes);
+	i2c_tx(time.hours);
+	i2c_stop();
+
+	return 0;
 }
