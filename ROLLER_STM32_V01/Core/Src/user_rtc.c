@@ -183,8 +183,6 @@ uint8_t i2c_rx(char ack)
 rtc_time_t rtc_read()
 {
 
-
-
 	rtc_time_t rtc_time;
 	uint8_t temp;
 
@@ -253,20 +251,24 @@ rtc_time_t rtc_read()
 
 }
 
-bool rtc_set(rtc_time_t time)
+bool rtc_set(uint8_t hours, uint8_t minutes)
 {
 
 	uint8_t temp;
+	rtc_time_t time;
+
+	time.hours = hours;
+	time.minutes = minutes;
 
 	//BIN -> BCD
 
 	temp = time.hours;
 	time.hours = 	((time.hours/10)<<4);
-	time.hours += 	time.hours%10;
+	time.hours += 	temp%10;
 
 	temp = time.minutes;
 	time.minutes = 	((time.minutes/10)<<4);
-	time.minutes += time.minutes%10;
+	time.minutes += temp%10;
 
 
 

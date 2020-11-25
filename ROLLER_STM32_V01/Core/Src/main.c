@@ -189,10 +189,39 @@ int main(void)
 	if(BUTTON_CHECK_DOWN == PRESSED	&&	BUTTON_CHECK_UP == PRESSED)
 	{
 
+		display_timer = 10000; //Ustawiamy licznik i mamy 10 sekund na ustawienie czasu.
+
+			while(1)
+			{
+					put_on_display(time.hours/10, time.hours%10, 1, time.minutes/10, time.minutes%10);
+
+					if(up_button_state() == true)
+					{
+
+						display_timer = 10000;	//Kazde wcisniecie resetuje licznik
+
+						time.hours++;
+						if(time.hours > 24)time.hours = 0;
 
 
+					}
 
+					if(down_button_state() == true)
+					{
 
+						display_timer = 10000;  //Kazde wcisniecie resetuje licznik
+
+						time.minutes++;
+						if(time.minutes > 59)time.minutes = 0;
+
+					}
+
+				if(display_timer == 0)break;
+
+			}
+
+	//Po ustawieniu czasu zapisujemy w rtc
+	rtc_set(time.hours, time.minutes);
 	}
 
 
