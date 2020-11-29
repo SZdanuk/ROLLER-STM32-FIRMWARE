@@ -219,10 +219,18 @@ int main(void)
 	i2c_tx(0);
 	i2c_start();
 	i2c_tx(0xD0+1);
-	time.minutes = i2c_rx(0);
+	time.minutes = i2c_rx(1);
+	time.hours = i2c_rx(0);
 	i2c_stop();
 
-	time.minutes = time.minutes & 0x0F;
+	static uint8_t temp_time;
+	//static uint8_t hour_j;
+	//static uint8_t hour_d;
+	//static uint8_t hour_j;
+
+	temp_time = (time.minutes >> 4);
+
+	//time.minutes = time.minutes & 0x0F;
 
 	//Kasowanie demo zamiast zegara
 	global_demo = false;
@@ -230,7 +238,7 @@ int main(void)
 	//Wyswietlanie
 
 	//time = rtc_read();
-	put_on_display(time.hours/10, time.hours%10, 1, /*time.minutes/10*/0, time.minutes%10);
+	put_on_display(time.hours/10, time.hours%10, 1, (temp_time & 0x07), (time.minutes & 0x0F)%10);
 
 	//Ustawianie
 
