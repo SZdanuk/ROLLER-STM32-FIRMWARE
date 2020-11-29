@@ -24,7 +24,7 @@
 
 */
 
-#define I2C_DELAY_NOPS 160 // Najlepiej byloby uzaleznic od clocka systemowego -> to do?
+#define I2C_DELAY_NOPS 4 // Najlepiej byloby uzaleznic od clocka systemowego -> to do?
 
 void i2c_delay(void)
 {
@@ -65,8 +65,8 @@ void i2c_sda_to_output(void)
 
 	//Aby ustawic jako wyjscie wpisujemy bitów 30 i 31 odpowiednio 1 i 0
 
-	RTC_SDA_GPIO_Port->MODER	&=	~0x40000000;	//0 na poz. 28
-	RTC_SDA_GPIO_Port->MODER	&=	~0x80000000;	//0 na poz. 29
+	RTC_SDA_GPIO_Port->MODER	&=	~0x40000000;	//0 na poz. 30
+	RTC_SDA_GPIO_Port->MODER	&=	~0x80000000;	//0 na poz. 31
 
 }
 
@@ -75,8 +75,8 @@ void i2c_sda_to_input(void)
 
 	//Aby ustawic jako wyjscie wpisujemy bitów 30 i 31 odpowiednio 0 i 0
 
-	RTC_SDA_GPIO_Port->MODER	&=	~0x40000000;	//0 na poz. 28
-	RTC_SDA_GPIO_Port->MODER	&=	~0x80000000;	//0 na poz. 29
+	RTC_SDA_GPIO_Port->MODER	&=	~0x40000000;	//0 na poz. 30
+	RTC_SDA_GPIO_Port->MODER	&=	~0x80000000;	//0 na poz. 31
 
 }
 
@@ -130,6 +130,7 @@ bool i2c_tx(unsigned char data)
         else SDA_OFF;
         SCL_ON;                    // make SCL pulse
         data <<= 1 ;                 // make bits shift left, keep SDA high/low
+        i2c_delay();				//Moj delay
         SCL_OFF;                    // one bit send finish
     }
 
@@ -139,6 +140,7 @@ bool i2c_tx(unsigned char data)
     i2c_delay();           // wait for slave
     //i2c_sda_to_input();	//Zobaczymy czy bedzie potrzebne manipulowanie we/wy
     b = SDA_READ;        // possible ACK bit, if b is 0, means successful data transport
+    //i2c_sda_to_output();	//Zobaczymy czy bedzie potrzebne manipulowanie we/wy
     SCL_OFF;             // finish the 9th pulse
     return b;
 }
@@ -164,6 +166,7 @@ uint8_t i2c_rx(char ack)
         while(SCL_READ == 0);       // wait for any SCL clock stretching
         i2c_delay();             // slave ready, SCL_IN back to high
         if(SDA_READ ) d |= 1 ;    // get data, and put into d
+        //i2c_delay();    		//Moj delay
         SCL_OFF;                // finish this bit
     }
 
@@ -177,7 +180,6 @@ uint8_t i2c_rx(char ack)
     SDA_ON;
     return d ;
 }
-
 
 
 rtc_time_t rtc_read()
@@ -206,20 +208,26 @@ rtc_time_t rtc_read()
 }
 
 */
-#define RTC_I2C_ADDRESS	0x68
 
-	i2c_start();                 // send start sequence
+	//i2c_start();                 // send start sequence
 
 	                                 // Write message about where is light sensor's address
-	i2c_tx((RTC_I2C_ADDRESS<<1) & ~(0x01));               // SRF08 I2C address with R/W bit clear(write)
-	i2c_tx(0x01);               // adres -> 1 zawiera minuty, 2 zawiera godziny
+	//i2c_tx((RTC_I2C_ADDRESS<<1) & ~(0x01));               // SRF08 I2C address with R/W bit clear(write)
+	//i2c_tx(0x01);               // adres -> 1 zawiera minuty, 2 zawiera godziny
 
 	                                 // Read message
 	i2c_start();                 // send a restart sequence
-	i2c_tx((RTC_I2C_ADDRESS<<1) | (0x01));               // SRF08 I2C address with R/W bit set(read)
-	rtc_time.minutes = i2c_rx (1);     // get light sensor and send acknowledge. Internal register address will increment automatically.
+	//i2c_tx((RTC_I2C_ADDRESS<<1) | (0x01));               // SRF08 I2C address with R/W bit set(read)
+	i2c_tx(RTC_I2C_ADDRESS+1);               // SRF08 I2C address with R/W bit set(read)
+	rtc_time.minutes = i2c_rx (0);     // get light sensor and send acknowledge. Internal register address will increment automatically.
 	// = i2c_rx (0);      // get the high byte of the range and send acknowledge.
 	rtc_time.hours = i2c_rx (0);       // get low byte of the range - note we don't acknowledge the last byte.
+
+	rtc_time.hours = i2c_rx (0);
+	rtc_time.hours = i2c_rx (0);
+	rtc_time.hours = i2c_rx (0);
+	rtc_time.hours = i2c_rx (1);
+
 	i2c_stop();
 
 	//BCD w rtc_time nale¿y zmienic na czysty integer

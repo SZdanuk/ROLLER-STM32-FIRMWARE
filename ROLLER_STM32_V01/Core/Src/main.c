@@ -175,21 +175,70 @@ int main(void)
 
 #endif
 #ifdef CLOCK
+/*
+	//development
+	uint8_t temp;
+	rtc_time_t rtc_temp;
+	while(1)
+	{
+		//rtc_set((uint8_t)21, (uint8_t)37);
+		i2c_start();
+		i2c_tx(0xD0+0);
+		i2c_tx(0);
+		i2c_tx(21);
+		i2c_tx(12);
+		i2c_tx(37);
+		i2c_stop();
+
+
+
+		i2c_start();
+		i2c_tx(0xD0+0);
+		i2c_tx(0);
+		i2c_start();
+		i2c_tx(0xD0+1);
+		temp = i2c_rx(0);
+		temp = i2c_rx(0);
+		temp = i2c_rx(0);
+		temp = i2c_rx(1);
+		i2c_stop();
+		//i2c_tx(0x1);
+		//i2c_start();
+		//i2c_tx(0xD0+1);
+		//rtc_temp.minutes = i2c_rx(0);
+		//rtc_temp.hours = i2c_rx(1);
+
+		//rtc_temp = rtc_read();
+		//i2c_delay();
+		//HAL_GPIO_TogglePin(RTC_SDA_GPIO_Port, RTC_SDA_Pin);
+	}
+
+*/
+	i2c_start();
+	i2c_tx(0xD0+0);
+	i2c_tx(0);
+	i2c_start();
+	i2c_tx(0xD0+1);
+	time.minutes = i2c_rx(0);
+	i2c_stop();
+
+	time.minutes = time.minutes & 0x0F;
 
 	//Kasowanie demo zamiast zegara
 	global_demo = false;
 
 	//Wyswietlanie
 
-	time = rtc_read();
-	put_on_display(time.hours/10, time.hours%10, 1, time.minutes/10, time.minutes%10);
+	//time = rtc_read();
+	put_on_display(time.hours/10, time.hours%10, 1, /*time.minutes/10*/0, time.minutes%10);
 
 	//Ustawianie
 
 	if(BUTTON_CHECK_DOWN == PRESSED	&&	BUTTON_CHECK_UP == PRESSED)
 	{
 
-		display_timer = 10000; //Ustawiamy licznik i mamy 10 sekund na ustawienie czasu.
+		BUZZER_100ms;
+		display_timer = 10000/5; //Ustawiamy licznik i mamy 10 sekund na ustawienie czasu.
 
 			while(1)
 			{
@@ -198,10 +247,10 @@ int main(void)
 					if(up_button_state() == true)
 					{
 
-						display_timer = 10000;	//Kazde wcisniecie resetuje licznik
+						display_timer = 10000/5;	//Kazde wcisniecie resetuje licznik
 
 						time.hours++;
-						if(time.hours > 24)time.hours = 0;
+						if(time.hours > 23)time.hours = 0;
 
 
 					}
@@ -209,7 +258,7 @@ int main(void)
 					if(down_button_state() == true)
 					{
 
-						display_timer = 10000;  //Kazde wcisniecie resetuje licznik
+						display_timer = 10000/5;  //Kazde wcisniecie resetuje licznik
 
 						time.minutes++;
 						if(time.minutes > 59)time.minutes = 0;

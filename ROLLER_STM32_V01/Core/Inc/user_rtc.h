@@ -18,6 +18,7 @@
 #define SDA_READ	HAL_GPIO_ReadPin(RTC_SDA_GPIO_Port, RTC_SDA_Pin)
 #define SCL_READ	HAL_GPIO_ReadPin(RTC_SCL_GPIO_Port, RTC_SCL_Pin)
 
+#define RTC_I2C_ADDRESS 0xD0
 
 void i2c_delay(void);
 void i2c_scl_to_output(void);
