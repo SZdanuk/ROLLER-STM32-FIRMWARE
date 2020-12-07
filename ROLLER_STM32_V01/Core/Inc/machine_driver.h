@@ -49,7 +49,7 @@ Moc srednia w wype³nieniu 0-50% i okresie 70ms
 #define OBROTY_P 	1
 #define OBROTY_MAX	10
 #define OBROTY_MIN	0
-#define INFRA_MAX	20
+#define INFRA_MAX	10
 #define INFRA_MIN	0
 
 

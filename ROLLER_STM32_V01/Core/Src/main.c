@@ -175,6 +175,9 @@ int main(void)
 
 #endif
 #ifdef CLOCK
+
+	//To wszystko ponizej powinno byc w jakies funkcji ale nie chce mi sie teraz tego robic
+
 /*
 	//development
 	uint8_t temp;
@@ -219,16 +222,16 @@ int main(void)
 	i2c_tx(0);
 	i2c_start();
 	i2c_tx(0xD0+1);
+	time.minutes = i2c_rx(1);//Dwa razy zeby zacz¹c zapisywac rejestr minut
 	time.minutes = i2c_rx(1);
 	time.hours = i2c_rx(0);
 	i2c_stop();
 
-	static uint8_t temp_time;
-	//static uint8_t hour_j;
-	//static uint8_t hour_d;
-	//static uint8_t hour_j;
+	static uint8_t temp_hours;
+	static uint8_t temp_minutes;
 
-	temp_time = (time.minutes >> 4);
+	temp_minutes = (time.minutes >> 4);
+	temp_hours = (time.hours >> 4);
 
 	//time.minutes = time.minutes & 0x0F;
 
@@ -238,7 +241,7 @@ int main(void)
 	//Wyswietlanie
 
 	//time = rtc_read();
-	put_on_display(time.hours/10, time.hours%10, 1, (temp_time & 0x07), (time.minutes & 0x0F)%10);
+	put_on_display((temp_hours & 0x03), (time.hours & 0x0F)%10, 1, (temp_minutes & 0x07), (time.minutes & 0x0F)%10);
 
 	//Ustawianie
 
@@ -279,6 +282,8 @@ int main(void)
 
 	//Po ustawieniu czasu zapisujemy w rtc
 	rtc_set(time.hours, time.minutes);
+
+
 	}
 
 

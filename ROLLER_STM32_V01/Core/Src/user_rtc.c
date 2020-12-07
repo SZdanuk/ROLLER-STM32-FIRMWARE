@@ -273,19 +273,36 @@ bool rtc_set(uint8_t hours, uint8_t minutes)
 	temp = time.hours;
 	time.hours = 	((time.hours/10)<<4);
 	time.hours += 	temp%10;
+	time.minutes &= 0x3F;	//Kasujemy dwa gorne bity bo sa niepotrzebne
 
 	temp = time.minutes;
 	time.minutes = 	((time.minutes/10)<<4);
 	time.minutes += temp%10;
+	time.minutes &= 0x7F;	//Kasujemy bit ST zeby nie zatrzymac oscylatora (dla bezp.)
 
 
-
+/*
 	i2c_start();
-	i2c_tx((RTC_I2C_ADDRESS<<1) & ~(0x01));
+	i2c_tx((uint8_t)(RTC_I2C_ADDRESS<<1) & ~(0x01));
 	i2c_tx(0x01);
 	i2c_tx(time.minutes);
 	i2c_tx(time.hours);
 	i2c_stop();
+	*/
+
+
+
+	i2c_start();
+	i2c_tx(0xD0+0);
+	i2c_tx(0);
+	i2c_tx(time.minutes);//Dwa razy zeby zacz¹c zapisywac rejestr minut
+	i2c_tx(time.minutes);
+	i2c_tx(time.hours);
+	i2c_stop();
+
+
+
+
 
 	return 0;
 }

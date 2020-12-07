@@ -27,7 +27,8 @@ void i2c_sda_to_output(void);
 void i2c_sda_to_input(void);
 void i2c_start(void);
 void i2c_stop(void);
-bool i2c_tx(unsigned char data);
+bool i2c_tx(unsigned char);
+uint8_t i2c_rx(char);
 
 rtc_time_t rtc_read();
 bool rtc_set(uint8_t, uint8_t);

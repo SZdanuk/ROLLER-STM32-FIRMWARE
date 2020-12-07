@@ -86,7 +86,7 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 		if(obroty > 0)
 		{
 
-				TIM1 -> CCR3	=	obroty*100;
+				TIM1 -> CCR3	=	obroty*20;
 				HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);	//Do obrotow byc moze bedzie potrzebny odwrocony pwm?
 
 
