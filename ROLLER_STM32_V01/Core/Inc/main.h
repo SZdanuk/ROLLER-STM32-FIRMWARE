@@ -133,16 +133,26 @@ void Error_Handler(void);
 #define SEG_G_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
+
+/*
+ *
+ * DEFINICJE PONI¯EJ
+ *
+ */
+
+//Definicja u¿ytego wyœwietlacza (Nale¿y ustawic tylko jeden)
+
+
 //Display type
 
 //AF-05643FS-B 14-pin
-//#define AF05643FSB
+#define AF05643FSB
 
 //Lucky Light KW4-566AVB 12-pin
-#define KW4566AVB
-
+//#define KW4566AVB
 
 //Display type end
+
 
 //Clock
 
@@ -151,6 +161,23 @@ void Error_Handler(void);
 #define CLOCK
 
 //Clock end
+
+
+//Definicja obslugi eeprom (Jeszcze nie jest zaimplementowane)
+
+
+//EEPROM
+
+//#define EEPROM_I2C
+
+//EEPROM end
+
+
+/*
+ *
+ * DEFINICJE POWY¯EJ
+ *
+ */
 
 //Obsluga przez display handler
 #define BUZZ_ON		HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 1);
