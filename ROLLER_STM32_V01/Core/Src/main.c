@@ -141,6 +141,10 @@ int main(void)
 #ifdef CLOCK
   //Zmienna przechowujaca czas
   rtc_time_t	time;
+
+
+  uint8_t temp_hours;
+  uint8_t temp_minutes;
 #endif
 
   led_infra_state(0);
@@ -226,9 +230,6 @@ int main(void)
 	time.minutes = i2c_rx(1);//Tu dopiero odczytujemy minuty
 	time.hours = i2c_rx(0);
 	i2c_stop();
-
-	static uint8_t temp_hours;
-	static uint8_t temp_minutes;
 
 	temp_minutes = (time.minutes >> 4);
 	temp_hours = (time.hours >> 4);
