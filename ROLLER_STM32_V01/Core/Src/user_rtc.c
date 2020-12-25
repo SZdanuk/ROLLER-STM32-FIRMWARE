@@ -295,9 +295,17 @@ bool rtc_set(uint8_t hours, uint8_t minutes)
 	i2c_start();
 	i2c_tx(0xD0+0);
 	i2c_tx(0);
-	i2c_tx(time.minutes);//Dwa razy zeby zacz¹c zapisywac rejestr minut
+	i2c_tx(0x80); //Zapisujemy do rejestru sekund wartosc bitow¹ b1000 0000 (0x80) aby zresetowac oscylator. Poni¿ej zapiszemy b0000 0000 aby go odpalic
 	i2c_tx(time.minutes);
 	i2c_tx(time.hours);
+	i2c_stop();
+
+	HAL_Delay(1);
+
+	i2c_start();
+	i2c_tx(0xD0+0);
+	i2c_tx(0);
+	i2c_tx(0x00); //Zapisujemy do rejestru sekund wartosc bitow¹ b0000 0000 aby uruchomic oscylator po resecie.
 	i2c_stop();
 
 

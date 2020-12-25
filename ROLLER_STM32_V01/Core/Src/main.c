@@ -222,8 +222,8 @@ int main(void)
 	i2c_tx(0);
 	i2c_start();
 	i2c_tx(0xD0+1);
-	time.minutes = i2c_rx(1);//Dwa razy zeby zacz¹c zapisywac rejestr minut
-	time.minutes = i2c_rx(1);
+	time.minutes = i2c_rx(1);//Dwa razy zeby zacz¹c odczytywac rejestr minut
+	time.minutes = i2c_rx(1);//Tu dopiero odczytujemy minuty
 	time.hours = i2c_rx(0);
 	i2c_stop();
 
