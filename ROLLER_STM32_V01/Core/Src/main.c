@@ -177,6 +177,7 @@ int main(void)
 
 	global_demo = true;
 
+
 #endif
 #ifdef CLOCK
 

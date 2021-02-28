@@ -578,7 +578,7 @@ void demo()
 		put_on_display(demo_tab[i], demo_tab[i+1], 0, demo_tab[i+2], demo_tab[i+3]);
 
 		i++;
-		if(i >= DEMO_TAB_MAX-3)i=0;
+		if(i >= DEMO_TAB_MAX-4)i=0;
 	}
 
 

@@ -146,10 +146,10 @@ void Error_Handler(void);
 //Display type
 
 //AF-05643FS-B 14-pin
-#define AF05643FSB
+//#define AF05643FSB
 
 //Lucky Light KW4-566AVB 12-pin
-//#define KW4566AVB
+#define KW4566AVB
 
 //Display type end
 
@@ -158,7 +158,7 @@ void Error_Handler(void);
 
 //Je¿eli zdefiniujemy zegar to rollmasaz bedzie wyswietlal godzine z zewnetrznego rtc, w przeciwnym wypadku bedzie sie swiecic demo
 
-#define CLOCK
+//#define CLOCK
 
 //Clock end
 
