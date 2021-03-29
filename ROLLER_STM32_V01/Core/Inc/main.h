@@ -77,10 +77,10 @@ void Error_Handler(void);
 #define BUZZ_GPIO_Port GPIOA
 #define LED3_Pin GPIO_PIN_3
 #define LED3_GPIO_Port GPIOA
-#define LED2_Pin GPIO_PIN_4
-#define LED2_GPIO_Port GPIOA
-#define LED1_Pin GPIO_PIN_5
+#define LED1_Pin GPIO_PIN_4
 #define LED1_GPIO_Port GPIOA
+#define LED2_Pin GPIO_PIN_5
+#define LED2_GPIO_Port GPIOA
 #define BUTTON_COLLAGEN_Pin GPIO_PIN_6
 #define BUTTON_COLLAGEN_GPIO_Port GPIOA
 #define BUTTON_INFRA_Pin GPIO_PIN_7
@@ -158,7 +158,7 @@ void Error_Handler(void);
 
 //Je¿eli zdefiniujemy zegar to rollmasaz bedzie wyswietlal godzine z zewnetrznego rtc, w przeciwnym wypadku bedzie sie swiecic demo
 
-//#define CLOCK
+#define CLOCK
 
 //Clock end
 
