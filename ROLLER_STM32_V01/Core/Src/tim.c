@@ -274,7 +274,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 						infra_iterator++;
 
 						HAL_GPIO_WritePin(INFRA_OUT_GPIO_Port, INFRA_OUT_Pin, GPIO_PIN_RESET);
-						if(infra_iterator >= (INFRA_MAX*2))infra_iterator = 0;	// INFRA MAX razy dwa zeby uzyskac 50% wypelnienia max
+						if(infra_iterator >= (INFRA_MAX*1))infra_iterator = 0;	//Sterowanie infra = 100% wype³nienia max
 
 
 				}

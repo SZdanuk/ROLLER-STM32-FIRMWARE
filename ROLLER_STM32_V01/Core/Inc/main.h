@@ -158,7 +158,7 @@ void Error_Handler(void);
 
 //Je¿eli zdefiniujemy zegar to rollmasaz bedzie wyswietlal godzine z zewnetrznego rtc, w przeciwnym wypadku bedzie sie swiecic demo
 
-//#define CLOCK
+#define CLOCK
 
 //Clock end
 
