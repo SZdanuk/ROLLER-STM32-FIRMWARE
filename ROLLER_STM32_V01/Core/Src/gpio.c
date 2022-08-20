@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * <h2><center>&copy; Copyright (c) 2020 STMicroelectronics.
+  * <h2><center>&copy; Copyright (c) 2021 STMicroelectronics.
   * All rights reserved.</center></h2>
   *
   * This software component is licensed by ST under BSD 3-Clause license,
@@ -58,7 +58,7 @@ void MX_GPIO_Init(void)
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, SEG_C_Pin|SEG_DOT_Pin|BUZZ_Pin|LED3_Pin
-                          |LED2_Pin|LED1_Pin|ON_OFF_OUT_Pin|KIER_OUT_Pin
+                          |LED1_Pin|LED2_Pin|ON_OFF_OUT_Pin|KIER_OUT_Pin
                           |INFRA_OUT_Pin|COLLAGEN_OUT_Pin|CY_2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
@@ -87,7 +87,7 @@ void MX_GPIO_Init(void)
                            PAPin PAPin PAPin PAPin
                            PAPin PAPin PAPin */
   GPIO_InitStruct.Pin = SEG_C_Pin|SEG_DOT_Pin|BUZZ_Pin|LED3_Pin
-                          |LED2_Pin|LED1_Pin|ON_OFF_OUT_Pin|KIER_OUT_Pin
+                          |LED1_Pin|LED2_Pin|ON_OFF_OUT_Pin|KIER_OUT_Pin
                           |INFRA_OUT_Pin|COLLAGEN_OUT_Pin|CY_2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
