@@ -109,7 +109,7 @@ void pause_and_on_off()
 	if(on_off_button_state() == true)
 		{
 			//on_off_timer = (3000/5);					//Ustawiamy timer przycisku na 3 sekundy
-			put_on_display('S', 't', 0, 0, 'P');		//Wyswietlamy stop lub pauze
+			put_on_display('S', 't', 0, 'O', 'P');		//Wyswietlamy stop lub pauze
 			HAL_TIM_Base_Stop_IT(&htim16);				//Wylaczamy stoper
 			led_on_off_state(BLINK);					//Miga ON/OFF
 			//wylacz beben tez :)

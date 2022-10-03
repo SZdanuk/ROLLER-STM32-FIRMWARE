@@ -77,10 +77,10 @@ void Error_Handler(void);
 #define BUZZ_GPIO_Port GPIOA
 #define LED3_Pin GPIO_PIN_3
 #define LED3_GPIO_Port GPIOA
-#define LED1_Pin GPIO_PIN_4
-#define LED1_GPIO_Port GPIOA
-#define LED2_Pin GPIO_PIN_5
+#define LED2_Pin GPIO_PIN_4
 #define LED2_GPIO_Port GPIOA
+#define LED1_Pin GPIO_PIN_5
+#define LED1_GPIO_Port GPIOA
 #define BUTTON_COLLAGEN_Pin GPIO_PIN_6
 #define BUTTON_COLLAGEN_GPIO_Port GPIOA
 #define BUTTON_INFRA_Pin GPIO_PIN_7
@@ -161,6 +161,22 @@ void Error_Handler(void);
 #define CLOCK
 
 //Clock end
+
+//INFRA_DISPLAY_PROGRESS_BAR
+
+//Je¿eli zdefiniujemy INFRA_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji infry
+
+#define INFRA_DISPLAY_PROGRESS_BAR
+
+//INFRA_DISPLAY_PROGRESS_BAR END
+
+//ROTATION_SPEED_DISPLAY_PROGRESS_BAR
+
+//Je¿eli zdefiniujemy ROTATION_SPEED_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji predkosci
+
+#define ROTATION_SPEED_DISPLAY_PROGRESS_BAR
+
+//ROTATION_SPEED_DISPLAY_PROGRESS_BAR END
 
 
 //Definicja obslugi eeprom (Jeszcze nie jest zaimplementowane)

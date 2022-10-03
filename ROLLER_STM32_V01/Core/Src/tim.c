@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * <h2><center>&copy; Copyright (c) 2021 STMicroelectronics.
+  * <h2><center>&copy; Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.</center></h2>
   *
   * This software component is licensed by ST under BSD 3-Clause license,
@@ -46,6 +46,22 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			static uint8_t i = 0;
 			disp_trig_values.digit = 0;
 			disp_trig_values.value = 1;
+
+
+			//Mo¿e kiedyœ do tego wrócê
+//			//Obs³uga "krêcio³ka"
+//
+//			static uint8_t seg_cdeg;
+//			if (disp_0 == '*')
+//			{
+//				if (seg_cdeg == 0)disp_0 = 201;
+//				if (seg_cdeg == 4)disp_0 = 202;
+//				if (seg_cdeg == 8)disp_0 = 203;
+//				if (seg_cdeg == 12)disp_0 = 204;
+//
+//				seg_cdeg++;
+//				if(seg_cdeg > 15)seg_cdeg = 0;
+//			}
 
 
 			if(i == 0)	display(disp_trig_values, 0, disp_0);
