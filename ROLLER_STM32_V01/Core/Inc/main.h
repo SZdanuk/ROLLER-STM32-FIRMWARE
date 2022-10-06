@@ -140,10 +140,10 @@ void Error_Handler(void);
  *
  */
 
-//Definicja u¿ytego wyœwietlacza (Nale¿y ustawic tylko jeden)
 
+/* DISPLAY TYPE */
 
-//Display type
+/* Definicja u¿ytego wyœwietlacza (Nale¿y ustawic tylko jeden) */
 
 //AF-05643FS-B 14-pin
 //#define AF05643FSB
@@ -151,42 +151,52 @@ void Error_Handler(void);
 //Lucky Light KW4-566AVB 12-pin
 #define KW4566AVB
 
-//Display type end
+/* =================================================================================================================================================================================== */
 
 
-//Clock
+/* CLOCK */
 
-//Je¿eli zdefiniujemy zegar to rollmasaz bedzie wyswietlal godzine z zewnetrznego rtc, w przeciwnym wypadku bedzie sie swiecic demo
+/* Je¿eli zdefiniujemy zegar to rollmasaz bedzie wyswietlal godzine z zewnetrznego rtc, w przeciwnym wypadku bedzie sie swiecic demo*/
 
 #define CLOCK
 
-//Clock end
+/* =================================================================================================================================================================================== */
 
-//INFRA_DISPLAY_PROGRESS_BAR
 
-//Je¿eli zdefiniujemy INFRA_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji infry
+/* INFRA_DISPLAY_PROGRESS_BAR */
+
+/* Je¿eli zdefiniujemy INFRA_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji infry */
 
 #define INFRA_DISPLAY_PROGRESS_BAR
 
-//INFRA_DISPLAY_PROGRESS_BAR END
+/* =================================================================================================================================================================================== */
 
-//ROTATION_SPEED_DISPLAY_PROGRESS_BAR
 
-//Je¿eli zdefiniujemy ROTATION_SPEED_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji predkosci
+/* ROTATION_SPEED_DISPLAY_PROGRESS_BAR */
+
+/* Je¿eli zdefiniujemy ROTATION_SPEED_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji predkosci */
 
 #define ROTATION_SPEED_DISPLAY_PROGRESS_BAR
 
-//ROTATION_SPEED_DISPLAY_PROGRESS_BAR END
+/* =================================================================================================================================================================================== */
 
 
-//Definicja obslugi eeprom (Jeszcze nie jest zaimplementowane)
+/* ROTATION_DIRECTION_ANIMATION */
+
+/* Je¿eli zdefiniujemy ROTATION_DIRECTION_ANIMATION to bêdzie nam pokazywac animowany kierunek obrotów na 1 pozycji wyœwietlacza podczas wyborru kierunku */
+
+#define ROTATION_DIRECTION_ANIMATION
+
+/* =================================================================================================================================================================================== */
 
 
-//EEPROM
+/* Definicja obslugi eeprom (Jeszcze nie jest zaimplementowane) */
+
+/* EEPROM */
 
 //#define EEPROM_I2C
 
-//EEPROM end
+/* =================================================================================================================================================================================== */
 
 
 /*

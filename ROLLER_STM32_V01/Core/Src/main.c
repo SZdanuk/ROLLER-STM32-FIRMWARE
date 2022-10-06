@@ -242,6 +242,23 @@ int main(void)
 	//time = rtc_read();
 	put_on_display((temp_hours & 0x03), (time.hours & 0x0F)%10, 1, (temp_minutes & 0x07), (time.minutes & 0x0F)%10);
 
+
+	/* DEVELOPMENT AREA */
+//	uint8_t wartosc = 0;
+//
+//	while(1)
+//	{
+//		put_on_display('*', ' ', 0, 1, wartosc);
+//		HAL_Delay(2000);
+//		wartosc++;
+//		if(wartosc > 9)wartosc = 0;
+//	}
+
+
+
+
+	/* DEVELOPMENT AREA - END */
+
 	//Ustawianie
 
 	if(BUTTON_CHECK_DOWN == PRESSED	&&	BUTTON_CHECK_UP == PRESSED)
@@ -588,7 +605,23 @@ int main(void)
 																					else if	((display_timer > 0)	&&	direction_choosing == true)
 																					{
 
+
+
+#ifndef ROTATION_DIRECTION_ANIMATION
 																							put_on_display(' ', ' ', 0, ' ', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1]);
+#endif
+#ifdef ROTATION_DIRECTION_ANIMATION
+																							if(massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] == 'P')
+																							{
+																								put_on_display('*', ' ', 0, ' ', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1]);
+																							}
+																							else
+																							{
+																								put_on_display('+', ' ', 0, ' ', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1]);
+																							}
+
+
+#endif
 
 																					}
 

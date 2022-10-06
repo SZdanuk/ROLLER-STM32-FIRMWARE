@@ -81,9 +81,40 @@ void digit_select_clear(bool type)
 //Trzeba pomyslec nad wlasnym typedef
 //Glowna funkcja wyswietlajaca dana cyfre stan zalaczenia cyfry (0, 1; LOW, HIGH)disp_digit(pozycja (0-3), wyswietlana wartosc,
 
-void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczanie cyfry i wartosci (LOW, HIGH) Wyswietl pozycja + wartosc,
+void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	//Funkcja: Zalaczanie cyfry i wartosci (LOW, HIGH), ktora cyfra?, jaka wartoœc?
 {
-	digit_select_clear(trig.digit);
+
+#ifdef ROTATION_DIRECTION_ANIMATION
+	/* Obs³uga "krêcio³ka" */
+
+	static uint8_t i;		//Wartosci zmiennej i musz¹ byc wielokrotnosciami 4 aby obsluga kreciolka na wyswietlaczu dzialala poprawnie.
+	static uint8_t j = 2;	//Hard-coded -> Dobra³em tê wartoœc na czuja. Prekosc animacji zalezy od ustawien czestotliwosci wyswietlacza.
+
+	if(value == '*')
+	{
+
+		//kreci sie w prawo
+		if(i>=0*j 	&& i<4*j)		value = 201;
+		if(i>=4*j 	&& i<8*j)		value = 202;
+		if(i>=8*j	&& i<12*j)		value = 203;
+		if(i>=12*j 	&& i<16*j)		value = 204;
+
+	}
+	if(value == '+')
+		{
+			//kreci sie w lewo
+			if(i>=0*j 	&& i<4*j)		value = 204;
+			if(i>=4*j 	&& i<8*j)		value = 203;
+			if(i>=8*j	&& i<12*j)		value = 202;
+			if(i>=12*j 	&& i<16*j)		value = 201;
+		}
+	i++;
+	if(i>=(16*j))i=0;
+
+#endif
+
+	/* Wyœwietlacz */
+	digit_select_clear(trig.digit);	//Wygaszanie cyfry
 
     switch(value){
       case 0:
@@ -155,6 +186,9 @@ void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczani
       case '*':
       gwiazdka(trig.value);
       break;
+      case '+':
+      gwiazdka(trig.value);
+      break;
       case 33:
       progress_bar_1(trig.value);
       break;
@@ -182,11 +216,8 @@ void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	// zalaczani
     }
 
 
-	digit_select(digit, trig.digit);
+	digit_select(digit, trig.digit);	//Za³¹czanie cyfry
 }
-
-
-
 
 
 
@@ -587,6 +618,26 @@ void myslnik(bool type)
 }
 
 void gwiazdka(bool type)
+{
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
+	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
+			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void plus(bool type)
 {
 	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
 			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);

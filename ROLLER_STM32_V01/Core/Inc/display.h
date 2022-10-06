@@ -65,6 +65,7 @@ void litera_b(bool type);
 void litera_L(bool type);
 void myslnik(bool type);
 void gwiazdka(bool);
+void plus(bool);
 void progress_bar_1(bool type);
 void progress_bar_2(bool type);
 void progress_bar_3(bool type);
