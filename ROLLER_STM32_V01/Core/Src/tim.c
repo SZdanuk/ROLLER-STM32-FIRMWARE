@@ -40,29 +40,12 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	{
 
 
-			//Display handler
+			/* Display handler */
 
 			disp_level_type_t disp_trig_values;
 			static uint8_t i = 0;
 			disp_trig_values.digit = 0;
 			disp_trig_values.value = 1;
-
-
-			//Mo¿e kiedyœ do tego wrócê
-//			//Obs³uga "krêcio³ka"
-//
-//			static uint8_t seg_cdeg;
-//			if (disp_0 == '*')
-//			{
-//				if (seg_cdeg == 0)disp_0 = 201;
-//				if (seg_cdeg == 4)disp_0 = 202;
-//				if (seg_cdeg == 8)disp_0 = 203;
-//				if (seg_cdeg == 12)disp_0 = 204;
-//
-//				seg_cdeg++;
-//				if(seg_cdeg > 15)seg_cdeg = 0;
-//			}
-
 
 			if(i == 0)	display(disp_trig_values, 0, disp_0);
 			if(i == 2)	display(disp_trig_values, 2, disp_2);
@@ -99,9 +82,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			}
 
 
-			//End display handler
+			/* End of Display handler */
 
-			//LED handler
+			/* LED handler */
 
 			#define	LED_INTERRUPT_ITERATIONS 50
 
@@ -145,11 +128,10 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			}
 
 
-			//End LED handler
+			/* End of LED handler */
 
 
-			//Display Timer handler
-
+			/* Display Timer handler */
 
 			if(display_timer > 0)
 			{
@@ -159,16 +141,13 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			}
 			if(display_timer == 1)
 			{
-				BUZZER_100ms;	//testowo, tu¿ przed wyzeorowanie display timera odpalamy buzzera
+				BUZZER_100ms;	//testowo, tu¿ przed wyzerowaniem display timera odpalamy buzzera
 			}
 
+			/* End of Display Timer handler */
 
 
-			//End Display Timer handler
-
-
-			//Buzzer handler
-
+			/* Buzzer handler */
 
 			if(buzzer_timer > 0)
 			{
@@ -197,7 +176,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 			}
 
-			//End of buzzer handler
+			/* End of Buzzer handler */
 
 			//Je¿eli CLOCK jest zdefiniowany to w glownym menu bedzie obslugiwany zegar
 
@@ -226,7 +205,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			//End of clock handler
 
 #endif
-			//Universal timer handler
+			/* Universal timer handler */
 
 			if(BUTTON_CHECK_ON_OFF == PRESSED)
 			{
@@ -244,7 +223,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			else on_off_timer = 0;
 
 
-			//End of univ. timer handler
+			/* End of Universal timer handler */
 	}
 
 

@@ -140,6 +140,7 @@ void Error_Handler(void);
  *
  */
 
+//HardFault_IRQn jest opisany w pliku stm32f030x6.h
 
 /* DISPLAY TYPE */
 
@@ -221,6 +222,10 @@ void Error_Handler(void);
 //volatile wszêdzie dodac
 
 //Global vars to handle display
+
+#define DISPLAY_TIMER (3000/5)	//Definicja czasu obs³ugi przycisku przez wyœwietlacz. Np. naciskamy na infrê w trakcie masa¿u i informacje widzimy przez 3 sekundy (3000ms na przerwanie co 5ms).
+
+
 uint8_t disp_0;
 uint8_t disp_1;
 uint8_t disp_2;
