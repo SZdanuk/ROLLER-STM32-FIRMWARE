@@ -138,6 +138,8 @@ int main(void)
   bool turns_choosing = false;
   uint8_t pr3_direction	= 'L';
 
+  uint8_t number_of_exercises_pr2 = 1;
+
 #ifdef CLOCK
   //Zmienna przechowujaca czas
   rtc_time_t	time;
@@ -248,10 +250,17 @@ int main(void)
 //
 //	while(1)
 //	{
-//		put_on_display('*', ' ', 0, 1, wartosc);
+//		put_on_display(' ', ' ', 0, ' ', wartosc);
 //		HAL_Delay(2000);
 //		wartosc++;
-//		if(wartosc > 9)wartosc = 0;
+//		if(wartosc > 7)
+//		{
+//
+//			NVIC_SystemReset();
+//
+//			wartosc = 0;
+//
+//		}
 //	}
 
 
@@ -340,7 +349,8 @@ int main(void)
 													{
 															while(1)
 															{
-
+																//W tym miejscu by³a mo¿liwoœc ustawienia czasow dla roznych masazy. Zostawiam na przyszlosc, moze sie przydac.
+/*
 																	if(display_timer == 0)
 																	{
 
@@ -351,7 +361,7 @@ int main(void)
 
 
 																	//Wybór numeru programu masazu
-																	if((up_button_state() == true) && (massage_program_number < NUMBER_OF_MASSAGES_PR1-1))massage_program_number++;
+																	if((up_button_state() == true) && (massage_program_number < NUMBER_OF_EXERCISES_PR1-1))massage_program_number++;
 																	if((down_button_state() == true)	&&	(massage_program_number > 0))massage_program_number--;
 
 
@@ -374,14 +384,20 @@ int main(void)
 																			display_timer = DISPLAY_TIMER;
 
 																	}
+*/
 
+																	/* Start masazu */
 
-																	//Start masazu
-																	if(on_off_button_state() == true)
+																		//Po wybraniu PR1 i wcisnieciu -> Start <- program od razu rusza.
+
+																	if(1)	//Tutaj by³ warunek on_off_button_state() == true, ale zosta³ usuniety poniewa¿ masa¿ ma ruszac od razu.
 																	{
 																		display_timer = 0;	//Kasujemy timer wyœwietlacza aby go zresetowac
 
 																		massage_program_number = 0;	//Startujemy od poczatku
+
+																		//Wartoœc domyslna predkosci bebna
+																		turns_value = DRUM_SPEED_DEFAULT_VALUE;
 
 																		//Start przerwañ u¿ywanych w stoperze
 																		HAL_TIM_Base_Start_IT(&htim16);
@@ -500,7 +516,7 @@ int main(void)
 																						 	if(massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] == 'P')
 																						 	{
 
-																									for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																									for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																									{
 
 																											if(massage_pr1[iterator][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] == 'L')massage_pr1[iterator][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] = 'P';
@@ -529,7 +545,7 @@ int main(void)
 																							if(massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] == 'L')
 																							{
 
-																									for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																									for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																									{
 
 																											if(massage_pr1[iterator][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] == 'L')massage_pr1[iterator][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] = 'P';
@@ -646,7 +662,7 @@ int main(void)
 																						{
 
 																							//Jezeli ostatnia sesja sie odbyla to wracamy do glownego menu (Nie wchodzimy do pauzy pomiêdzy masazami)
-																							if(massage_program_number == NUMBER_OF_MASSAGES_PR1-1)	machine_stop = true;
+																							if(massage_program_number == NUMBER_OF_EXERCISES_PR1-1)	machine_stop = true;
 
 																							//Przerwa miedzy masazami
 																							roller_driver(0, power_value, collagen_value, massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1], turns_value);	//POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1 jest "ogólne", b³¹d w nazewnictwie na pocz¹tku.
@@ -668,7 +684,7 @@ int main(void)
 
 																					//Warunek koñca
 
-																					if(massage_program_number > NUMBER_OF_MASSAGES_PR1-1	||	machine_stop == true)
+																					if(massage_program_number > NUMBER_OF_EXERCISES_PR1-1	||	machine_stop == true)
 																					{
 																						go_to_main_loop = true;
 																						BUZZER_100ms;
@@ -699,9 +715,9 @@ int main(void)
 
 																			power_value = 0;
 																			collagen_value = 0;
-																			turns_value = 0;
+																			turns_value = DRUM_SPEED_DEFAULT_VALUE;
 
-																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																			{
 
 																					massage_pr1[iterator][POSITION_OF_MASSAGE_TIME_PR1] = massage_template_pr1[iterator][POSITION_OF_MASSAGE_TIME_PR1];
@@ -744,48 +760,21 @@ int main(void)
 
 							while(1)
 							{
-									//Ustawiamy infrê
-									put_on_display(' ', power_value/10, 0,  power_value%10, 0);
-									led_infra_state(BLINK);
-
-									//Moc infry
-									if((plus_button_state() == true) && (power_value < 10))power_value++;
-									if((minus_button_state() == true)	&&	(power_value > 0))power_value--;
+									//Ustawiamy ilosc masazy (1-16):
+									put_on_display(' ', ' ', 0,  number_of_exercises_pr2/10, number_of_exercises_pr2%10);
+									if (plus_button_state() == true && number_of_exercises_pr2 < NUMBER_OF_EXERCISES_PR2)number_of_exercises_pr2++;
+									if (minus_button_state() == true && number_of_exercises_pr2 > 1)number_of_exercises_pr2--;
 
 									//Wchodzimy dalej
 									if(on_off_button_state() == true)
 									{
 
-											//Ustawienia infra led
-											if(power_value == 0)led_infra_state(0);
-											else led_infra_state(1);
-
 											while(1)
 											{
 
-													//Ustawiamy kolagen
-													led_collagen_state(BLINK);
-
-													//Moc kolagenu, ZAKOMENTOWANE gdyby w przyszlosci trzeba bylo zrobic regulowana moc kolagenu
-													//if((plus_button_state() == true) && (collagen_value < 10))collagen_value++;
-													//if((minus_button_state() == true)	&&	(collagen_value > 0))collagen_value--;
-													//put_on_display(' ', collagen_value/10, 0,  collagen_value%10, 0);
-
-													//Kolagen ON/OFF
-													if(plus_button_state() == true)		collagen_value = 1;
-													if(minus_button_state() == true)	collagen_value = 0;
-
-													if((bool)collagen_value == true) put_on_display(' ', ' ', 0, 'O', 'n');
-													else	put_on_display(' ', 'O', 0, 'F', 'F');
-
 													//Wchodzimy dalej
-													if(on_off_button_state() == true)
+													if(1)
 													{
-
-															//Ustawienia collagen led
-															if(collagen_value == 0)led_collagen_state(0);
-															else led_collagen_state(1);
-
 
 															//Ustawiamy czasy masazy, potwierdzane on/off
 															while(1)
@@ -881,7 +870,7 @@ int main(void)
 
 
 																	//Start masazu gdy osi¹gniemy 17 sesji lub w³¹czymy start wczeœniej przytrzymuj¹c knefel infry
-																	if(massage_program_number == NUMBER_OF_MASSAGES_PR1	||	(pr2_massages_count	>	0))
+																	if(massage_program_number == NUMBER_OF_EXERCISES_PR1	||	(pr2_massages_count	>	0))
 																	{
 
 																		pr2_massages_count = massage_program_number; // Przypisujemy jeszcze raz iloœc gdybysmy osiagneli 17 sesji i dopiero kasujemy do 0
@@ -1103,14 +1092,14 @@ int main(void)
 																			pr2_massages_count = 0;
 
 																			//Kasowanie czasow oraz kierunku (Mozna by w jednej petli ale poki dziala to zostawic
-																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																			{
 
 																					massage_pr2[iterator][POSITION_OF_MASSAGE_TIME_PR1] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TIME_PR1];
 
 																			}
 
-																			for(int iterator = 0 ; iterator < NUMBER_OF_MASSAGES_PR1 ; iterator++)
+																			for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																			{
 
 																					massage_pr2[iterator][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1];
@@ -1499,6 +1488,9 @@ void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
+
+	//Doda³em reset urz¹dzenia po wyst¹pieniu b³êdu. Nale¿aloby to zrobic lepiej i zapisywac do pamieci co sie wydarzylo.
+	NVIC_SystemReset();
 
   /* USER CODE END Error_Handler_Debug */
 }

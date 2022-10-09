@@ -90,6 +90,10 @@ void HardFault_Handler(void)
   while (1)
   {
     /* USER CODE BEGIN W1_HardFault_IRQn 0 */
+
+		  //Doda³em reset urz¹dzenia po wyst¹pieniu b³êdu. Nale¿aloby to zrobic lepiej i zapisywac do pamieci co sie wydarzylo.
+		  NVIC_SystemReset();
+
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }

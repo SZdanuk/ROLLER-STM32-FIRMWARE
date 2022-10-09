@@ -52,6 +52,8 @@ Moc srednia w wype³nieniu 0-50% i okresie 70ms
 #define INFRA_MAX	10
 #define INFRA_MIN	0
 
+#define DRUM_SPEED_DEFAULT_VALUE 4
+
 
 #define ROLLER_START	HAL_GPIO_WritePin(ON_OFF_OUT_GPIO_Port, ON_OFF_OUT_Pin, GPIO_PIN_SET);
 #define ROLLER_STOP		HAL_GPIO_WritePin(ON_OFF_OUT_GPIO_Port, ON_OFF_OUT_Pin, GPIO_PIN_RESET);
