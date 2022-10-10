@@ -182,6 +182,8 @@ uint8_t i2c_rx(char ack)
 }
 
 
+	/* Ta funkcja rtc_read() chyba w ogóle nie dzia³a */
+
 rtc_time_t rtc_read()
 {
 
@@ -313,4 +315,28 @@ bool rtc_set(uint8_t hours, uint8_t minutes)
 
 
 	return 0;
+}
+
+void rtc_get_and_display()
+{
+
+	static rtc_time_t time;
+	uint8_t temp_minutes;
+	uint8_t temp_hours;
+
+	i2c_start();
+	i2c_tx(0xD0+0);
+	i2c_tx(0);
+	i2c_start();
+	i2c_tx(0xD0+1);
+	time.minutes = i2c_rx(1);//Dwa razy zeby zacz¹c odczytywac rejestr minut
+	time.minutes = i2c_rx(1);//Tu dopiero odczytujemy minuty
+	time.hours = i2c_rx(0);
+	i2c_stop();
+
+	temp_minutes = (time.minutes >> 4);
+	temp_hours = (time.hours >> 4);
+
+	put_on_display((temp_hours & 0x03), (time.hours & 0x0F)%10, 1, (temp_minutes & 0x07), (time.minutes & 0x0F)%10);
+
 }

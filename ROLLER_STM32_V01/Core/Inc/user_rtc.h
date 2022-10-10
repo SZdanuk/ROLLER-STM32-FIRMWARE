@@ -32,5 +32,6 @@ uint8_t i2c_rx(char);
 
 rtc_time_t rtc_read();
 bool rtc_set(uint8_t, uint8_t);
+void rtc_get_and_display();
 
 #endif /* INC_USER_RTC_H_ */

@@ -31,6 +31,7 @@
 #include "massage.h"
 #include "machine_driver.h"
 #include "user_rtc.h"
+#include "eeprom.h"
 
 /* USER CODE END Includes */
 
@@ -128,10 +129,7 @@ int main(void)
   //Uruchomienie przerwañ timera
   HAL_TIM_Base_Start_IT(&htim17);
 
-  //dev
-  //uint8_t liczba = 0;
   uint8_t i = 1;
-
 
   bool direction_choosing = false;
   bool infra_choosing = false;
@@ -142,13 +140,13 @@ int main(void)
 
 #ifdef CLOCK
   //Zmienna przechowujaca czas
-  rtc_time_t	time;
-
+  rtc_time_t time;
 
   uint8_t temp_hours;
   uint8_t temp_minutes;
 #endif
 
+  //Wy³¹czenie LED
   led_infra_state(0);
   led_on_off_state(0);
   led_collagen_state(0);
@@ -157,8 +155,36 @@ int main(void)
   BUZZER_100ms;
 
 
-	//Dodatkowy delay po resecie przed petla glowna
-	HAL_Delay(500);
+  //Dodatkowy delay po resecie przed petla glowna
+  HAL_Delay(500);
+
+
+
+//	/* DEVELOPMENT AREA */
+//	uint8_t wartosc = 0;
+//	uint8_t iterator = 15;
+//
+//	eeprom_write(17,33);
+//
+//
+//
+//	wartosc = 255;
+//	put_on_display(' ', wartosc/100, 0, (wartosc/10)%10, wartosc%10);
+//	HAL_Delay(2222);
+//
+//	wartosc = eeprom_read(17);
+//	put_on_display(' ', wartosc/100, 0, (wartosc/10)%10, wartosc%10);
+//	HAL_Delay(2222);
+//
+//	wartosc = eeprom_read(18);
+//	put_on_display(' ', wartosc/100, 0, (wartosc/10)%10, wartosc%10);
+//	HAL_Delay(2222);
+
+
+	/* DEVELOPMENT AREA - END */
+
+
+
 
   /* USER CODE END 2 */
 
@@ -169,7 +195,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	go_to_main_loop = false;	//Wskaznik powrotu do TEJ pêtli. Wymagany do powrotu przez zagnie¿d¿one pêtle.
+	go_to_main_loop = false;	// Wskaznik powrotu do TEJ pêtli. Wymagany do powrotu przez zagnie¿d¿one pêtle.
 	direction_choosing = false;	// Wybieranie kierunku obrotow
 	infra_choosing = false;		// Wybieranie wart. infry w czasie masazu
 	machine_stop = false;
@@ -180,93 +206,14 @@ int main(void)
 #endif
 #ifdef CLOCK
 
-	//To wszystko ponizej powinno byc w jakies funkcji ale nie chce mi sie teraz tego robic
-
-/*
-	//development
-	uint8_t temp;
-	rtc_time_t rtc_temp;
-	while(1)
-	{
-		//rtc_set((uint8_t)21, (uint8_t)37);
-		i2c_start();
-		i2c_tx(0xD0+0);
-		i2c_tx(0);
-		i2c_tx(21);
-		i2c_tx(12);
-		i2c_tx(37);
-		i2c_stop();
 
 
-
-		i2c_start();
-		i2c_tx(0xD0+0);
-		i2c_tx(0);
-		i2c_start();
-		i2c_tx(0xD0+1);
-		temp = i2c_rx(0);
-		temp = i2c_rx(0);
-		temp = i2c_rx(0);
-		temp = i2c_rx(1);
-		i2c_stop();
-		//i2c_tx(0x1);
-		//i2c_start();
-		//i2c_tx(0xD0+1);
-		//rtc_temp.minutes = i2c_rx(0);
-		//rtc_temp.hours = i2c_rx(1);
-
-		//rtc_temp = rtc_read();
-		//i2c_delay();
-		//HAL_GPIO_TogglePin(RTC_SDA_GPIO_Port, RTC_SDA_Pin);
-	}
-
-*/
-	i2c_start();
-	i2c_tx(0xD0+0);
-	i2c_tx(0);
-	i2c_start();
-	i2c_tx(0xD0+1);
-	time.minutes = i2c_rx(1);//Dwa razy zeby zacz¹c odczytywac rejestr minut
-	time.minutes = i2c_rx(1);//Tu dopiero odczytujemy minuty
-	time.hours = i2c_rx(0);
-	i2c_stop();
-
-	temp_minutes = (time.minutes >> 4);
-	temp_hours = (time.hours >> 4);
-
-	//time.minutes = time.minutes & 0x0F;
+	//Wyswietlanie
+	rtc_get_and_display();
 
 	//Kasowanie demo zamiast zegara
 	global_demo = false;
 
-	//Wyswietlanie
-
-	//time = rtc_read();
-	put_on_display((temp_hours & 0x03), (time.hours & 0x0F)%10, 1, (temp_minutes & 0x07), (time.minutes & 0x0F)%10);
-
-
-	/* DEVELOPMENT AREA */
-//	uint8_t wartosc = 0;
-//
-//	while(1)
-//	{
-//		put_on_display(' ', ' ', 0, ' ', wartosc);
-//		HAL_Delay(2000);
-//		wartosc++;
-//		if(wartosc > 7)
-//		{
-//
-//			NVIC_SystemReset();
-//
-//			wartosc = 0;
-//
-//		}
-//	}
-
-
-
-
-	/* DEVELOPMENT AREA - END */
 
 	//Ustawianie
 
@@ -313,6 +260,16 @@ int main(void)
 
 
 #endif
+
+
+
+
+
+
+
+
+
+
 
 	//Powrot do glownej petli potrzebuje tak z sekunde delaya
 	//HAL_Delay(1000); chyba nie w tym miejscu
