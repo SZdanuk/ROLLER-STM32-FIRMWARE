@@ -28,8 +28,8 @@
 #define NUMBER_OF_EXERCISES_PR1								16
 #define NUMBER_OF_EXERCISES_PR2								16
 #define NUMBER_OF_EXERCISES_PR3								16
-#define POSITION_OF_MASSAGE_TIME_PR1						0
-#define POSITION_OF_MASSAGE_TURNS_DIRECTION_PR1				1		//To jest z³a nazwa. Powinno siê nazywac jakoœ ~turning direction
+#define POSITION_OF_MASSAGE_TIME							0		//To jest zla nazwa. Powinno byc bez PR1 gdy¿ pozycja tej informacji jest taka sama dla ka¿dego masazu
+#define POSITION_OF_MASSAGE_TURNS_DIRECTION					1		//To jest z³a nazwa. Powinno siê nazywac jakoœ ~turning direction
 #define MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1				60*30	//30minut
 
 

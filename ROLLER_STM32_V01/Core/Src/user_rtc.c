@@ -290,7 +290,7 @@ bool rtc_set(uint8_t hours, uint8_t minutes)
 	i2c_tx(time.minutes);
 	i2c_tx(time.hours);
 	i2c_stop();
-	*/
+*/
 
 
 

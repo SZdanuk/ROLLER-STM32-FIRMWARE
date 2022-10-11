@@ -38,14 +38,14 @@ uint8_t eeprom_read(uint8_t address)
  * @retval	None
  */
 
-void EEPROM_24AA16_Init()
-{
-	if (!TWI_Initialized())
-		TWI_InitStandard();
-
-	if (!MILLIS_COUNT_Initialized())
-		MILLIS_COUNT_Init();
-}
+//void EEPROM_24AA16_Init()
+//{
+//	if (!TWI_Initialized())
+//		TWI_InitStandard();
+//
+//	if (!MILLIS_COUNT_Initialized())
+//		MILLIS_COUNT_Init();
+//}
 
 /**
  * @brief	Writes one byte to the EEPROM
@@ -109,8 +109,8 @@ void EEPROM_24AA16_Init()
  * @param	None
  * @retval	None
  */
-void EEPROM_24AA16_Test()
-{
-	volatile uint8_t status = eeprom24aa16writeToAddress(30, 0xDE);
-	volatile uint8_t data = eeprom24aa16readFromAddress(30);
-}
+//void EEPROM_24AA16_Test()
+//{
+//	volatile uint8_t status = eeprom24aa16writeToAddress(30, 0xDE);
+//	volatile uint8_t data = eeprom24aa16readFromAddress(30);
+//}
