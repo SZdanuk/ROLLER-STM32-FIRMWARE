@@ -177,6 +177,9 @@ void display(disp_level_type_t trig , uint8_t digit, uint8_t value)	//Funkcja: Z
       case 'L':
       litera_L(trig.value);
       break;
+      case 'E':
+	  litera_E(trig.value);
+	  break;
       case 'b':
       litera_b(trig.value);
       break;
@@ -597,84 +600,44 @@ void litera_L(bool type)
 				else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
 }
 
-void myslnik(bool type)
+void litera_E(bool type)
 {
-	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
-				else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
-		if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
-}
-
-void gwiazdka(bool type)
-{
-	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
-	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
-	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
-	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
-}
-
-void plus(bool type)
-{
-	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
-	if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
-	if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
-	if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
-			else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
-	if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
-			else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
-}
-
-void progress_bar_1(bool type)
-{
-	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+	if(type)		HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_SET);
+				else	HAL_GPIO_WritePin(SEG_A_GPIO_Port, SEG_A_Pin, GPIO_PIN_RESET);
 		if(type)		HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_RESET);
 				else	HAL_GPIO_WritePin(SEG_B_GPIO_Port, SEG_B_Pin, GPIO_PIN_SET);
 		if(type)		HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_RESET);
 				else	HAL_GPIO_WritePin(SEG_C_GPIO_Port, SEG_C_Pin, GPIO_PIN_SET);
 		if(type)		HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_SET);
 				else	HAL_GPIO_WritePin(SEG_D_GPIO_Port, SEG_D_Pin, GPIO_PIN_RESET);
-		if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
-		if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
-				else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+		if(type)		HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_SET);
+				else	HAL_GPIO_WritePin(SEG_E_GPIO_Port, SEG_E_Pin, GPIO_PIN_RESET);
+		if(type)		HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_SET);
+				else	HAL_GPIO_WritePin(SEG_F_GPIO_Port, SEG_F_Pin, GPIO_PIN_RESET);
+		if(type)		HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_SET);
+				else	HAL_GPIO_WritePin(SEG_G_GPIO_Port, SEG_G_Pin, GPIO_PIN_RESET);
 		if(type)		HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_RESET);
 				else	HAL_GPIO_WritePin(SEG_DOT_GPIO_Port, SEG_DOT_Pin, GPIO_PIN_SET);
+}
+
+void myslnik(bool type)
+{
+	seg_G(type);
+}
+
+void gwiazdka(bool type)
+{
+	litera_o(type);
+}
+
+void plus(bool type)
+{
+	litera_o(type);
+}
+
+void progress_bar_1(bool type)
+{
+	seg_D(type); //Robie takie myki zeby pamiec zaoszczedzic
 }
 
 void progress_bar_2(bool type)
@@ -826,7 +789,7 @@ void clear(bool type)
 
 void demo()
 {
-
+#ifndef CLOCK
 	static int i;
 	static uint8_t demo_tab[DEMO_TAB_MAX] = {' ', ' ', ' ', ' ', ' ', 'S', 0, 'L', '-', 't', 'b', ' ', ' ', ' ', ' ', ' '};
 
@@ -838,13 +801,10 @@ void demo()
 		if(i >= DEMO_TAB_MAX-4)i=0;
 	}
 
-
+#endif
 }
 
 void clock()
 {
-
 	//Trzeba by przekazac strukture do funkcji ale nie mam czasu teraz kombinowac :)
-
-
 }
