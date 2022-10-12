@@ -16,8 +16,6 @@ memory with a 2-wire serial interface.
 
  entire memory 00-07FFH
 */
-
-
 #include "user_rtc.h"	//Funkcje obs³ugi eeprom s¹ w pliku z obs³ug¹ rtc (pierwotnie by³ tylko rtc).
 
 #define EEPROM_I2C_ADDRESS 0xA0	//b1010 000X	- X dla r/w
@@ -30,6 +28,8 @@ memory with a 2-wire serial interface.
 #define PR1_DIR_MEMORY_OFFSET	96
 #define PR2_DIR_MEMORY_OFFSET	128
 #define PR3_DIR_MEMORY_OFFSET	160
+
+#define MEM_MAX_SIZE 32	//Maksymalna ilosc masazy w pamieci w 1 programie
 
 #define	PR1_EXERCISE_0 0x00		//Zrobiê wiecej miejsca w pamiêci na ewentualne zmiany w przysz³oœci.
 #define	PR1_EXERCISE_1 0x01
@@ -134,12 +134,6 @@ memory with a 2-wire serial interface.
 void eeprom_write(uint8_t address, uint8_t data);
 uint8_t eeprom_read(uint8_t address);
 
-void EEPROM_24AA16_Init();
-uint8_t eeprom24aa16writeToAddress(uint16_t address, uint8_t dataByte);
-uint8_t eeprom24aa16readFromAddress(uint16_t address);
-
-void EEPROM_24AA16_Test();
-
-uint32_t _eepromLastWriteMillis;
+void write_pr1_data_to_eeprom(uint8_t data);
 
 #endif /* INC_EEPROM_H_ */

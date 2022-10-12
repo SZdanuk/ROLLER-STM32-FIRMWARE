@@ -150,6 +150,18 @@ uint16_t massage_pr3[16][2] = 				{
 											};
 
 
+
+#ifdef EEPROM_I2C
+
+uint16_t massage_pr1_from_eeprom[NUMBER_OF_EXERCISES_PR1][2];
+uint16_t massage_pr2_from_eeprom[NUMBER_OF_EXERCISES_PR3][2];
+uint16_t massage_pr3_from_eeprom[NUMBER_OF_EXERCISES_PR2][2];
+
+#endif
+
+
+
+
 #endif /* MSG_H_ */
 //OPIS
 /*

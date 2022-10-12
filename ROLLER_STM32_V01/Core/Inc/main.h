@@ -133,6 +133,8 @@ void Error_Handler(void);
 #define SEG_G_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
+#define OK 1
+#define NO 0
 
 /*
  *
@@ -191,11 +193,11 @@ void Error_Handler(void);
 /* =================================================================================================================================================================================== */
 
 
-/* Definicja obslugi eeprom (Jeszcze nie jest zaimplementowane) */
+/* Definicja obslugi eeprom EEPROM_I2C */
 
 /* EEPROM */
 
-//#define EEPROM_I2C
+#define EEPROM_I2C
 
 /* =================================================================================================================================================================================== */
 

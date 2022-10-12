@@ -204,6 +204,30 @@ int main(void)
 
 
 
+#ifdef EEPROM_I2C
+
+
+
+		/* Odczyt ustawien cwiczen z pamieci */
+
+		for(uint8_t m = 0; m < MEM_MAX_SIZE; m++)
+		{
+			 //Odczyt czasow
+			 massage_pr1_from_eeprom[m][POSITION_OF_MASSAGE_TIME] = eeprom_read(PR1_MEMORY_OFFSET + m);
+			 massage_pr2_from_eeprom[m][POSITION_OF_MASSAGE_TIME] = eeprom_read(PR2_MEMORY_OFFSET + m);
+			 massage_pr3_from_eeprom[m][POSITION_OF_MASSAGE_TIME] = eeprom_read(PR3_MEMORY_OFFSET + m);
+
+			 //Odczyt kierunku
+			 massage_pr1_from_eeprom[m][POSITION_OF_MASSAGE_TURNS_DIRECTION] = eeprom_read(PR1_MEMORY_OFFSET + m);
+			 massage_pr2_from_eeprom[m][POSITION_OF_MASSAGE_TURNS_DIRECTION] = eeprom_read(PR2_MEMORY_OFFSET + m);
+			 massage_pr3_from_eeprom[m][POSITION_OF_MASSAGE_TURNS_DIRECTION] = eeprom_read(PR3_MEMORY_OFFSET + m);
+		}
+
+
+#endif
+
+
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -504,6 +528,8 @@ int main(void)
 																									}
 
 																						 	}
+																						 	stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
+
 																						}
 																						else if(main_program == 3)
 																						{
@@ -519,6 +545,8 @@ int main(void)
 																									}
 
 																							}
+																						 	stoper = massage_pr3[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
+
 																						}
 																						 	//Wy³¹czam miganie led infry
 																						 	if(power_value > 0)led_infra_state(1);
@@ -551,6 +579,9 @@ int main(void)
 																									}
 
 																							}
+
+																						stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
+
 																						}
 																						else if(main_program == 3)
 																						{
@@ -568,6 +599,8 @@ int main(void)
 																									}
 
 																							}
+
+																							stoper = massage_pr3[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
 
 																						}
 																							//Wy³¹czam miganie led infry
@@ -782,13 +815,6 @@ int main(void)
 
 
 
-																					//todo
-																					//Tu skonczylem narazie przerabianie pr1 na pr1 i 3
-
-
-
-
-
 																			if(go_to_main_loop == true)break;
 																			}
 
@@ -799,6 +825,8 @@ int main(void)
 																			roller_driver(0, 0, 0, 'L', 0);
 
 																			HAL_TIM_Base_Stop_IT(&htim16);
+
+#ifndef EEPROM_I2C
 
 																			//Przywracanie domyslnych wartosci czasow i parametrow
 
@@ -825,6 +853,39 @@ int main(void)
 																				}
 																			}
 
+#endif
+#ifdef EEPROM_I2C
+
+																			/* Zapisywanie ustawien cwiczen do pamieci */
+
+																			//Sprawdzenie czy to co juz jest odczytane z pamieci jest tym samym co zostalo ustawione
+																			//todo
+//																			for(uint8_t mem = 0; mem < MEM_MAX_SIZE; mem++)
+//																			{
+//																				for(uint8_t k = 0; k < 2; k++)
+//																				{
+//
+//																					 //massage_pr1_from_eeprom[m][POSITION_OF_MASSAGE_TIME] = eeprom_read(PR1_MEMORY_OFFSET + m);
+//
+//																					if(massage_pr1[mem][k] != massage_pr1_from_eeprom[mem][k])
+//																					{
+//
+//																					}
+//
+//																				}
+//																			}
+
+																			//Czasy
+																			for(uint8_t mem = 0; mem < MEM_MAX_SIZE; mem++)
+																			{
+
+																				if(main_program == 1)eeprom_write((PR1_MEMORY_OFFSET + mem), massage_pr1[mem][POSITION_OF_MASSAGE_TIME]);
+																				if(main_program == 3)eeprom_write((PR3_MEMORY_OFFSET + mem), massage_pr3[mem][POSITION_OF_MASSAGE_TIME]);
+
+																			}
+
+
+#endif
 
 																			massage_program_number = 0;
 
@@ -1093,6 +1154,9 @@ int main(void)
 																							turns_choosing = false;
 																							display_timer = DISPLAY_TIMER;
 
+																					stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
+
+
 																					}
 
 
@@ -1121,6 +1185,8 @@ int main(void)
 																							infra_choosing = false;
 																							turns_choosing = false;
 																							display_timer = DISPLAY_TIMER;	//	3000 ms czasu / 5ms przerwan
+
+																					stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
 
 																					}
 
