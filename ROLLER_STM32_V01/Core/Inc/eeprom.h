@@ -22,118 +22,186 @@ memory with a 2-wire serial interface.
 
 /* === MEMORY MAP === */
 
-#define PR1_MEMORY_OFFSET	0
-#define PR2_MEMORY_OFFSET	32
-#define PR3_MEMORY_OFFSET	64
-#define PR1_DIR_MEMORY_OFFSET	96
-#define PR2_DIR_MEMORY_OFFSET	128
-#define PR3_DIR_MEMORY_OFFSET	160
+/* 10 slotów pamiêci: */
 
-#define MEM_MAX_SIZE 32	//Maksymalna ilosc masazy w pamieci w 1 programie
+/*
+ * 0 - ilosc cwiczen
+ * 1 - L/P cz.1
+ * 2 - L/P cz.2
+ * 3 - M1
+ * 4 - M2
+ * 5 - M3
+ * 6 - M4
+ * 7 - M5
+ * 8 - M6
+ * 9 - M7
+ * 10- M8
+ * 11- M9
+ * 12- M10
+ * 13- M11
+ * 14- M12
+ * 15- M13
+ * 16- M14
+ * 17- M15
+ * 18- M16
+ * 19- Miejsce backup
+ * 20- Nastêpny
+ */
 
-#define	PR1_EXERCISE_0 0x00		//Zrobiê wiecej miejsca w pamiêci na ewentualne zmiany w przysz³oœci.
-#define	PR1_EXERCISE_1 0x01
-#define	PR1_EXERCISE_2 0x02
-#define	PR1_EXERCISE_3 0x03
-#define	PR1_EXERCISE_4 0x04
-#define	PR1_EXERCISE_5 0x05
-#define	PR1_EXERCISE_6 0x06
-#define	PR1_EXERCISE_7 0x07
-#define	PR1_EXERCISE_8 0x08
-#define	PR1_EXERCISE_9 0x09
-#define	PR1_EXERCISE_10 0x0A
-#define	PR1_EXERCISE_11 0x0B
-#define	PR1_EXERCISE_12 0x0C
-#define	PR1_EXERCISE_13 0x0D
-#define	PR1_EXERCISE_14 0x0E
-#define	PR1_EXERCISE_15 0x0F
-#define	PR1_EXERCISE_16 0x10
-#define	PR1_EXERCISE_17 0x11
-#define	PR1_EXERCISE_18 0x12
-#define	PR1_EXERCISE_19 0x13
-#define	PR1_EXERCISE_20 0x14
-#define	PR1_EXERCISE_21 0x15
-#define	PR1_EXERCISE_22 0x16
-#define	PR1_EXERCISE_23 0x17
-#define	PR1_EXERCISE_24 0x18
-#define	PR1_EXERCISE_25 0x19
-#define	PR1_EXERCISE_26 0x1A
-#define	PR1_EXERCISE_27 0x1B
-#define	PR1_EXERCISE_28 0x1C
-#define	PR1_EXERCISE_29 0x1D
-#define	PR1_EXERCISE_30 0x1E
-#define	PR1_EXERCISE_31 0x1F
+#define MEM_SLOT_SIZE 20
 
-#define	PR2_EXERCISE_0 0x00
-#define	PR2_EXERCISE_1 0x01
-#define	PR2_EXERCISE_2 0x02
-#define	PR2_EXERCISE_3 0x03
-#define	PR2_EXERCISE_4 0x04
-#define	PR2_EXERCISE_5 0x05
-#define	PR2_EXERCISE_6 0x06
-#define	PR2_EXERCISE_7 0x07
-#define	PR2_EXERCISE_8 0x08
-#define	PR2_EXERCISE_9 0x09
-#define	PR2_EXERCISE_10 0x0A
-#define	PR2_EXERCISE_11 0x0B
-#define	PR2_EXERCISE_12 0x0C
-#define	PR2_EXERCISE_13 0x0D
-#define	PR2_EXERCISE_14 0x0E
-#define	PR2_EXERCISE_15 0x0F
-#define	PR2_EXERCISE_16 0x10
-#define	PR2_EXERCISE_17 0x11
-#define	PR2_EXERCISE_18 0x12
-#define	PR2_EXERCISE_19 0x13
-#define	PR2_EXERCISE_20 0x14
-#define	PR2_EXERCISE_21 0x15
-#define	PR2_EXERCISE_22 0x16
-#define	PR2_EXERCISE_23 0x17
-#define	PR2_EXERCISE_24 0x18
-#define	PR2_EXERCISE_25 0x19
-#define	PR2_EXERCISE_26 0x1A
-#define	PR2_EXERCISE_27 0x1B
-#define	PR2_EXERCISE_28 0x1C
-#define	PR2_EXERCISE_29 0x1D
-#define	PR2_EXERCISE_30 0x1E
-#define	PR2_EXERCISE_31 0x1F
+#define MEM_SLOT_1	(0*MEM_SLOT_SIZE)
+#define MEM_SLOT_2	(1*MEM_SLOT_SIZE)
+#define MEM_SLOT_3	(2*MEM_SLOT_SIZE)
+#define MEM_SLOT_4	(3*MEM_SLOT_SIZE)
+#define MEM_SLOT_5	(4*MEM_SLOT_SIZE)
+#define MEM_SLOT_6	(5*MEM_SLOT_SIZE)
+#define MEM_SLOT_7	(6*MEM_SLOT_SIZE)
+#define MEM_SLOT_8	(7*MEM_SLOT_SIZE)
+#define MEM_SLOT_9	(8*MEM_SLOT_SIZE)
+#define MEM_SLOT_10	(9*MEM_SLOT_SIZE)
 
-#define	PR3_EXERCISE_0 0x00
-#define	PR3_EXERCISE_1 0x01
-#define	PR3_EXERCISE_2 0x02
-#define	PR3_EXERCISE_3 0x03
-#define	PR3_EXERCISE_4 0x04
-#define	PR3_EXERCISE_5 0x05
-#define	PR3_EXERCISE_6 0x06
-#define	PR3_EXERCISE_7 0x07
-#define	PR3_EXERCISE_8 0x08
-#define	PR3_EXERCISE_9 0x09
-#define	PR3_EXERCISE_10 0x0A
-#define	PR3_EXERCISE_11 0x0B
-#define	PR3_EXERCISE_12 0x0C
-#define	PR3_EXERCISE_13 0x0D
-#define	PR3_EXERCISE_14 0x0E
-#define	PR3_EXERCISE_15 0x0F
-#define	PR3_EXERCISE_16 0x10
-#define	PR3_EXERCISE_17 0x11
-#define	PR3_EXERCISE_18 0x12
-#define	PR3_EXERCISE_19 0x13
-#define	PR3_EXERCISE_20 0x14
-#define	PR3_EXERCISE_21 0x15
-#define	PR3_EXERCISE_22 0x16
-#define	PR3_EXERCISE_23 0x17
-#define	PR3_EXERCISE_24 0x18
-#define	PR3_EXERCISE_25 0x19
-#define	PR3_EXERCISE_26 0x1A
-#define	PR3_EXERCISE_27 0x1B
-#define	PR3_EXERCISE_28 0x1C
-#define	PR3_EXERCISE_29 0x1D
-#define	PR3_EXERCISE_30 0x1E
-#define	PR3_EXERCISE_31 0x1F
+#define	NUMBER_OF_EXERCISES	0
+#define	DIRECTION_1			1
+#define DIRECTION_2			2
+#define	EXERCISE_1			3
+#define	EXERCISE_2			4
+#define	EXERCISE_3			5
+#define	EXERCISE_4			6
+#define	EXERCISE_5			7
+#define	EXERCISE_6			8
+#define	EXERCISE_7			9
+#define	EXERCISE_8			10
+#define	EXERCISE_9			11
+#define	EXERCISE_10			12
+#define	EXERCISE_11			13
+#define	EXERCISE_12			14
+#define	EXERCISE_13			15
+#define	EXERCISE_14			16
+#define	EXERCISE_15			17
+#define	EXERCISE_16			18
+#define	EXERCISE_BACKUP		19
 
+
+
+
+
+//Nieu¿ywane. Mia³o s³u¿yc do obslugi 3 roznych programow w pamieci, zostawiam na przyszlosc.
+
+//#define PR1_MEMORY_OFFSET	0
+//#define PR2_MEMORY_OFFSET	32
+//#define PR3_MEMORY_OFFSET	64
+//#define PR1_DIR_MEMORY_OFFSET	96
+//#define PR2_DIR_MEMORY_OFFSET	128
+//#define PR3_DIR_MEMORY_OFFSET	160
+//
+//#define MEM_MAX_SIZE 32	//Maksymalna ilosc masazy w pamieci w 1 programie
+//
+//#define	PR1_EXERCISE_0 0x00		//Zrobiê wiecej miejsca w pamiêci na ewentualne zmiany w przysz³oœci.
+//#define	PR1_EXERCISE_1 0x01
+//#define	PR1_EXERCISE_2 0x02
+//#define	PR1_EXERCISE_3 0x03
+//#define	PR1_EXERCISE_4 0x04
+//#define	PR1_EXERCISE_5 0x05
+//#define	PR1_EXERCISE_6 0x06
+//#define	PR1_EXERCISE_7 0x07
+//#define	PR1_EXERCISE_8 0x08
+//#define	PR1_EXERCISE_9 0x09
+//#define	PR1_EXERCISE_10 0x0A
+//#define	PR1_EXERCISE_11 0x0B
+//#define	PR1_EXERCISE_12 0x0C
+//#define	PR1_EXERCISE_13 0x0D
+//#define	PR1_EXERCISE_14 0x0E
+//#define	PR1_EXERCISE_15 0x0F
+//#define	PR1_EXERCISE_16 0x10
+//#define	PR1_EXERCISE_17 0x11
+//#define	PR1_EXERCISE_18 0x12
+//#define	PR1_EXERCISE_19 0x13
+//#define	PR1_EXERCISE_20 0x14
+//#define	PR1_EXERCISE_21 0x15
+//#define	PR1_EXERCISE_22 0x16
+//#define	PR1_EXERCISE_23 0x17
+//#define	PR1_EXERCISE_24 0x18
+//#define	PR1_EXERCISE_25 0x19
+//#define	PR1_EXERCISE_26 0x1A
+//#define	PR1_EXERCISE_27 0x1B
+//#define	PR1_EXERCISE_28 0x1C
+//#define	PR1_EXERCISE_29 0x1D
+//#define	PR1_EXERCISE_30 0x1E
+//#define	PR1_EXERCISE_31 0x1F
+//
+//#define	PR2_EXERCISE_0 0x00
+//#define	PR2_EXERCISE_1 0x01
+//#define	PR2_EXERCISE_2 0x02
+//#define	PR2_EXERCISE_3 0x03
+//#define	PR2_EXERCISE_4 0x04
+//#define	PR2_EXERCISE_5 0x05
+//#define	PR2_EXERCISE_6 0x06
+//#define	PR2_EXERCISE_7 0x07
+//#define	PR2_EXERCISE_8 0x08
+//#define	PR2_EXERCISE_9 0x09
+//#define	PR2_EXERCISE_10 0x0A
+//#define	PR2_EXERCISE_11 0x0B
+//#define	PR2_EXERCISE_12 0x0C
+//#define	PR2_EXERCISE_13 0x0D
+//#define	PR2_EXERCISE_14 0x0E
+//#define	PR2_EXERCISE_15 0x0F
+//#define	PR2_EXERCISE_16 0x10
+//#define	PR2_EXERCISE_17 0x11
+//#define	PR2_EXERCISE_18 0x12
+//#define	PR2_EXERCISE_19 0x13
+//#define	PR2_EXERCISE_20 0x14
+//#define	PR2_EXERCISE_21 0x15
+//#define	PR2_EXERCISE_22 0x16
+//#define	PR2_EXERCISE_23 0x17
+//#define	PR2_EXERCISE_24 0x18
+//#define	PR2_EXERCISE_25 0x19
+//#define	PR2_EXERCISE_26 0x1A
+//#define	PR2_EXERCISE_27 0x1B
+//#define	PR2_EXERCISE_28 0x1C
+//#define	PR2_EXERCISE_29 0x1D
+//#define	PR2_EXERCISE_30 0x1E
+//#define	PR2_EXERCISE_31 0x1F
+//
+//#define	PR3_EXERCISE_0 0x00
+//#define	PR3_EXERCISE_1 0x01
+//#define	PR3_EXERCISE_2 0x02
+//#define	PR3_EXERCISE_3 0x03
+//#define	PR3_EXERCISE_4 0x04
+//#define	PR3_EXERCISE_5 0x05
+//#define	PR3_EXERCISE_6 0x06
+//#define	PR3_EXERCISE_7 0x07
+//#define	PR3_EXERCISE_8 0x08
+//#define	PR3_EXERCISE_9 0x09
+//#define	PR3_EXERCISE_10 0x0A
+//#define	PR3_EXERCISE_11 0x0B
+//#define	PR3_EXERCISE_12 0x0C
+//#define	PR3_EXERCISE_13 0x0D
+//#define	PR3_EXERCISE_14 0x0E
+//#define	PR3_EXERCISE_15 0x0F
+//#define	PR3_EXERCISE_16 0x10
+//#define	PR3_EXERCISE_17 0x11
+//#define	PR3_EXERCISE_18 0x12
+//#define	PR3_EXERCISE_19 0x13
+//#define	PR3_EXERCISE_20 0x14
+//#define	PR3_EXERCISE_21 0x15
+//#define	PR3_EXERCISE_22 0x16
+//#define	PR3_EXERCISE_23 0x17
+//#define	PR3_EXERCISE_24 0x18
+//#define	PR3_EXERCISE_25 0x19
+//#define	PR3_EXERCISE_26 0x1A
+//#define	PR3_EXERCISE_27 0x1B
+//#define	PR3_EXERCISE_28 0x1C
+//#define	PR3_EXERCISE_29 0x1D
+//#define	PR3_EXERCISE_30 0x1E
+//#define	PR3_EXERCISE_31 0x1F
+
+/* MEMORY MAP END */
 
 void eeprom_write(uint8_t address, uint8_t data);
 uint8_t eeprom_read(uint8_t address);
 
-void write_pr1_data_to_eeprom(uint8_t data);
+//void write_pr1_data_to_eeprom(uint8_t data);
+void write_to_memory_slot(uint8_t, uint16_t *, uint8_t);
 
 #endif /* INC_EEPROM_H_ */

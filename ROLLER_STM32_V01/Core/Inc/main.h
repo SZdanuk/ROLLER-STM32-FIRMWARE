@@ -262,7 +262,7 @@ bool machine_stop;
 
 uint8_t power_value;
 uint8_t collagen_value;
-uint8_t turns_value;
+uint8_t drum_speed_value;
 uint8_t massage_program_number;
 
 //RTC

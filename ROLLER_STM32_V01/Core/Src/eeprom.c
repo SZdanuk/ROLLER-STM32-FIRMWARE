@@ -46,4 +46,20 @@ uint8_t eeprom_read(uint8_t address)
 //
 //}
 
+//Zapisz do pamiêci aktualne ustawienia masazu w slocie nr x:
+
+void write_to_memory_slot(uint8_t number_of_exercises, uint16_t * data, uint8_t slot)
+{
+	//todo zapis ilosci cwiczen
+	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES),/*tu dane*/0);
+
+	//todo zapis kierunkow L/P w formie 0 - > L, 1 - > P
+	eeprom_write(((slot*MEM_SLOT_SIZE)+DIRECTION_1),/*tu dane*/0);
+	eeprom_write(((slot*MEM_SLOT_SIZE)+DIRECTION_2),/*tu dane*/0);
+
+	//todo zapis cwiczen
+	for(uint8_t i = EXERCISE_1; i <= EXERCISE_16; i++)eeprom_write(((slot*MEM_SLOT_SIZE)+(i)),/*tu dane*/0);
+
+}
+
 
