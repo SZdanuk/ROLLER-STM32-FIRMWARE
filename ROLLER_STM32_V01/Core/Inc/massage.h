@@ -28,8 +28,9 @@
 #define NUMBER_OF_EXERCISES_PR1								16
 #define NUMBER_OF_EXERCISES_PR2								16
 #define NUMBER_OF_EXERCISES_PR3								16
-#define POSITION_OF_MASSAGE_TIME							0		//To jest zla nazwa. Powinno byc bez PR1 gdy¿ pozycja tej informacji jest taka sama dla ka¿dego masazu
-#define POSITION_OF_MASSAGE_TURNS_DIRECTION					1		//To jest z³a nazwa. Powinno siê nazywac jakoœ ~turning direction
+#define NUMBER_OF_EXERCISES_GENERIC							16
+#define POSITION_OF_MASSAGE_TIME							0
+#define POSITION_OF_MASSAGE_TURNING_DIRECTION				1
 #define MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1				60*30	//30minut
 
 
@@ -153,9 +154,9 @@ uint16_t massage_pr2[16][2] = 				{
 
 #ifdef EEPROM_I2C
 
-uint16_t massage_pr1_from_eeprom[NUMBER_OF_EXERCISES_PR1][2];
-uint16_t massage_pr2_from_eeprom[NUMBER_OF_EXERCISES_PR3][2];
-uint16_t massage_pr3_from_eeprom[NUMBER_OF_EXERCISES_PR2][2];
+//uint16_t massage_pr1_from_eeprom[NUMBER_OF_EXERCISES_PR1][2];
+//uint16_t massage_pr2_from_eeprom[NUMBER_OF_EXERCISES_PR3][2];
+uint16_t massage_pr3_from_eeprom[NUMBER_OF_EXERCISES_PR3][2];
 
 #endif
 
