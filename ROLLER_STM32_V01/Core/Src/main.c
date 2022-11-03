@@ -182,6 +182,65 @@ int main(void)
 
 
 	/* DEVELOPMENT AREA */
+
+//L - 76, P - 80
+  uint16_t example[16][2] = 	{   {(30)/1, 'L'},
+		  	  	  	  	  	  	  	{(90)/1, 'L'},
+									{(80)/1, 'P'},
+									{(201)/1, 'P'},
+									{(160)/1, 'L'},
+									{(80)/1, 'L'},
+									{(40)/1, 'P'},
+									{(340)/1, 'L'},
+									{(0)/1, 'P'},
+									{(44)/1, 'P'},
+									{(43)/1, 'L'},
+									{(32)/1, 'P'},
+									{(122)/1, 'P'},
+									{(111)/1, 'L'},
+									{(150)/1, 'P'},
+									{(360)/1, 'L'},
+  											};
+  /*
+   * 0 1		i=1
+   * 2 3			2
+   * 4 5			3
+   * 6 7			4
+   * 8 9			5
+   *
+   */
+
+
+
+write_to_memory_slot(16, example, 3);
+
+//uint16_t tab[4] = {0xDE, 0xAD, 0xBE, 0xEF};
+
+uint16_t temp;
+int it = 0;
+
+while(1)
+	{
+
+	//temp = (uint8_t)tab;
+
+	//temp = eeprom_read(MEM_SLOT_4 + it);	//todo ogarnac sloty
+
+	//temp = (uint32_t)*(example + it);
+	temp = *((* example)+it);
+
+	put_on_display(' ',' ',0,it/10,it%10);
+	HAL_Delay(1000);
+	put_on_display(temp/1000, (temp/100)%10 ,0 ,((temp/10)%10) ,temp%10);
+	HAL_Delay(2000);
+
+	it++;
+
+	}
+
+
+
+
 //	uint8_t wartosc = 0;
 //	uint8_t iterator = 15;
 //

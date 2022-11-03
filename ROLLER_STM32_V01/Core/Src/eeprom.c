@@ -48,7 +48,7 @@ uint8_t eeprom_read(uint8_t address)
 
 //Zapisz do pamiêci aktualne ustawienia masazu w slocie nr x:
 
-void write_to_memory_slot(uint8_t number_of_exercises, uint16_t exercises[16][2], uint8_t slot)	// <- 2 argument to powinno byc jakies typedef
+void write_to_memory_slot(uint8_t number_of_exercises, uint16_t * exercises, uint8_t slot)
 {
 
 	uint8_t directions = 0;
@@ -61,7 +61,7 @@ void write_to_memory_slot(uint8_t number_of_exercises, uint16_t exercises[16][2]
 	for(uint8_t i = 0; i < 16; i++)
 	{
 
-		if((exercises[i][0] == 'L'))	//zmienic w calym projekcie nazwe na exercises? W sumie czemu nie. Wygl¹da lepiej.
+		if((exercises == 'L'))	//zmienic w calym projekcie nazwe na exercises? W sumie czemu nie. Wygl¹da lepiej.
 		{
 
 			directions &= ~(1<<(i%8));
@@ -77,8 +77,15 @@ void write_to_memory_slot(uint8_t number_of_exercises, uint16_t exercises[16][2]
 
 
 	//todo zapis cwiczen
-	for(uint8_t i = 0; i < 16; i++)eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i),exercises[i][1]);
+	for(uint8_t i = 0; i < 16; i++)
+	{
+
+	eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), *((* exercises)+i));
+	}
 
 }
 
-
+//uint16_t read_from_memory_slot(uint8_t slot)
+//{
+//
+//}
