@@ -203,6 +203,10 @@ void eeprom_write(uint8_t address, uint8_t data);
 uint8_t eeprom_read(uint8_t address);
 
 //void write_pr1_data_to_eeprom(uint8_t data);
-void write_to_memory_slot(uint8_t number_of_exercises, uint16_t data[16][2], uint8_t slot);
+
+
+void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint8_t slot);
+void eeprom_page_write(uint8_t address, uint8_t * data, uint8_t size);
+uint8_t read_from_memory_slot(uint8_t *, uint8_t);
 
 #endif /* INC_EEPROM_H_ */

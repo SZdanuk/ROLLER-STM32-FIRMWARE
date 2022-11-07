@@ -184,14 +184,14 @@ int main(void)
 	/* DEVELOPMENT AREA */
 
 //L - 76, P - 80
-  uint16_t example[16][2] = 	{   {(30)/1, 'L'},
+  uint8_t example[16][2] = 	{  		{(30)/1, 'L'},
 		  	  	  	  	  	  	  	{(90)/1, 'L'},
 									{(80)/1, 'P'},
 									{(201)/1, 'P'},
 									{(160)/1, 'L'},
 									{(80)/1, 'L'},
 									{(40)/1, 'P'},
-									{(340)/1, 'L'},
+									{(34)/1, 'L'},
 									{(0)/1, 'P'},
 									{(44)/1, 'P'},
 									{(43)/1, 'L'},
@@ -199,8 +199,46 @@ int main(void)
 									{(122)/1, 'P'},
 									{(111)/1, 'L'},
 									{(150)/1, 'P'},
-									{(360)/1, 'L'},
+									{(36)/1, 'L'},
   											};
+
+  uint8_t example2[16][2] = 	{   {(11)/1, 'P'},
+		  	  	  	  	  	  	  	{(12)/1, 'P'},
+									{(13)/1, 'P'},
+									{(111)/1, 'P'},
+									{(60)/1, 'L'},
+									{(0)/1, 'L'},
+									{(40)/1, 'P'},
+									{(30)/1, 'L'},
+									{(0)/1, 'P'},
+									{(44)/1, 'P'},
+									{(43)/1, 'L'},
+									{(2)/1, 'P'},
+									{(22)/1, 'P'},
+									{(11)/1, 'L'},
+									{(50)/1, 'P'},
+									{(60)/1, 'L'},
+  											};
+
+  uint8_t example3[16][2] = 	{   {(1)/1, 'P'},
+		  	  	  	  	  	  	  	{(2)/1, 'P'},
+									{(3)/1, 'P'},
+									{(11)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(4)/1, 'P'},
+									{(3)/1, 'P'},
+									{(7)/1, 'P'},
+									{(2)/1, 'P'},
+									{(1)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+  											};
+
+  uint8_t empty[16][2];
   /*
    * 0 1		i=1
    * 2 3			2
@@ -210,29 +248,73 @@ int main(void)
    *
    */
 
+  uint8_t memory_map[255];
 
+  uint8_t table[20] = {7, 3, 2, 1, 2, 1, 3, 7, 99, 111, 222, 255, 254, 234, 0, 0, 0, 0, 0, 1};
+ // eeprom_write((uint8_t)0, (uint8_t)17);
 
-write_to_memory_slot(16, example, 3);
+ // eeprom_page_write(0, table, sizeof(table));
+
 
 //uint16_t tab[4] = {0xDE, 0xAD, 0xBE, 0xEF};
 
-uint16_t temp;
+uint8_t temp;
 int it = 0;
 
 while(1)
 	{
+
+
+	write_to_memory_slot(16, *example3, 2);
+	//HAL_Delay(400);
+
+	//temp = eeprom_read(63 + it);
+
+	for(int ij = 0; ij < (256); ij++)
+	{
+		memory_map[ij] = eeprom_read((uint8_t)ij);
+	}
+
+	//temp = read_from_memory_slot(*empty, 3);
+	//temp = eeprom_read(63+it);
+
+
+
+	empty[0][0] = eeprom_read(63);
+	empty[1][0] = eeprom_read(64);
+	empty[2][0] = eeprom_read(65);
+	empty[3][0] = eeprom_read(66);
+	empty[4][0] = eeprom_read(67);
+	empty[5][0] = eeprom_read(68);
+	empty[6][0] = eeprom_read(69);
+	empty[7][0] = eeprom_read(70);
+	empty[8][0] = eeprom_read(71);
+	empty[9][0] = eeprom_read(72);
+	empty[10][0] = eeprom_read(73);
+	empty[11][0] = eeprom_read(74);
+	empty[12][0] = eeprom_read(75);
+	empty[13][0] = eeprom_read(76);
+	empty[14][0] = eeprom_read(77);
+	empty[15][0] = eeprom_read(78);
+
 
 	//temp = (uint8_t)tab;
 
 	//temp = eeprom_read(MEM_SLOT_4 + it);	//todo ogarnac sloty
 
 	//temp = (uint32_t)*(example + it);
-	temp = *((* example)+it);
+	//temp = *((* example)+it);
+
+	temp = empty[it][0];
 
 	put_on_display(' ',' ',0,it/10,it%10);
-	HAL_Delay(1000);
+	HAL_Delay(400);
+	//BUZZER_100ms;
 	put_on_display(temp/1000, (temp/100)%10 ,0 ,((temp/10)%10) ,temp%10);
-	HAL_Delay(2000);
+	HAL_Delay(400);
+
+	//dev
+	HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_13);
 
 	it++;
 
