@@ -17,7 +17,7 @@ memory with a 2-wire serial interface.
  entire memory 00-07FFH
 */
 #include "user_rtc.h"	//Funkcje obs³ugi eeprom s¹ w pliku z obs³ug¹ rtc (pierwotnie by³ tylko rtc).
-
+#include "main.h"
 
 #define EEPROM_I2C_ADDRESS 0xA0	//b1010 000X	- X dla r/w
 
@@ -201,12 +201,10 @@ memory with a 2-wire serial interface.
 
 void eeprom_write(uint8_t address, uint8_t data);
 uint8_t eeprom_read(uint8_t address);
-
-//void write_pr1_data_to_eeprom(uint8_t data);
-
-
 void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint8_t slot);
-void eeprom_page_write(uint8_t address, uint8_t * data, uint8_t size);
 uint8_t read_from_memory_slot(uint8_t *, uint8_t);
+
+//uint8_t eeprom_err_flag = 0;
+void set_memory();
 
 #endif /* INC_EEPROM_H_ */

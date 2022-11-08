@@ -103,6 +103,9 @@ void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kieru
 
 }
 
+
+/* Wy³¹czenie przez przytrzymanie on/off na 3 sekundy zaimplementowane w przerwaniu */
+
 void pause_and_on_off()
 {
 

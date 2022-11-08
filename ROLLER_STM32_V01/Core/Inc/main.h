@@ -223,6 +223,7 @@ void Error_Handler(void);
 
 //volatile wszêdzie dodac
 
+#define MEM_SLOT_MAX 10
 
 //Flaga globalna do obslugi errora z zapisu EEPROM:
 //uint8_t eeprom_err_flag = 0;
@@ -234,7 +235,6 @@ void Error_Handler(void);
 //Global vars to handle display
 
 #define DISPLAY_TIMER (3000/5)	//Definicja czasu obs³ugi przycisku przez wyœwietlacz. Np. naciskamy na infrê w trakcie masa¿u i informacje widzimy przez 3 sekundy (3000ms na przerwanie co 5ms).
-
 
 uint8_t disp_0;
 uint8_t disp_1;

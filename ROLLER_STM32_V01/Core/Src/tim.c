@@ -207,6 +207,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 #endif
 			/* Universal timer handler */
 
+
+			//Obs³uga wy³aczenia po 3 sekundach przytrzymania przycisku on/off
 			if(BUTTON_CHECK_ON_OFF == PRESSED)
 			{
 

@@ -53,6 +53,7 @@ void szesc(bool);
 void siedem(bool);
 void osiem(bool);
 void dziewiec(bool);
+void litera_C(bool);
 void litera_t(bool);
 void litera_o(bool);
 void litera_O(bool);
