@@ -155,7 +155,11 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 					if( ( (buzzer_timer * 5)/100 % 2 ) == 0)	// Pomno¿one przez 5 bo co tyle ms wystêpuje przerwanie
 					{
 
+							#ifdef BUZZER_ON
 							BUZZ_ON;	//Po podzieleniu uzyskujemy dzia³anie buzzera co 100ms z 100ms przerwy :)
+							#endif
+							__asm("NOP");
+
 
 					}
 					else

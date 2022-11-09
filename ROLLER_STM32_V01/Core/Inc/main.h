@@ -170,7 +170,7 @@ void Error_Handler(void);
 
 /* Je¿eli zdefiniujemy INFRA_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji infry */
 
-#define INFRA_DISPLAY_PROGRESS_BAR
+//#define INFRA_DISPLAY_PROGRESS_BAR
 
 /* =================================================================================================================================================================================== */
 
@@ -179,7 +179,7 @@ void Error_Handler(void);
 
 /* Je¿eli zdefiniujemy ROTATION_SPEED_DISPLAY_PROGRESS_BAR to bêdzie nam pokazywac "pasek postêpu" na 1 pozycji wyœwietlacza podczas regulacji predkosci */
 
-#define ROTATION_SPEED_DISPLAY_PROGRESS_BAR
+//#define ROTATION_SPEED_DISPLAY_PROGRESS_BAR
 
 /* =================================================================================================================================================================================== */
 
@@ -197,9 +197,29 @@ void Error_Handler(void);
 
 /* EEPROM */
 
+//Ten kod chyba nie da rady bez eeprom ;)
 #define EEPROM_I2C
 
 /* =================================================================================================================================================================================== */
+
+
+/* BUZZER ON */
+
+/* Uruchomienie buzzera. Mo¿na to wy³¹czyc np. w trakcie developmentu */
+
+//#define BUZZER_ON
+
+/* =================================================================================================================================================================================== */
+
+
+/* EEPROM RESET */
+
+/* Wgrywanie do pamieci wartosci domyslnych */
+
+//#define EEPROM_RESET
+
+/* =================================================================================================================================================================================== */
+
 
 
 /*
