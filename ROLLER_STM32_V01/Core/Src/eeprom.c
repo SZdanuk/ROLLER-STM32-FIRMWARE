@@ -119,6 +119,8 @@ uint8_t read_from_memory_slot(uint8_t * bufor, uint8_t slot)
 	//Odczyt ilosci cwiczen
 	number_of_exercises = eeprom_read(slot*MEM_SLOT_SIZE);
 
+
+
 	//Odczyt czasów
 	for(int i = 0; i < 16; i++)
 	{
@@ -173,6 +175,7 @@ void set_memory(void)
 	bool time_selection = false;
 	bool go_to_begin = false;
 	uint8_t massage_number = 1;
+	uint8_t massage_iterator = 0;
 
 	//Tutaj mam zapisany czas w minutach (inaczej ni¿ w definicjach w main).
 	uint8_t massage_template[16][2] = 				{
@@ -230,6 +233,8 @@ void set_memory(void)
 		if(on_off_button_state() == true)
 		{
 
+			read_from_memory_slot(*massage_template, memory_slot);	//Odczyt z eeprom do dalszej obslugi
+
 			while(1)
 			{
 
@@ -255,9 +260,9 @@ void set_memory(void)
 						else
 						{
 							//Wysw. czas
-							if(dir_selection == false)	put_on_display(       (   (massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME]/10)   ?   (massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME]/10)   :   't'   )        , (   (massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME] >= 1)   ?   (massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME]%10)   :   ' '   )    ,        /*( (massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME] >= 1 ) ? 1 : 0 )*/ 1         , /*massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME]/10*/ 0 , /* massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME]%10*/ 0);
+							if(dir_selection == false)	put_on_display(       (   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10)   ?   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10)   :   't'   )        , (   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] >= 1)   ?   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]%10)   :   ' '   )    ,        /*( (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] >= 1 ) ? 1 : 0 )*/ 1         , /*massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10*/ 0 , /* massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]%10*/ 0);
 							//Wysw. kierunek
-							else put_on_display(' ', ' ', 0, ' ', massage_template[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+							else put_on_display(' ', ' ', 0, ' ', massage_template[massage_iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
 
 						}
 
@@ -266,7 +271,7 @@ void set_memory(void)
 						if(up_button_state() == true)
 						{
 
-								massage_template[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]	=	'L';
+								massage_template[massage_iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION]	=	'L';
 								display_timer = DISPLAY_TIMER;
 								dir_selection = true;
 								time_selection = false;
@@ -277,7 +282,7 @@ void set_memory(void)
 						if(down_button_state() == true)
 						{
 
-								massage_template[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]	=	'P';
+								massage_template[massage_iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION]	=	'P';
 								display_timer = DISPLAY_TIMER;
 								dir_selection = true;
 								time_selection = false;
@@ -290,7 +295,7 @@ void set_memory(void)
 						if((plus_button_state() == true))
 						{
 
-								if( ( massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME] < (MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1/60) ) )massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME] += 1;
+								if( ( massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] < (MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1/60) ) )massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] += 1;
 
 								display_timer = DISPLAY_TIMER;
 								time_selection = true;
@@ -301,7 +306,7 @@ void set_memory(void)
 						if((minus_button_state() == true))
 						{
 
-								if( massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME] > 1)massage_template[massage_program_number][POSITION_OF_MASSAGE_TIME] -= 1;
+								if( massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] > 1)massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] -= 1;
 
 								display_timer = DISPLAY_TIMER;
 								time_selection = true;
@@ -323,6 +328,7 @@ void set_memory(void)
 								//Reset
 								exercises = 1;
 								massage_number = 1;
+								massage_iterator = 0;	//Tych wartosci chyba nie trzeba resetowac bo s¹ inicjowane na poczatku funkcji?
 								go_to_begin = true;
 								//RESET_TIMEOUT;
 								break;
@@ -330,6 +336,7 @@ void set_memory(void)
 							}
 
 							massage_number++;
+							massage_iterator++;
 
 
 
