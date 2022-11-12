@@ -207,7 +207,7 @@ void Error_Handler(void);
 
 /* Uruchomienie buzzera. Mo¿na to wy³¹czyc np. w trakcie developmentu */
 
-//#define BUZZER_ON
+#define BUZZER_ON
 
 /* =================================================================================================================================================================================== */
 
