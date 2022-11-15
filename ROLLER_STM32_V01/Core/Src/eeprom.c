@@ -81,7 +81,7 @@ void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint
 	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES),number_of_exercises);
 
 	//0 - > L, 1 - > P
-	for(uint8_t i = 0; i < 16; i++)
+	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
 	{
 
 		if(*((exercises) + ((i*2)+1)) == 'L')	//zmienic w calym projekcie nazwe na exercises? W sumie czemu nie. Wygl¹da lepiej.
@@ -233,7 +233,7 @@ void set_memory(void)
 		if(on_off_button_state() == true)
 		{
 
-			read_from_memory_slot(*massage_template, memory_slot);	//Odczyt z eeprom do dalszej obslugi
+			//read_from_memory_slot(*massage_template, memory_slot);	//Odczyt z eeprom do dalszej obslugi
 
 			while(1)
 			{
