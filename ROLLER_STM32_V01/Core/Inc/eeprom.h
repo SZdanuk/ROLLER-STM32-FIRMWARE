@@ -199,8 +199,8 @@ memory with a 2-wire serial interface.
 
 /* MEMORY MAP END */
 
-void eeprom_write(uint8_t address, uint8_t data);
-uint8_t eeprom_read(uint8_t address);
+void eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data);
+uint8_t eeprom_read(uint8_t address, uint8_t memory_block);
 void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint8_t slot);
 uint8_t read_from_memory_slot(uint8_t *, uint8_t);
 

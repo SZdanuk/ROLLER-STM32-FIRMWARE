@@ -7,20 +7,20 @@
 #include "massage.h"
 
 
-void eeprom_write(uint8_t address, uint8_t data)
+void eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data)
 {
 	uint8_t timeout = 0xff; //max
 
 	//5.0 ACKNOWLEDGE POLLING (datasheet):
 			i2c_start();
-			i2c_tx(EEPROM_I2C_ADDRESS+0);
+			i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0);
 			i2c_stop();
 			do
 			{
 			i2c_start();
 			timeout--;
 			}
-			while((i2c_tx(EEPROM_I2C_ADDRESS+0) == 1) && timeout > 0);
+			while((i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0) == 1) && timeout > 0);
 
 
 
@@ -36,7 +36,7 @@ void eeprom_write(uint8_t address, uint8_t data)
 
 
 
-uint8_t eeprom_read(uint8_t address)
+uint8_t eeprom_read(uint8_t address, uint8_t memory_block)
 {
 
 
@@ -46,20 +46,20 @@ uint8_t eeprom_read(uint8_t address)
 
 	//5.0 ACKNOWLEDGE POLLING (datasheet):
 		i2c_start();
-		i2c_tx(EEPROM_I2C_ADDRESS+0);
+		i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0);
 		i2c_stop();
 		do
 		{
 		i2c_start();
 		timeout--;
 		}
-		while((i2c_tx(EEPROM_I2C_ADDRESS+0) == 1) && timeout > 0);
+		while((i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0) == 1) && timeout > 0);
 
 //	i2c_start();
 //	i2c_tx(EEPROM_I2C_ADDRESS+0);
 	i2c_tx(address);
 	i2c_start();
-	i2c_tx(EEPROM_I2C_ADDRESS+1);
+	i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+1);
 	data = i2c_rx(0);
 	i2c_stop();
 	HAL_Delay(2);	//Jak doda³em delay'e to zaczê³o dzia³ac poprawnie
@@ -76,9 +76,10 @@ void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint
 {
 
 	uint8_t directions = 0;
+	uint8_t memory_block = 0;
 
 	//Zapis ilosci cwiczen
-	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES),number_of_exercises);
+	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES), memory_block, number_of_exercises);
 
 	//0 - > L, 1 - > P
 	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
@@ -94,7 +95,7 @@ void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint
 			directions |= (1<<(i%8));
 		}
 
-		if(i == 7 || i ==15)eeprom_write(((slot*MEM_SLOT_SIZE)+DIRECTION_1+(i/8)), directions);
+		if(i == 7 || i ==15)eeprom_write(((slot*MEM_SLOT_SIZE)+DIRECTION_1+(i/8)), memory_block, directions);
 
 	}
 
@@ -103,7 +104,7 @@ void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint
 	for(uint8_t i = 0; i < 16; i++)
 	{
 
-	eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), *((exercises) + i*2));
+	eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), memory_block, *((exercises) + i*2));
 	}
 
 }
@@ -114,10 +115,11 @@ uint8_t read_from_memory_slot(uint8_t * bufor, uint8_t slot)
 
 	uint8_t number_of_exercises;
 	uint8_t temp;
+	uint8_t memory_block = 0;
 
 
 	//Odczyt ilosci cwiczen
-	number_of_exercises = eeprom_read(slot*MEM_SLOT_SIZE);
+	number_of_exercises = eeprom_read(slot*MEM_SLOT_SIZE, memory_block);
 
 
 
@@ -125,13 +127,13 @@ uint8_t read_from_memory_slot(uint8_t * bufor, uint8_t slot)
 	for(int i = 0; i < 16; i++)
 	{
 
-		*((bufor) + (i*2))	=	eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i);
+		*((bufor) + (i*2))	=	eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i, memory_block);
 
 	}
 
 	//Odczyt kierunków
 
-	temp = eeprom_read((slot*MEM_SLOT_SIZE) + DIRECTION_1);
+	temp = eeprom_read((slot*MEM_SLOT_SIZE) + DIRECTION_1, memory_block);
 
 	for(int i = 0; i < 8; i++)
 	{
@@ -147,7 +149,7 @@ uint8_t read_from_memory_slot(uint8_t * bufor, uint8_t slot)
 
 	}
 
-	temp = eeprom_read((slot*MEM_SLOT_SIZE) + DIRECTION_2);
+	temp = eeprom_read((slot*MEM_SLOT_SIZE) + DIRECTION_2, memory_block);
 
 	for(int i = 0; i < 8; i++)
 	{
@@ -260,7 +262,7 @@ void set_memory(void)
 						else
 						{
 							//Wysw. czas
-							if(dir_selection == false)	put_on_display(       (   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10)   ?   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10)   :   't'   )        , (   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] >= 1)   ?   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]%10)   :   ' '   )    ,        /*( (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] >= 1 ) ? 1 : 0 )*/ 1         , /*massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10*/ 0 , /* massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]%10*/ 0);
+							if(dir_selection == false	&&	time_selection == true)	put_on_display(       (   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10)   ?   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10)   :   't'   )        , (   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] >= 1)   ?   (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]%10)   :   ' '   )    ,        /*( (massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME] >= 1 ) ? 1 : 0 )*/ 1         , /*massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]/10*/ 0 , /* massage_template[massage_iterator][POSITION_OF_MASSAGE_TIME]%10*/ 0);
 							//Wysw. kierunek
 							else put_on_display(' ', ' ', 0, ' ', massage_template[massage_iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
 
