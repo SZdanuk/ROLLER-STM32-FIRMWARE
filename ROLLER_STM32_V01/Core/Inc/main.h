@@ -236,6 +236,10 @@ void Error_Handler(void);
  *
  */
 
+//Ile programow?
+#define NUMBER_OF_PROGRAMS 5
+
+
 //Obsluga przez display handler
 #define BUZZ_ON		HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 1);
 #define BUZZ_OFF 	HAL_GPIO_WritePin(BUZZ_GPIO_Port, BUZZ_Pin, 0);

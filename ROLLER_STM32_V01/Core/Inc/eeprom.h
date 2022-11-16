@@ -63,27 +63,35 @@ memory with a 2-wire serial interface.
 #define MEM_SLOT_10	(9*MEM_SLOT_SIZE)
 
 #define	NUMBER_OF_EXERCISES	0
-#define	DIRECTION_1			1
-#define DIRECTION_2			2
-#define	EXERCISE_1			3
-#define	EXERCISE_2			4
-#define	EXERCISE_3			5
-#define	EXERCISE_4			6
-#define	EXERCISE_5			7
-#define	EXERCISE_6			8
-#define	EXERCISE_7			9
-#define	EXERCISE_8			10
-#define	EXERCISE_9			11
-#define	EXERCISE_10			12
-#define	EXERCISE_11			13
-#define	EXERCISE_12			14
-#define	EXERCISE_13			15
-#define	EXERCISE_14			16
-#define	EXERCISE_15			17
-#define	EXERCISE_16			18
-#define	EXERCISE_BACKUP		19
+#define	EXERCISE_1			1
+#define	EXERCISE_2			2
+#define	EXERCISE_3			3
+#define	EXERCISE_4			4
+#define	EXERCISE_5			5
+#define	EXERCISE_6			6
+#define	EXERCISE_7			7
+#define	EXERCISE_8			8
+#define	EXERCISE_9			9
+#define	EXERCISE_10			10
+#define	EXERCISE_11			11
+#define	EXERCISE_12			12
+#define	EXERCISE_13			13
+#define	EXERCISE_14			14
+#define	EXERCISE_15			15
+#define	EXERCISE_16			16
+#define	EXERCISE_17			17
+#define	EXERCISE_18			18
+#define	EXERCISE_19			19
+#define	EXERCISE_20			20
+#define	EXERCISE_21			21
+#define	EXERCISE_22			22
+#define	EXERCISE_23			23
+#define	EXERCISE_BACKUP		24
 
 
+#define TIME_MEMBLOCK		0// czasy	(times)
+#define DIRS_MEMBLOCK		1// kierunki (directions)
+#define ERRS_MEMBLOCK		6// b³êdy	(errors)
 
 
 

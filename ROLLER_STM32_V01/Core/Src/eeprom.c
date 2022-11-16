@@ -75,37 +75,41 @@ uint8_t eeprom_read(uint8_t address, uint8_t memory_block)
 void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint8_t slot)
 {
 
-	uint8_t directions = 0;
-	uint8_t memory_block = 0;
-
 	//Zapis ilosci cwiczen
-	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES), memory_block, number_of_exercises);
+	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES), TIME_MEMBLOCK, number_of_exercises);
 
-	//0 - > L, 1 - > P
-	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
-	{
 
-		if(*((exercises) + ((i*2)+1)) == 'L')	//zmienic w calym projekcie nazwe na exercises? W sumie czemu nie. Wygl¹da lepiej.
-		{
+	//Zapis kierunkow
+	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++){
 
-			directions &= ~(1<<(i%8));
-		}
-		else
-		{
-			directions |= (1<<(i%8));
-		}
-
-		if(i == 7 || i ==15)eeprom_write(((slot*MEM_SLOT_SIZE)+DIRECTION_1+(i/8)), memory_block, directions);
-
+	eeprom_write(((slot*MEM_SLOT_SIZE)+i), DIRS_MEMBLOCK, *((exercises) + ((i*2)+1)));
 	}
-
 
 	//Zapis cwiczen
-	for(uint8_t i = 0; i < 16; i++)
-	{
+	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++){
 
-	eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), memory_block, *((exercises) + i*2));
+	eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), TIME_MEMBLOCK, *((exercises) + i*2));
 	}
+
+
+	//Zapis kierunkow na bitach, nieuzywane teraz.0
+//	//0 - > L, 1 - > P
+//	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
+//	{
+//
+//		if(*((exercises) + ((i*2)+1)) == 'L')	//zmienic w calym projekcie nazwe na exercises? W sumie czemu nie. Wygl¹da lepiej.
+//		{
+//
+//			directions &= ~(1<<(i%8));
+//		}
+//		else
+//		{
+//			directions |= (1<<(i%8));
+//		}
+//
+//		if(i == 7 || i ==15)eeprom_write(((slot*MEM_SLOT_SIZE)+DIRECTION_1+(i/8)), memory_block, directions);
+//
+//	}
 
 }
 
@@ -114,56 +118,30 @@ uint8_t read_from_memory_slot(uint8_t * bufor, uint8_t slot)
 {
 
 	uint8_t number_of_exercises;
-	uint8_t temp;
-	uint8_t memory_block = 0;
 
 
 	//Odczyt ilosci cwiczen
-	number_of_exercises = eeprom_read(slot*MEM_SLOT_SIZE, memory_block);
+	number_of_exercises = eeprom_read(slot*MEM_SLOT_SIZE, TIME_MEMBLOCK);
 
 
 
 	//Odczyt czasów
-	for(int i = 0; i < 16; i++)
+	for(int i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
 	{
 
-		*((bufor) + (i*2))	=	eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i, memory_block);
+		*((bufor) + (i*2))	=	eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i, TIME_MEMBLOCK);
 
 	}
 
 	//Odczyt kierunków
 
-	temp = eeprom_read((slot*MEM_SLOT_SIZE) + DIRECTION_1, memory_block);
-
-	for(int i = 0; i < 8; i++)
+	for(int i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
 	{
 
-		if(temp & (1<<i))
-		{
-			*((bufor) + (i*2)+1)	=	'P';
-		}
-		else
-		{
-			*((bufor) + (i*2)+1)	=	'L';
-		}
+		*((bufor) + (i*2)+1)	=	eeprom_read((slot*MEM_SLOT_SIZE) + i, DIRS_MEMBLOCK);
 
 	}
 
-	temp = eeprom_read((slot*MEM_SLOT_SIZE) + DIRECTION_2, memory_block);
-
-	for(int i = 0; i < 8; i++)
-	{
-
-		if(temp & (1<<i))
-		{
-			*((bufor) + (i*2)+1+16)	=	'P';
-		}
-		else
-		{
-			*((bufor) + (i*2)+1+16)	=	'L';
-		}
-
-	}
 
 	return number_of_exercises;
 

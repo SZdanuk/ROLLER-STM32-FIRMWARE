@@ -54,7 +54,27 @@
 /* USER CODE BEGIN PV */
 
 
+//"Ogólna tablica". Do kupy powinno byc 15 minut.
+												//czas, obroty
 
+uint16_t massage_pr[16][2] = 				{
+												{3*60, 'L'},
+												{3*60, 'L'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{4*60, 'P'},
+												{3*60, 'L'},
+												{3*60, 'L'},
+											};
 												//czas, obroty
 const uint16_t massage_template_pr1[16][2] = {
 												{3*60, 'L'},
@@ -253,7 +273,7 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim17);	//Tim17 -> 	pomiar czasu 5ms dla wyœwietlaczy, ledów, buzzera etc.
 
   uint8_t main_program = 1;	//G³ówny iterator oznaczaj¹cy numer wybranego programu
-
+  uint8_t time_factor;		//Mnoznik czasów
   bool direction_selection = false;
   bool infra_selection = false;
   bool drum_speed_selection = false;
@@ -357,43 +377,47 @@ int main(void)
 //									{(36)/1, 'L'},
 //  											};
 //
-//  uint8_t example2[16][2] = 	{   {(11)/1, 'P'},
-//		  	  	  	  	  	  	  	{(12)/1, 'P'},
-//									{(13)/1, 'P'},
-//									{(111)/1, 'P'},
-//									{(60)/1, 'L'},
-//									{(0)/1, 'L'},
-//									{(40)/1, 'P'},
-//									{(30)/1, 'L'},
-//									{(0)/1, 'P'},
-//									{(44)/1, 'P'},
-//									{(43)/1, 'L'},
-//									{(2)/1, 'P'},
-//									{(22)/1, 'P'},
-//									{(11)/1, 'L'},
-//									{(50)/1, 'P'},
-//									{(60)/1, 'L'},
-//  											};
+  uint8_t example2[16][2] = 	{   {(11)/1, 'P'},
+		  	  	  	  	  	  	  	{(12)/1, 'P'},
+									{(13)/1, 'P'},
+									{(111)/1, 'P'},
+									{(60)/1, 'L'},
+									{(0)/1, 'L'},
+									{(40)/1, 'P'},
+									{(30)/1, 'L'},
+									{(0)/1, 'P'},
+									{(44)/1, 'P'},
+									{(43)/1, 'L'},
+									{(2)/1, 'P'},
+									{(22)/1, 'P'},
+									{(11)/1, 'L'},
+									{(50)/1, 'P'},
+									{(60)/1, 'L'},
+  											};
+
+  uint8_t example3[16][2] = 	{   {(1)/1, 'P'},
+		  	  	  	  	  	  	  	{(2)/1, 'P'},
+									{(3)/1, 'P'},
+									{(11)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+									{(4)/1, 'P'},
+									{(3)/1, 'P'},
+									{(7)/1, 'P'},
+									{(2)/1, 'P'},
+									{(1)/1, 'P'},
+									{(0)/1, 'P'},
+									{(0)/1, 'P'},
+  											};
 //
-//  uint8_t example3[16][2] = 	{   {(1)/1, 'P'},
-//		  	  	  	  	  	  	  	{(2)/1, 'P'},
-//									{(3)/1, 'P'},
-//									{(11)/1, 'P'},
-//									{(0)/1, 'P'},
-//									{(0)/1, 'P'},
-//									{(0)/1, 'P'},
-//									{(0)/1, 'P'},
-//									{(0)/1, 'P'},
-//									{(4)/1, 'P'},
-//									{(3)/1, 'P'},
-//									{(7)/1, 'P'},
-//									{(2)/1, 'P'},
-//									{(1)/1, 'P'},
-//									{(0)/1, 'P'},
-//									{(0)/1, 'P'},
-//  											};
-//
-//  uint8_t empty[16][2];
+  uint8_t empty[16][2];
+  uint8_t temp;
+  	write_to_memory_slot(13, *example2, 9);
+  	HAL_Delay(400);
+  temp = read_from_memory_slot(*empty, 9);
 //  /*
 //   * 0 1		i=1
 //   * 2 3			2
@@ -423,18 +447,23 @@ int main(void)
 
 //	while(1);
 //
-//	//write_to_memory_slot(15, *example3, 7);
-//	//HAL_Delay(400);
+//	write_to_memory_slot(10, *example2, 9);
+//	HAL_Delay(400);
 //
-//	//temp = eeprom_read(63 + it);
-//
-////	for(int ij = 0; ij < (256); ij++)
-////	{
-////		memory_map[ij] = eeprom_read((uint8_t)ij);
-////	}
-//
-//	//temp = read_from_memory_slot(*empty, 3);
-//	//temp = eeprom_read(63+it);
+	//temp = eeprom_read(63 + it);
+//	uint8_t memory_map[255];
+//	uint8_t memory_map2[255];
+//	for(int ij = 0; ij < (256); ij++)
+//	{
+//		memory_map[ij] = eeprom_read(ij, 0);
+//	}
+//	for(int ij = 0; ij < (256); ij++)
+//	{
+//		memory_map2[ij] = eeprom_read(ij, 1);
+//	}
+//	HAL_Delay(400);
+	//temp = read_from_memory_slot(*empty, 3);
+	//temp = eeprom_read(63+it);
 //
 //
 //
@@ -653,14 +682,14 @@ int main(void)
 			while(1)
 			{
 
-					if((up_button_state() == true) && (main_program < 3))main_program++;
+					if((up_button_state() == true) && (main_program < NUMBER_OF_PROGRAMS))main_program++;
 					if((down_button_state() == true)	&&	(main_program > 1))main_program--;
 
 					put_on_display('P', 'r', 0, ' ', main_program);
 
 
-					//PR 1 i 2
-					if((main_program == 1 || (main_program == 2))	&&	on_off_button_state() == true)
+					//PR 1 - 4
+					if((main_program >= 1 || (main_program <= NUMBER_OF_PROGRAMS-1))	&&	on_off_button_state() == true)
 					{
 
 							while(1)
@@ -712,7 +741,17 @@ int main(void)
 																			display_timer = DISPLAY_TIMER;
 
 																	}
-*/
+ 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 */
+
+
+
+																	/* Ustawienie mno¿nika dla czasów masa¿u */
+
+																	if(main_program == 1)time_factor = 1;
+																	if(main_program == 2)time_factor = 3;
+																	if(main_program == 3)time_factor = 4;
+																	if(main_program == 4)time_factor = 6;
+
 
 																	/* Start masazu */
 
@@ -731,15 +770,14 @@ int main(void)
 																		HAL_TIM_Base_Start_IT(&htim16);
 
 																		//Wstêpnie ustawic stoper
-																		if(main_program == 1)stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME];
-																		if(main_program == 2)stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME];
+																		stoper = massage_pr[massage_program_number][POSITION_OF_MASSAGE_TIME] * time_factor;
+
 
 																		//Po pierwszym masazu bedzie break
 																		pause = false;
 
 																		//Start masazu
-																		if(main_program == 1)roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
-																		if(main_program == 2)roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
+																		roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
 
 																		//Resetujemy warunek wy³¹czenia
 																		machine_stop = false;
@@ -749,18 +787,16 @@ int main(void)
 
 																				if(pause == true)
 																				{
-																					if(main_program == 1)roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
-																					if(main_program == 2)roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
+																					roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
 
 
 
 																				}
-
 																																									//Aktualizacja parametrów co obrót pêtli (oprócz pracy bêbna).
-																				if(main_program == 1)roller_driver(2, power_value, collagen_value, (uint8_t)massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
-																				if(main_program == 2)roller_driver(2, power_value, collagen_value, (uint8_t)massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
+																				roller_driver(2, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
 
-																					led_on_off_state(1);
+
+																				led_on_off_state(1);
 
 
 																					/* Regulacja infry w trakcie masa¿u	-	Za³¹czanie */
@@ -850,41 +886,25 @@ int main(void)
 																					if(up_button_state() == true	/*&&	(infra_selection == false)	&&	(drum_speed_selection == false)*/)
 																					{
 
-																						if(main_program == 1)
+																						if(1)
 																						{
 																							//Je¿eli wciskaj¹c lewy przycisk kierunku 'L' w tablicy bêdzie 'P' to odwracamy ca³¹ tablicê. W przeciwnym razie nie zmieniamy nic i wyœwietlamy tylko informacjê o kierunku.
-																						 	if(massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
+																						 	if(massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
 																						 	{
 
 																									for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																									{
 
-																											if(massage_pr1[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')massage_pr1[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'P';
-																											else massage_pr1[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'L';
+																											if(massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'P';
+																											else massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'L';
 
 																									}
 
 																						 	}
-																						 	stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
+																						 	stoper = massage_pr[massage_program_number][POSITION_OF_MASSAGE_TIME] * time_factor; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
 
 																						}
-																						else if(main_program == 2)
-																						{
-																						 	if(massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
-																							{
 
-																									for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR2 ; iterator++)
-																									{
-
-																											if(massage_pr2[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')massage_pr2[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'P';
-																											else massage_pr2[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'L';
-
-																									}
-
-																							}
-																						 	stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
-
-																						}
 																						 	//Wy³¹czam miganie led infry
 																						 	if(power_value > 0)led_infra_state(1);
 																						 	else led_infra_state(0);
@@ -900,46 +920,27 @@ int main(void)
 																					if(down_button_state() == true	/*&&	(infra_selection == false)	&&	(drum_speed_selection == false)*/)
 																					{
 
-																						if(main_program == 1)
+																						if(1)
 																						{
 
 																							//Warunek odwrotny wobec analogicznego wy¿ej
-																							if(massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')
+																							if(massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')
 																							{
 
 																									for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
 																									{
 
-																											if(massage_pr1[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')massage_pr1[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'P';
-																											else massage_pr1[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'L';
+																											if(massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'P';
+																											else massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'L';
 
 																									}
 
 																							}
 
-																						stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
+																						stoper = massage_pr[massage_program_number][POSITION_OF_MASSAGE_TIME] * time_factor; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
 
 																						}
-																						else if(main_program == 2)
-																						{
 
-																							//Warunek odwrotny wobec analogicznego wy¿ej
-																							if(massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')
-																							{
-
-																									for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR2 ; iterator++)
-																									{
-
-																											if(massage_pr2[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'L')massage_pr2[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'P';
-																											else massage_pr2[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = 'L';
-
-																									}
-
-																							}
-
-																							stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME]; //Reset stopera w momencie wyboru kierunku. Podczas u¿ytkowania mo¿na zmieniæ kierunek, przy zmianie kierunku podczas dzia³ania urz¹dzenia timer powinien startowaæ od pocz¹tku (¿eby nie traciæ czasu na dane æwiczenie)
-
-																						}
 																							//Wy³¹czam miganie led infry
 																							if(power_value > 0)led_infra_state(1);
 																							else led_infra_state(0);
@@ -1018,43 +1019,25 @@ int main(void)
 																					else if	((display_timer > 0)	&&	direction_selection == true)
 																					{
 
-																						if(main_program == 1)
+																						if(1)
 																						{
 
 #ifndef ROTATION_DIRECTION_ANIMATION
-																							put_on_display(' ', ' ', 0, ' ', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+																							put_on_display(' ', ' ', 0, ' ', massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
 #endif
 #ifdef ROTATION_DIRECTION_ANIMATION
-																							if(massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
+																							if(massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
 																							{
-																								put_on_display('*', ' ', 0, ' ', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+																								put_on_display('*', ' ', 0, ' ', massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
 																							}
 																							else
 																							{
-																								put_on_display('+', ' ', 0, ' ', massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+																								put_on_display('+', ' ', 0, ' ', massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
 																							}
 
 #endif
 																						}
-																						else if(main_program == 2)
-																						{
 
-#ifndef ROTATION_DIRECTION_ANIMATION
-																							put_on_display(' ', ' ', 0, ' ', massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
-#endif
-#ifdef ROTATION_DIRECTION_ANIMATION
-																							if(massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
-																							{
-																								put_on_display('*', ' ', 0, ' ', massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
-																							}
-																							else
-																							{
-																								put_on_display('+', ' ', 0, ' ', massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
-																							}
-
-#endif
-
-																						}
 
 																					}
 
@@ -1063,7 +1046,7 @@ int main(void)
 
 																					/* Obsluga stopera */
 
-																					if(main_program == 1)
+																					if(1)
 																					{
 
 																						if(stoper == 0)			//Koniec czasu
@@ -1075,16 +1058,16 @@ int main(void)
 																								if(massage_program_number == NUMBER_OF_EXERCISES_PR1-1)	machine_stop = true;
 
 																								//Przerwa miedzy masazami
-																								roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);	//POSITION_OF_MASSAGE_TURNING_DIRECTION jest "ogólne", b³¹d w nazewnictwie na pocz¹tku.
+																								roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);	//POSITION_OF_MASSAGE_TURNING_DIRECTION jest "ogólne", b³¹d w nazewnictwie na pocz¹tku.
 																								stoper = PAUSE_BETWEEN_MASSAGES_TIME;
 																								pause = true;	//Nastêpne to bêdzie pauza pomiêdzy masa¿ami
 																							}
 																							else
 																							{
 																								//Odpalamy sesje
-																								roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
+																								roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
 																								massage_program_number++;
-																								stoper = massage_pr1[massage_program_number][POSITION_OF_MASSAGE_TIME];
+																								stoper = massage_pr[massage_program_number][POSITION_OF_MASSAGE_TIME] * time_factor;
 																								pause = false;	//Nastêpne to bêdzie kolejny masa¿
 																							}
 
@@ -1093,41 +1076,12 @@ int main(void)
 
 																					}
 
-																					else if(main_program == 2)
-																					{
-
-																						if(stoper == 0)			//Koniec czasu
-																						{
-																							if(pause == false)//Dodac warunek odnosnie ostatniego masazu? Sprawdzic jak to dziala w ogole?
-																							{
-
-																								//Jezeli ostatnia sesja sie odbyla to wracamy do glownego menu (Nie wchodzimy do pauzy pomiêdzy masazami)
-																								if(massage_program_number == NUMBER_OF_EXERCISES_PR2-1)	machine_stop = true;
-
-																								//Przerwa miedzy masazami
-																								roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);	//POSITION_OF_MASSAGE_TURNING_DIRECTION jest "ogólne", b³¹d w nazewnictwie na pocz¹tku.
-																								stoper = PAUSE_BETWEEN_MASSAGES_TIME;
-																								pause = true;	//Nastêpne to bêdzie pauza pomiêdzy masa¿ami
-																							}
-																							else
-																							{
-																								//Odpalamy sesje
-																								roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
-																								massage_program_number++;
-																								stoper = massage_pr2[massage_program_number][POSITION_OF_MASSAGE_TIME];
-																								pause = false;	//Nastêpne to bêdzie kolejny masa¿
-																							}
-
-																							BUZZER_100ms_x3;
-																						}
-
-																					}
 
 
 
 																					/* Warunek koñca */
 
-																					if(main_program == 1)
+																					if(1)
 																					{
 
 																						if(massage_program_number > NUMBER_OF_EXERCISES_PR1-1	||	machine_stop == true)
@@ -1138,17 +1092,7 @@ int main(void)
 																						}
 
 																					}
-																					else if(main_program == 2)
-																					{
 
-																						if(massage_program_number > NUMBER_OF_EXERCISES_PR2-1	||	machine_stop == true)
-																						{
-																							go_to_main_loop = true;
-																							BUZZER_100ms;
-																							break;
-																						}
-
-																					}
 
 																					//Obs³uga pauzy i wy³¹czenia w pauzie
 																					pause_and_on_off();
@@ -1261,7 +1205,7 @@ int main(void)
 
 
 
-					if(main_program == 3	&&	on_off_button_state() == true)
+					if(main_program == NUMBER_OF_PROGRAMS	&&	on_off_button_state() == true)
 					{
 
 					//Odliczamy 3 sekundy ¿eby wejsc do ustawienia pamieci
