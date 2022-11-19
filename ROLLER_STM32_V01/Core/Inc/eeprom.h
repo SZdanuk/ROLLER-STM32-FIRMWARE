@@ -23,31 +23,6 @@ memory with a 2-wire serial interface.
 
 /* === MEMORY MAP === */
 
-/* 10 slotów pamiêci: */
-
-/*
- * 0 - ilosc cwiczen
- * 1 - L/P cz.1
- * 2 - L/P cz.2
- * 3 - M1
- * 4 - M2
- * 5 - M3
- * 6 - M4
- * 7 - M5
- * 8 - M6
- * 9 - M7
- * 10- M8
- * 11- M9
- * 12- M10
- * 13- M11
- * 14- M12
- * 15- M13
- * 16- M14
- * 17- M15
- * 18- M16
- * 19- Miejsce backup
- * 20- Nastêpny
- */
 
 #define MEM_SLOT_SIZE 25
 #define MEM_LAST_SLOT 9 //0-9 (10)
@@ -89,11 +64,10 @@ memory with a 2-wire serial interface.
 #define	EXERCISE_23			23
 #define	EXERCISE_BACKUP		24
 
-
-#define TIME_MEMBLOCK		0// czasy	(times)
-#define DIRS_MEMBLOCK		1// kierunki (directions)
-#define ERRS_MEMBLOCK		6// b³êdy	(errors)
-
+#define TIME_MEMBLOCK		0// czasy	(times)			b000
+#define DIRS_MEMBLOCK		1// kierunki (directions)	b001
+#define MTRHRMEMBLOCK		4// motogodziny (motorhour)	b100
+#define ERRS_MEMBLOCK		6// b³êdy	(errors)		b110
 
 #define ERROR_SLOT_SIZE				10
 #define ERROR_EEPROM_OVERFLOW		0
@@ -105,6 +79,13 @@ memory with a 2-wire serial interface.
 #define ERROR_EXERCISES_OVER_MAX	6
 #define ERROR_HARD_FAULT			7
 
+#define MTRHR_SLOT_SIZE				10
+#define MTRHR_EE_MOTOR				0
+#define MTRHR_EE_INFRA				1
+#define MTRHR_EE_KOLAG				2
+
+#define WRITE						0
+#define READ						1
 //Nieu¿ywane. Mia³o s³u¿yc do obslugi 3 roznych programow w pamieci, zostawiam na przyszlosc.
 
 //#define PR1_MEMORY_OFFSET	0
@@ -229,5 +210,8 @@ void set_memory();
 void reset_memory();
 void write_error(uint8_t);
 void read_error();
+void write_motorhour(uint8_t);
+void write_infra_time(uint8_t);
+void write_collagen_time(uint8_t);
 
 #endif /* INC_EEPROM_H_ */

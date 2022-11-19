@@ -26,11 +26,18 @@
 #include "led.h"
 #include "buttons.h"
 #include "machine_driver.h"
+#include "eeprom.h"
 
-//TIM1	->	PWM do regulacji obrotow
-//TIM14	->	pomiar czasu 7ms dla regulacji infry
-//TIM16 -> 	pomiar czasu 1s
-//Tim17 -> 	pomiar czasu 5ms dla wyœwietlaczy, ledów, buzzera etc.
+/* Timery
+ *
+ *	TIM1	->	PWM do regulacji obrotow
+ *	TIM3	->	pomiar czasu 1s dla pomiaru motogodzin								(3 - priorytet)
+ *	TIM14	->	pomiar czasu 7ms dla regulacji infry								(0 - priorytet najwy¿szy)
+ *	TIM16 	-> 	pomiar czasu 1s														(2 - priorytet)
+ *	TIM17 	-> 	pomiar czasu 5ms dla wyœwietlaczy, ledów, buzzera etc.				(1 - priorytet)
+ *
+ */
+
 
 //Przerwania z Timer'a
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
@@ -287,10 +294,29 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 	}
 
+
+
+	if(htim -> Instance == TIM3)
+	{
+
+		/* Je¿eli infra jest za³¹czona to zliczamy sekundy */
+		if(power_value > 0)mtrh_time_update(0, 1, 0, NULL, READ);
+
+		/* Je¿eli kolagen jest za³¹czony to zliczamy mu sekundy */
+		if(HAL_GPIO_ReadPin(COLLAGEN_OUT_GPIO_Port, COLLAGEN_OUT_Pin))mtrh_time_update(1, 0, 0, NULL, READ);
+
+		/* Je¿eli bêben jest za³¹czony to zliczamy mu sekundy */
+		if(HAL_GPIO_ReadPin(ON_OFF_OUT_GPIO_Port, ON_OFF_OUT_Pin))mtrh_time_update(0, 0, 1, NULL, READ);
+
+		//Zrobi³em to tak za pomoc¹ funkcji mthr_time_update bo coœ problemy ze zmienna globalna byly.
+
+	}
+
  }
 /* USER CODE END 0 */
 
 TIM_HandleTypeDef htim1;
+TIM_HandleTypeDef htim3;
 TIM_HandleTypeDef htim14;
 TIM_HandleTypeDef htim16;
 TIM_HandleTypeDef htim17;
@@ -344,6 +370,35 @@ void MX_TIM1_Init(void)
   HAL_TIM_MspPostInit(&htim1);
 
 }
+/* TIM3 init function */
+void MX_TIM3_Init(void)
+{
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  htim3.Instance = TIM3;
+  htim3.Init.Prescaler = 16000;
+  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim3.Init.Period = 1000;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim3, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+}
 /* TIM14 init function */
 void MX_TIM14_Init(void)
 {
@@ -367,11 +422,7 @@ void MX_TIM16_Init(void)
   htim16.Instance = TIM16;
   htim16.Init.Prescaler = 16000;
   htim16.Init.CounterMode = TIM_COUNTERMODE_UP;
-  //if(/*(BUTTON_CHECK_DOWN == PRESSED	&&	BUTTON_CHECK_INFRA == PRESSED)*/0)htim16.Init.Period = 20;
-  //else
-  //{
-	  htim16.Init.Period = 1000;
-  //}
+  htim16.Init.Period = 1000;
   htim16.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim16.Init.RepetitionCounter = 0;
   htim16.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
@@ -418,7 +469,22 @@ void HAL_TIM_PWM_MspInit(TIM_HandleTypeDef* tim_pwmHandle)
 void HAL_TIM_Base_MspInit(TIM_HandleTypeDef* tim_baseHandle)
 {
 
-  if(tim_baseHandle->Instance==TIM14)
+  if(tim_baseHandle->Instance==TIM3)
+  {
+  /* USER CODE BEGIN TIM3_MspInit 0 */
+
+  /* USER CODE END TIM3_MspInit 0 */
+    /* TIM3 clock enable */
+    __HAL_RCC_TIM3_CLK_ENABLE();
+
+    /* TIM3 interrupt Init */
+    HAL_NVIC_SetPriority(TIM3_IRQn, 3, 0);
+    HAL_NVIC_EnableIRQ(TIM3_IRQn);
+  /* USER CODE BEGIN TIM3_MspInit 1 */
+
+  /* USER CODE END TIM3_MspInit 1 */
+  }
+  else if(tim_baseHandle->Instance==TIM14)
   {
   /* USER CODE BEGIN TIM14_MspInit 0 */
 
@@ -511,7 +577,21 @@ void HAL_TIM_PWM_MspDeInit(TIM_HandleTypeDef* tim_pwmHandle)
 void HAL_TIM_Base_MspDeInit(TIM_HandleTypeDef* tim_baseHandle)
 {
 
-  if(tim_baseHandle->Instance==TIM14)
+  if(tim_baseHandle->Instance==TIM3)
+  {
+  /* USER CODE BEGIN TIM3_MspDeInit 0 */
+
+  /* USER CODE END TIM3_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM3_CLK_DISABLE();
+
+    /* TIM3 interrupt Deinit */
+    HAL_NVIC_DisableIRQ(TIM3_IRQn);
+  /* USER CODE BEGIN TIM3_MspDeInit 1 */
+
+  /* USER CODE END TIM3_MspDeInit 1 */
+  }
+  else if(tim_baseHandle->Instance==TIM14)
   {
   /* USER CODE BEGIN TIM14_MspDeInit 0 */
 

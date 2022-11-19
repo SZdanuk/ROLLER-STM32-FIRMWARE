@@ -193,11 +193,11 @@ void Error_Handler(void);
 /* =================================================================================================================================================================================== */
 
 
-/* Definicja obslugi eeprom EEPROM_I2C */
+/* Definicja obslugi eeprom EEPROM_I2C. Zbyt namiesza³em w kodzie ¿eby da³o siê odkrêcic mozliwosc niezapisywania. Musi zostac.*/
 
 /* EEPROM */
 
-//Ten kod chyba nie da rady bez eeprom ;)
+
 #define EEPROM_I2C
 
 /* =================================================================================================================================================================================== */
@@ -246,7 +246,7 @@ void Error_Handler(void);
 #define TIME_SETTING_TIMEOUT (10000/5)
 
 //Ile programow?
-#define NUMBER_OF_PROGRAMS 5
+#define NUMBER_OF_PROGRAMS 7
 
 
 //Obsluga przez display handler
@@ -268,7 +268,6 @@ void Error_Handler(void);
 
 
 
-
 //Global vars to handle display
 
 #define DISPLAY_TIMER (3000/5)	//Definicja czasu obs³ugi przycisku przez wyœwietlacz. Np. naciskamy na infrê w trakcie masa¿u i informacje widzimy przez 3 sekundy (3000ms na przerwanie co 5ms).
@@ -285,6 +284,10 @@ uint16_t buzzer_timer;
 
 uint16_t stoper;		//masaz stoper
 uint16_t on_off_timer;	//timer
+
+
+
+
 
 uint8_t infra_blink;
 uint8_t collagen_blink;

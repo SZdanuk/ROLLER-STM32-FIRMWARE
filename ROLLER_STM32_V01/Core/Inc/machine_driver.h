@@ -84,5 +84,12 @@ void roller_driver(uint8_t, uint8_t, uint8_t, uint8_t, uint8_t);
 void pause_and_on_off();
 
 
+/* 20 years = 175 316.255 hours */
+/* 20 years = 10512000 Minutes */
+void mtrh_measure(bool);
+bool mtrh_read_eeprom(uint32_t *data, uint8_t type);
+void mtrh_write_eeprom(uint32_t data_minutes, uint8_t type);
+bool parity_bit_0_9(uint8_t);
+bool mtrh_time_update(bool, bool, bool, uint32_t *data, bool);
 
 #endif /* INC_MACHINE_DRIVER_H_ */
