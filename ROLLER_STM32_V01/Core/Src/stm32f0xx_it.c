@@ -23,6 +23,9 @@
 #include "stm32f0xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
+#include "eeprom.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -90,6 +93,8 @@ void HardFault_Handler(void)
   while (1)
   {
     /* USER CODE BEGIN W1_HardFault_IRQn 0 */
+
+	  	  write_error(ERROR_HARD_FAULT);
 
 		  //Doda³em reset urz¹dzenia po wyst¹pieniu b³êdu. Nale¿aloby to zrobic lepiej i zapisywac do pamieci co sie wydarzylo.
 		  NVIC_SystemReset();

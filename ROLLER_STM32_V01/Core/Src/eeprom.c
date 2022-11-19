@@ -1,17 +1,23 @@
 #include "eeprom.h"
 
+#include "string.h"
+
 #include "machine_driver.h"
 #include "tim.h"
 #include "buttons.h"
 #include "main.h"
 #include "massage.h"
 
+//extern bool timeout_write_eeprom = false;	//te informacje powinny byc zwracane w funkcji, ale nie s¹ wiêc zostawie te proteze tutaj
+//extern bool timeout_read_eeprom = false;
 
-void eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data)
+
+uint8_t eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data_in)
 {
 	uint8_t timeout = 0xff; //max
+	//uint8_t error_info = 0;
 
-	//5.0 ACKNOWLEDGE POLLING (datasheet):
+			/* 5.0 ACKNOWLEDGE POLLING (datasheet): */
 			i2c_start();
 			i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0);
 			i2c_stop();
@@ -27,11 +33,15 @@ void eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data)
 //	i2c_start();
 //	i2c_tx(EEPROM_I2C_ADDRESS+0);
 	i2c_tx(address);
-	i2c_tx(data);
+	i2c_tx(data_in);
 	i2c_stop();
 	HAL_Delay(2);	//Jak doda³em delay'e to zaczê³o dzia³ac poprawnie
 
-	//if(timeout == 0)eeprom_err_flag = 1;
+	if(timeout == 0)return (uint8_t)ERROR_READ_TIMEOUT;
+	else
+	{
+		return 0;
+	}
 }
 
 
@@ -40,33 +50,33 @@ uint8_t eeprom_read(uint8_t address, uint8_t memory_block)
 {
 
 
-	uint8_t data;
+	uint8_t data_out;
 	uint8_t timeout = 0xff; //max
 
 
-	//5.0 ACKNOWLEDGE POLLING (datasheet):
-		i2c_start();
-		i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0);
-		i2c_stop();
-		do
-		{
-		i2c_start();
-		timeout--;
-		}
-		while((i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0) == 1) && timeout > 0);
+	/* 5.0 ACKNOWLEDGE POLLING (datasheet): */
+	i2c_start();
+	i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0);
+	i2c_stop();
+	do
+	{
+	i2c_start();
+	timeout--;
+	}
+	while((i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+0) == 1) && timeout > 0);
 
 //	i2c_start();
 //	i2c_tx(EEPROM_I2C_ADDRESS+0);
 	i2c_tx(address);
 	i2c_start();
 	i2c_tx(EEPROM_I2C_ADDRESS+(memory_block<<1)+1);
-	data = i2c_rx(0);
+	data_out = i2c_rx(0);
 	i2c_stop();
 	HAL_Delay(2);	//Jak doda³em delay'e to zaczê³o dzia³ac poprawnie
 
 
-	//if(timeout == 0)eeprom_err_flag = 1;
-	return data;
+	//Brakuje tutaj informacji o timeoucie. Moze kiedyœ
+	return data_out;
 }
 
 
@@ -74,21 +84,25 @@ uint8_t eeprom_read(uint8_t address, uint8_t memory_block)
 
 void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint8_t slot)
 {
+	#define E_OK 0
+	uint8_t err_info = E_OK;
 
-	//Zapis ilosci cwiczen
-	eeprom_write(((slot*MEM_SLOT_SIZE)+NUMBER_OF_EXERCISES), TIME_MEMBLOCK, number_of_exercises);
+	/* Zapis ilosci cwiczen - zawsze pod adresem pocz¹tku slotu */
+	err_info = eeprom_write(((slot*MEM_SLOT_SIZE)), TIME_MEMBLOCK, number_of_exercises);
+	if(err_info != E_OK)write_error(err_info);
 
+	/* Zapis cwiczen */
+	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES; i++){
 
-	//Zapis kierunkow
-	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++){
-
-	eeprom_write(((slot*MEM_SLOT_SIZE)+i), DIRS_MEMBLOCK, *((exercises) + ((i*2)+1)));
+	err_info = eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), TIME_MEMBLOCK, *((exercises) + i*2));
+	if(err_info != E_OK)write_error(err_info);
 	}
 
-	//Zapis cwiczen
-	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++){
+	/* Zapis kierunkow */
+	for(uint8_t i = 0; i < NUMBER_OF_EXERCISES; i++){
 
-	eeprom_write(((slot*MEM_SLOT_SIZE)+EXERCISE_1+i), TIME_MEMBLOCK, *((exercises) + i*2));
+	err_info = eeprom_write(((slot*MEM_SLOT_SIZE)+i), DIRS_MEMBLOCK, *((exercises) + ((i*2)+1)));
+	if(err_info != E_OK)write_error(err_info);
 	}
 
 
@@ -118,27 +132,40 @@ uint8_t read_from_memory_slot(uint8_t * bufor, uint8_t slot)
 {
 
 	uint8_t number_of_exercises;
+	uint8_t read_temp;
 
 
 	//Odczyt ilosci cwiczen
 	number_of_exercises = eeprom_read(slot*MEM_SLOT_SIZE, TIME_MEMBLOCK);
 
-
+	/* ERR CHECK */
+	if(number_of_exercises > NUMBER_OF_EXERCISES)write_error(ERROR_EXERCISES_OVER_MAX);
 
 	//Odczyt czasów
-	for(int i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
+	for(int i = 0; i < NUMBER_OF_EXERCISES; i++)
 	{
 
-		*((bufor) + (i*2))	=	eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i, TIME_MEMBLOCK);
+		read_temp	=	eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i, TIME_MEMBLOCK);
+		*((bufor) + (i*2))	=	read_temp;
+		//*((bufor) + (i*2)) = eeprom_read((slot*MEM_SLOT_SIZE) + EXERCISE_1 + i, TIME_MEMBLOCK);
+
+		/* ERR CHECK */
+		if(read_temp > MAX_TIME_OF_ONE_MASSAGE_MINUTES)write_error(ERROR_MASSAGE_TIMES);
 
 	}
 
 	//Odczyt kierunków
 
-	for(int i = 0; i < NUMBER_OF_EXERCISES_GENERIC; i++)
+	for(int i = 0; i < NUMBER_OF_EXERCISES; i++)
 	{
 
-		*((bufor) + (i*2)+1)	=	eeprom_read((slot*MEM_SLOT_SIZE) + i, DIRS_MEMBLOCK);
+		read_temp = eeprom_read((slot*MEM_SLOT_SIZE) + i, DIRS_MEMBLOCK);
+		*((bufor) + (i*2)+1)	=	read_temp;
+		//*((bufor) + (i*2)+1) = eeprom_read((slot*MEM_SLOT_SIZE) + i, DIRS_MEMBLOCK);
+
+		/* ERR CHECK */
+		if((read_temp != 'L') && (read_temp != 'P'))write_error(ERROR_MASSAGE_DIRS);
+
 
 	}
 
@@ -158,23 +185,24 @@ void set_memory(void)
 	uint8_t massage_iterator = 0;
 
 	//Tutaj mam zapisany czas w minutach (inaczej ni¿ w definicjach w main).
-	uint8_t massage_template[16][2] = 				{
-													{3, 'L'},
-													{3, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{4, 'L'},
-													{3, 'L'},
-													{3, 'L'},
+	uint8_t massage_template[17][2] = 				{
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'P'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'P'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'L'},
+													{1, 'P'},
+													{1, 'P'},
 												};
 
 	led_on_off_state(0);
@@ -196,6 +224,7 @@ void set_memory(void)
 	//Begin
 	go_to_begin = false;
 
+	/* Wyjœcie */
 	if(BUTTON_CHECK_INFRA == PRESSED	&&	BUTTON_CHECK_COLLAGEN == PRESSED)
 	{
 		led_on_off_state(0);
@@ -219,7 +248,7 @@ void set_memory(void)
 			{
 
 				put_on_display('C', ' ', 0,  (exercises)/10, (exercises)%10);
-				if (plus_button_state() == true && exercises < NUMBER_OF_EXERCISES_GENERIC)exercises++;
+				if (plus_button_state() == true && exercises < NUMBER_OF_EXERCISES)exercises++;
 				if (minus_button_state() == true && exercises > 1)exercises--;
 
 				//Wchodzimy dalej
@@ -332,5 +361,169 @@ void set_memory(void)
 		}
 
 	}
+
+
+/* ERR CHECK */
+
+/* Przed opuszczeniem funkcji sprawdzamy jescze czy wystapi³ gdzieœ timeout */
+
+//if(timeout_read_eeprom == true)
+//{
+//	write_error(ERROR_READ_TIMEOUT);
+//	timeout_read_eeprom = false;
+//}
+//if(timeout_write_eeprom == true)
+//{
+//	write_error(ERROR_WRITE_TIMEOUT);
+//	timeout_write_eeprom = false;
+//}
+
+}
+
+#define TIMEOUT_10s (10000/5)
+void reset_memory()
+{
+
+bool done = false;
+
+/* Wzór do zapisu EEPROM */
+uint8_t reference_database[17][2] = {
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'P'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'P'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'L'},
+									{1, 'P'},
+									{1, 'P'},
+									};
+
+	/* Wejœcie */
+	if(BUTTON_CHECK_INFRA == PRESSED	&&	BUTTON_CHECK_PLUS == PRESSED)	/* Dwa najdalsze przyciski w trybie standby */
+	{
+		BUZZER_100ms_x2;
+		display_timer = TIMEOUT_10s;
+		put_on_display('r', 'E', 0, 'S',' ');
+		led_on_off_state(BLINK);
+
+		while(1)
+		{
+
+				/* Mamy 10s na potwierdzenie */
+				if(on_off_button_state() == true	&&	done == false)
+				{
+
+						display_timer = TIMEOUT_10s;
+						led_on_off_state(1);
+						put_on_display('r', 'E', 0, 'S','*');
+
+						/* Kasowanie, wype³nianie 0xFF */
+						for(int i = 0; i < 256; i++)	//eeprom 256 komórek pamiêci w 8 blokach
+						{
+
+							for(int j = 0; j < 8; j++)
+							{
+							eeprom_write(i, j, 0xff);
+
+							}
+
+							display_timer = TIMEOUT_10s;
+
+						}
+
+						/* Wgrywanie domyœlnych wartoœci */
+						for(int i = 0; i <= MEM_LAST_SLOT; i++)
+						{
+							write_to_memory_slot(NUMBER_OF_EXERCISES, *reference_database, i);
+							display_timer = TIMEOUT_10s;
+						}
+
+						done = true;
+
+						led_on_off_state(1);
+						put_on_display('E', 'E', 0, 'C', 'L');
+						BUZZER_100ms;
+						HAL_Delay(2000);
+
+
+				}
+
+
+				if(display_timer == 0)
+				{
+					led_on_off_state(0);
+					done = false;
+					break;
+				}
+
+		}
+	}
+
+}
+
+void write_error(uint8_t type)
+{
+
+	char name_e[ERROR_SLOT_SIZE];
+
+	/* Typy b³êdów:
+	 *
+	 * 0 - EEPROM read overflow
+	 * 1 - bad data from eeprom
+	 * 2 - massage time bad data
+	 * 3 - massage direction bad data
+	 * 4 - EEPROM write timeout
+	 * 5 - EEPROM read timeout
+	 * 6 - Too much exercises
+	 * 7 - Hard fault occured
+	 */
+
+	switch(type)
+	{
+
+		case 0:
+			strncpy(name_e, "EeOVF_____", ERROR_SLOT_SIZE);
+		break;
+		case 1:
+			strncpy(name_e, "EeReadErr_", ERROR_SLOT_SIZE);
+		break;
+		case 2:
+			strncpy(name_e, "EeMsTimes_", ERROR_SLOT_SIZE);
+		break;
+		case 3:
+			strncpy(name_e, "EeMsDirs__", ERROR_SLOT_SIZE);
+		break;
+		case 4:
+			strncpy(name_e, "EeWrTimOut", ERROR_SLOT_SIZE);
+		break;
+		case 5:
+			strncpy(name_e, "EeRdTimOut", ERROR_SLOT_SIZE);
+		break;
+		case 6:
+			strncpy(name_e, "EeExercOvr", ERROR_SLOT_SIZE);
+		break;
+		case 7:
+			strncpy(name_e, "HardFault_", ERROR_SLOT_SIZE);
+		break;
+		default:
+			asm("NOP");
+		break;
+
+	for(uint8_t i; i < ERROR_SLOT_SIZE; i++)eeprom_write((type*ERROR_SLOT_SIZE)+i, ERRS_MEMBLOCK, *name_e+i);
+
+
+
+	}
+
+
 
 }

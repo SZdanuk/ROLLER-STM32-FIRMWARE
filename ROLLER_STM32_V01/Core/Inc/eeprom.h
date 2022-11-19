@@ -49,7 +49,8 @@ memory with a 2-wire serial interface.
  * 20- Nastêpny
  */
 
-#define MEM_SLOT_SIZE 20
+#define MEM_SLOT_SIZE 25
+#define MEM_LAST_SLOT 9 //0-9 (10)
 
 #define MEM_SLOT_1	(0*MEM_SLOT_SIZE)
 #define MEM_SLOT_2	(1*MEM_SLOT_SIZE)
@@ -62,7 +63,7 @@ memory with a 2-wire serial interface.
 #define MEM_SLOT_9	(8*MEM_SLOT_SIZE)
 #define MEM_SLOT_10	(9*MEM_SLOT_SIZE)
 
-#define	NUMBER_OF_EXERCISES	0
+#define	EXERCISES_NUM		0
 #define	EXERCISE_1			1
 #define	EXERCISE_2			2
 #define	EXERCISE_3			3
@@ -94,6 +95,15 @@ memory with a 2-wire serial interface.
 #define ERRS_MEMBLOCK		6// b³êdy	(errors)
 
 
+#define ERROR_SLOT_SIZE				10
+#define ERROR_EEPROM_OVERFLOW		0
+#define ERROR_EEPROM_READ_ERR		1
+#define ERROR_MASSAGE_DIRS			2
+#define ERROR_MASSAGE_TIMES			3
+#define ERROR_WRITE_TIMEOUT			4
+#define ERROR_READ_TIMEOUT			5
+#define ERROR_EXERCISES_OVER_MAX	6
+#define ERROR_HARD_FAULT			7
 
 //Nieu¿ywane. Mia³o s³u¿yc do obslugi 3 roznych programow w pamieci, zostawiam na przyszlosc.
 
@@ -207,12 +217,17 @@ memory with a 2-wire serial interface.
 
 /* MEMORY MAP END */
 
-void eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data);
+uint8_t eeprom_write(uint8_t address, uint8_t memory_block, uint8_t data);
 uint8_t eeprom_read(uint8_t address, uint8_t memory_block);
 void write_to_memory_slot(uint8_t number_of_exercises, uint8_t * exercises, uint8_t slot);
 uint8_t read_from_memory_slot(uint8_t *, uint8_t);
 
+
+
 //uint8_t eeprom_err_flag = 0;
 void set_memory();
+void reset_memory();
+void write_error(uint8_t);
+void read_error();
 
 #endif /* INC_EEPROM_H_ */

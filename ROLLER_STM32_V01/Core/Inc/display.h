@@ -63,6 +63,7 @@ void litera_n(bool);
 void litera_r(bool);
 void litera_S(bool);
 void litera_b(bool type);
+void litera_l(bool type);
 void litera_L(bool type);
 void litera_E(bool type);
 void myslnik(bool type);

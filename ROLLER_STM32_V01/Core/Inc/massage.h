@@ -1,46 +1,20 @@
-/*
- * PROGRAM PODSTAWOWY PR1 - AJREST
- *
- * LP.	Czas	Nazwa	Kierunek obrotów
- * 1.	3 min,	?		L
- * 2.	3 min,	?		L
- * 3.	4 min,  ?		P
- * 4.	4 min,	?		P
- * 5.	4 min,	?		P
- * 6.	4 min,	?		P
- * 7.	4 min,	?		P
- * 8.	4 min,	?		P
- * 9.	4 min,	? 		P
- * 10.	4 min,	? 		P
- * 11.	4 min,	?		P
- * 12.	4 min,	?		P
- * 13.	4 min,	?		P
- * 14.	4 min,	?		P
- * 15.	3 min,	?  		L
- * 16.	3 min,	?		L
- *
- */
-
-
 #ifndef MSG_H_
 #define MSG_H_
 
-#define NUMBER_OF_EXERCISES_PR1								16
-#define NUMBER_OF_EXERCISES_PR2								16
-#define NUMBER_OF_EXERCISES_PR3								16
-#define NUMBER_OF_EXERCISES_GENERIC							16
+#define NUMBER_OF_EXERCISES									17
 #define POSITION_OF_MASSAGE_TIME							0
 #define POSITION_OF_MASSAGE_TURNING_DIRECTION				1
-#define MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1				60*30	//30minut
+#define MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1					60*30	//30minut
+#define MAX_TIME_OF_ONE_MASSAGE_MINUTES						30
 
 
 /* INFO - Przenioslem definicje tablic z cwiczeniami do main.c */
 
 #ifdef EEPROM_I2C
 
-//uint16_t massage_pr1_from_eeprom[NUMBER_OF_EXERCISES_PR1][2];
-//uint16_t massage_pr2_from_eeprom[NUMBER_OF_EXERCISES_PR3][2];
-uint16_t massage_pr3_from_eeprom[NUMBER_OF_EXERCISES_PR3][2];
+//uint16_t massage_pr1_from_eeprom[NUMBER_OF_EXERCISES][2];
+//uint16_t massage_pr2_from_eeprom[NUMBER_OF_EXERCISES][2];
+uint16_t massage_pr3_from_eeprom[NUMBER_OF_EXERCISES][2];
 
 #endif
 

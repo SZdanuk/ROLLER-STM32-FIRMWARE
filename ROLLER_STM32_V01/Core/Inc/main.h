@@ -228,13 +228,22 @@ void Error_Handler(void);
 
 /* =================================================================================================================================================================================== */
 
+/* CHECK ERROR ON BEGINNING */
 
-//#define GOTOPR3
+/* Sprawdzanie czy byl zapisany blad */
+
+#define ERROR_CHECK
+
+/* =================================================================================================================================================================================== */
+
+
 /*
  *
  * DEFINICJE POWY¯EJ
  *
  */
+
+#define TIME_SETTING_TIMEOUT (10000/5)
 
 //Ile programow?
 #define NUMBER_OF_PROGRAMS 5
@@ -256,10 +265,6 @@ void Error_Handler(void);
 //volatile wszêdzie dodac
 
 #define MEM_SLOT_MAX 10
-
-//Flaga globalna do obslugi errora z zapisu EEPROM:
-//uint8_t eeprom_err_flag = 0;
-
 
 
 
