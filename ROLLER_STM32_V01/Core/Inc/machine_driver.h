@@ -90,6 +90,8 @@ void mtrh_measure(bool);
 bool mtrh_read_eeprom(uint32_t *data, uint8_t type);
 void mtrh_write_eeprom(uint32_t data_minutes, uint8_t type);
 bool parity_bit_0_9(uint8_t);
-bool mtrh_time_update(bool, bool, bool, uint32_t *data, bool);
+bool mtrh_time_update(bool, bool, bool, bool);
+void mtrh_display();
+void mtrh_big_value_display(uint32_t);
 
 #endif /* INC_MACHINE_DRIVER_H_ */

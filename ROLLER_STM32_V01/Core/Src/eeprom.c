@@ -224,7 +224,7 @@ void set_memory(void)
 	//Begin
 	go_to_begin = false;
 
-	/* Wyjœcie */
+	/* Wejœcie */
 	if(BUTTON_CHECK_INFRA == PRESSED	&&	BUTTON_CHECK_COLLAGEN == PRESSED)
 	{
 		led_on_off_state(0);

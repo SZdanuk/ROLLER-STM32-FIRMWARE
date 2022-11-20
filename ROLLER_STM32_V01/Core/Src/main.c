@@ -274,7 +274,28 @@ uint8_t direction;
 
 	/* DEVELOPMENT AREA */
 
+
 	/* DEVELOPMENT AREA - END */
+
+#ifdef MOTORHOUR_EEPROM_CLEAN
+
+  	  for(uint16_t i = 0; i <= 0xFF; i++)	//Tu musi byc uint16 w iteratorze poniewa¿ inaczej by siê przekrêci³ i pêtla nie zatrzyma³a siê
+  	  {
+  		  eeprom_write(i, MTRHRMEMBLOCK, 0x00);
+  	  }
+
+  	  uint8_t temp[256];
+  	  //check
+  	  for(uint16_t i = 0; i <= 0xFF; i++)
+  	  {
+  		  temp[i] = eeprom_read(i, MTRHRMEMBLOCK);
+  	  }
+
+  	  //Pulapka
+  	  while(1);
+
+
+#endif
 
 #ifdef EEPROM_RESET
 
@@ -320,10 +341,12 @@ uint8_t direction;
   	  uint8_t temp_time[256];
   	  uint8_t temp_dirs[256];
   	  uint8_t temp_errs[256];
+  	  uint8_t temp_mtrh[256];
   	  //check
   	  for(int i = 0; i <= 0xFF; i++)temp_time[i] = eeprom_read(i, TIME_MEMBLOCK);
   	  for(int i = 0; i <= 0xFF; i++)temp_dirs[i] = eeprom_read(i, DIRS_MEMBLOCK);
   	  for(int i = 0; i <= 0xFF; i++)temp_errs[i] = eeprom_read(i, ERRS_MEMBLOCK);
+  	  for(int i = 0; i <= 0xFF; i++)temp_mtrh[i] = eeprom_read(i, MTRHRMEMBLOCK);
 
   	  //Pulapka
   	  while(1);
@@ -380,8 +403,15 @@ uint8_t direction;
 #endif
 #ifdef CLOCK
 
+
+
 	/* Obs³uga resetowania pamiêci EEPROM */
-	reset_memory();
+	/* Zrezygnowalem po decyzji o zmianie planow odnosnie zapisu do pamieci poszczegolnych cwiczen */
+	//reset_memory();
+
+
+	/* Obs³uga odczytu motogodzin */
+	mtrh_display();
 
 	/* Wyswietlanie godziny */
 	rtc_get_and_display();
@@ -528,24 +558,27 @@ uint8_t direction;
 
 																		massage_program_number = 0;	//Startujemy od poczatku
 
-																		//Wartoœc domyslna predkosci bebna
+																		/* Wartoœc domyslna predkosci bebna */
 																		drum_speed_value = DRUM_SPEED_DEFAULT_VALUE;
 
-																		//Start przerwañ u¿ywanych w stoperze
+																		/* Start przerwañ u¿ywanych w stoperze */
 																		HAL_TIM_Base_Start_IT(&htim16);
 
-																		//Wstêpnie ustawic stoper
+																		/* Wstêpnie ustawic stoper */
 																		stoper = massage_pr[massage_program_number][POSITION_OF_MASSAGE_TIME] * time_factor;
 
 
-																		//Po pierwszym masazu bedzie break
+																		/* Po pierwszym masazu bedzie break */
 																		pause = false;
 
-																		//Start masazu
+																		/* Start masazu */
 																		roller_driver(1, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
 
-																		//Resetujemy warunek wy³¹czenia
+																		/* Resetujemy warunek wy³¹czenia */
 																		machine_stop = false;
+
+																		/* Start pomiaru motogodzin */
+																		mtrh_measure(true);
 
 																			while(1)
 																			{
@@ -554,10 +587,10 @@ uint8_t direction;
 																				{
 																					roller_driver(0, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);			//Gdy aktywna pauza pomiêdzy masa¿ami wy³aczmay beben
 
-
-
 																				}
-																																									//Aktualizacja parametrów co obrót pêtli (oprócz pracy bêbna).
+
+
+																				/* Aktualizacja parametrów co obrót pêtli (oprócz pracy bêbna) */
 																				roller_driver(2, power_value, collagen_value, (uint8_t)massage_pr[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION], drum_speed_value);
 
 
@@ -875,34 +908,17 @@ uint8_t direction;
 
 																			HAL_TIM_Base_Stop_IT(&htim16);
 
-#ifndef EEPROM_I2C
-
 																			//Przywracanie domyslnych wartosci czasow i parametrow
-
 																			power_value = 0;
 																			collagen_value = 0;
 																			drum_speed_value = DRUM_SPEED_DEFAULT_VALUE;
 
-																			if(main_program == 1)
+																			for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES ; iterator++)
 																			{
-																				for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR1 ; iterator++)
-																				{
 
-																						massage_pr1[iterator][POSITION_OF_MASSAGE_TIME] = massage_template_pr1[iterator][POSITION_OF_MASSAGE_TIME];
+																					massage_pr[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION] = massage_template[iterator][POSITION_OF_MASSAGE_TURNING_DIRECTION];	//czasu nie zmienialismy
 
-																				}
 																			}
-																			else if(main_program == 2)
-																			{
-																				for(int iterator = 0 ; iterator < NUMBER_OF_EXERCISES_PR3 ; iterator++)
-																				{
-
-																						massage_pr2[iterator][POSITION_OF_MASSAGE_TIME] = massage_template_pr2[iterator][POSITION_OF_MASSAGE_TIME];
-
-																				}
-																			}
-
-#endif
 #ifdef EEPROM_I2C
 
 																			/* Zapisywanie ustawien cwiczen do pamieci */
@@ -939,9 +955,12 @@ uint8_t direction;
 #endif
 
 																			massage_program_number = 0;
-
 																			machine_stop = false;
 																			stoper = 0;
+
+
+																			/* Stop pomiaru motogodzin */
+																			mtrh_measure(false);
 
 
 
@@ -1011,6 +1030,9 @@ uint8_t direction;
 
 									/* Start przerwañ u¿ywanych w stoperze */
 									HAL_TIM_Base_Start_IT(&htim16);
+
+									/* Start pomiaru motogodzin */
+									mtrh_measure(true);
 
 										while(1)
 										{
@@ -1101,6 +1123,8 @@ uint8_t direction;
 														drum_speed_selection = false;
 														display_timer = DISPLAY_TIMER;
 
+														direction = 'L';
+
 
 
 												}
@@ -1119,6 +1143,7 @@ uint8_t direction;
 														drum_speed_selection = false;
 														display_timer = DISPLAY_TIMER;
 
+														direction = 'P';
 
 												}
 
@@ -1191,16 +1216,16 @@ uint8_t direction;
 
 
 #ifndef ROTATION_DIRECTION_ANIMATION
-														put_on_display(' ', ' ', 0, ' ', manual_exercises[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+														put_on_display(' ', ' ', 0, ' ', direction);
 #endif
 #ifdef ROTATION_DIRECTION_ANIMATION
-														if(manual_exercises[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION] == 'P')
+														if(direction == 'P')
 														{
-															put_on_display('*', ' ', 0, ' ', manual_exercises[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+															put_on_display('*', ' ', 0, ' ', direction);
 														}
 														else
 														{
-															put_on_display('+', ' ', 0, ' ', manual_exercises[massage_program_number][POSITION_OF_MASSAGE_TURNING_DIRECTION]);
+															put_on_display('+', ' ', 0, ' ', direction);
 														}
 
 
@@ -1258,6 +1283,9 @@ uint8_t direction;
 
 										machine_stop = false;
 										stoper = 0;
+
+										/* Stop pomiaru motogodzin */
+										mtrh_measure(false);
 
 
 

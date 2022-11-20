@@ -299,14 +299,14 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	if(htim -> Instance == TIM3)
 	{
 
-		/* Je¿eli infra jest za³¹czona to zliczamy sekundy */
-		if(power_value > 0)mtrh_time_update(0, 1, 0, NULL, READ);
+		/* Je¿eli infra jest za³¹czona (informacja zamiast z pinu wysterowuj¹cego to z pinu wysterowuj¹cego LED gdy¿ ten jest ca³y czas aktywny) to zliczamy sekundy */
+		if(HAL_GPIO_ReadPin(LED3_GPIO_Port, LED3_Pin))mtrh_time_update(0, 1, 0, READ);	//LED3 - infra led
 
-		/* Je¿eli kolagen jest za³¹czony to zliczamy mu sekundy */
-		if(HAL_GPIO_ReadPin(COLLAGEN_OUT_GPIO_Port, COLLAGEN_OUT_Pin))mtrh_time_update(1, 0, 0, NULL, READ);
+		/* Je¿eli kolagen jest za³¹czony (informacja z pinu wysterowuj¹cego przekaŸnik) to zliczamy mu sekundy */
+		if(HAL_GPIO_ReadPin(COLLAGEN_OUT_GPIO_Port, COLLAGEN_OUT_Pin))mtrh_time_update(1, 0, 0, READ);
 
-		/* Je¿eli bêben jest za³¹czony to zliczamy mu sekundy */
-		if(HAL_GPIO_ReadPin(ON_OFF_OUT_GPIO_Port, ON_OFF_OUT_Pin))mtrh_time_update(0, 0, 1, NULL, READ);
+		/* Je¿eli bêben jest za³¹czony (informacja z pinu wysterowuj¹cego falownik) to zliczamy mu sekundy */
+		if(HAL_GPIO_ReadPin(ON_OFF_OUT_GPIO_Port, ON_OFF_OUT_Pin))mtrh_time_update(0, 0, 1, READ);
 
 		//Zrobi³em to tak za pomoc¹ funkcji mthr_time_update bo coœ problemy ze zmienna globalna byly.
 
