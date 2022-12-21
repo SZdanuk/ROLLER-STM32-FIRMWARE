@@ -10,6 +10,7 @@
 #include "main.h"
 #include "eeprom.h"
 #include "math.h"
+#include "massage.h"
 
 void roller_driver(uint8_t start, uint8_t infra, uint8_t collagen, uint8_t kierunek, uint8_t obroty)
 {
@@ -548,4 +549,36 @@ void mtrh_big_value_display(uint32_t display_data)
 	}
 
 
+}
+
+/* Mno¿niki nie s¹ liniowe wiêc zrobi³em tablicê prawdy aby zwraca³o mno¿nik w sposób zapisany w tej funkcji */
+/* Do tej funkcji wrzucamy aktualny masa¿ i wartoœc "time_factor" po czym przeliczona ona zostaje na podstawie "tablicy prawdy" */
+/* Do funkcji wrzucamy aktualny numer masa¿u oraz "time_factor" (de facto number programu). */
+
+uint8_t unlinear_time_factor(uint8_t m_number, uint8_t t_factor)
+{
+#ifdef VERSION_1
+	if(m_number == 0 || m_number == 1)
+	{
+		if(t_factor == 3)return 2;
+		if(t_factor == 5)return 4;
+	}
+	if(m_number == NUMBER_OF_EXERCISES-2 || m_number == NUMBER_OF_EXERCISES-1)
+	{
+		if(t_factor == 3)return 4;
+		if(t_factor == 5)return 6;
+	}
+
+	return t_factor;
+#endif
+#ifdef VERSION_2
+
+	if(m_number == NUMBER_OF_EXERCISES-2 || m_number == NUMBER_OF_EXERCISES-1)
+	{
+		if(t_factor == 3)return 4;
+		if(t_factor == 5)return 6;
+	}
+
+	return t_factor;
+#endif
 }

@@ -232,7 +232,7 @@ void Error_Handler(void);
 
 /* Sprawdzanie czy byl zapisany blad */
 
-#define ERROR_CHECK
+//#define ERROR_CHECK
 
 /* =================================================================================================================================================================================== */
 
@@ -241,6 +241,22 @@ void Error_Handler(void);
 /* Wypelnianie zerami pamieci odpowiedzialnej za pomiar motogodzin */
 
 //#define MOTORHOUR_EEPROM_CLEAN
+
+/* =================================================================================================================================================================================== */
+
+/* STEROWANIE KOMPILACJ¥ */
+
+/* VERSION_1 - 17 cwiczeñ, VERSION_2 - 16 cwiczeñ */
+
+//#define VERSION_1
+#define VERSION_2
+
+#ifdef VERSION_1 //Zabezpieczenie
+#undef VERSION_2
+#endif
+#ifdef VERSION_2
+#undef VERSION_1
+#endif
 
 /* =================================================================================================================================================================================== */
 

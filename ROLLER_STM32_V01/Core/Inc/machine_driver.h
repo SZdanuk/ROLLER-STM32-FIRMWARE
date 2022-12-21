@@ -93,5 +93,6 @@ bool parity_bit_0_9(uint8_t);
 bool mtrh_time_update(bool, bool, bool, bool);
 void mtrh_display();
 void mtrh_big_value_display(uint32_t);
+uint8_t unlinear_time_factor(uint8_t, uint8_t);
 
 #endif /* INC_MACHINE_DRIVER_H_ */

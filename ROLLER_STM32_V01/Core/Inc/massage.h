@@ -1,7 +1,12 @@
 #ifndef MSG_H_
 #define MSG_H_
 
+#ifdef VERSION_1
 #define NUMBER_OF_EXERCISES									17
+#endif
+#ifdef VERSION_2
+#define NUMBER_OF_EXERCISES									16
+#endif
 #define POSITION_OF_MASSAGE_TIME							0
 #define POSITION_OF_MASSAGE_TURNING_DIRECTION				1
 #define MAX_TIME_OF_ONE_MASSAGE_PROGRAM_PR1					60*30	//30minut

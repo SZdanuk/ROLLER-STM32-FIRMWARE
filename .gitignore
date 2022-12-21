@@ -7,3 +7,5 @@ ROLLER_STM32_V01/Debug/Drivers/STM32F0xx_HAL_Driver/Src/stm32f0xx_hal_rcc_ex.o
 *.launch
 ROLLER_STM32_V01/Drivers/CMSIS/LICENSE.txt
 *.md
+ROLLER_STM32_V01/Release/
+ROLLER_STM32_V01/Debug/
